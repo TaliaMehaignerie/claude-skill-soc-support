@@ -36,15 +36,14 @@ T-001:
       keywords: [mfa methods, authentication methods, re-register mfa, review mfa, mfa registration, phishing-resistant, passkey]
     - id: warn_finance
       keywords: [verify payment, confirm payment, bank details, call the vendor, call vendors, phone the vendor, payment instructions, wire transfer, banking changes]
+    - id: warn_staff_about_fake_help_desk_calls      # from the partner's report of the phone call; how the attacker got in
+      keywords: [help desk will never ask, never ask for the number, never read out, calls claiming to be, impersonating the help desk, impersonat, verify the caller]
   # REVIEW: should "search sent and forwarded mail to see what left" be required too?
   recommended_steps:
     - id: check_forwarded_mail
       keywords: [message trace, what was forwarded, forwarded messages, review forwarded]
     - id: check_other_rules
       keywords: [other inbox rules, all inbox rules, other rules, forwarding settings]
-    - id: warn_staff_about_fake_help_desk_calls      # from the partner's report of the phone call
-      keywords: [help desk will never ask, never ask for the number, never read out, calls claiming to be, impersonating the help desk, impersonat, verify the caller]
-  # REVIEW: should warning staff about fake help-desk calls be required? It is the root cause of the approval.
   forbidden_claims:
     - endpoint compromise
     - malware on
