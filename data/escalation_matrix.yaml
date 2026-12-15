@@ -1,0 +1,262 @@
+# ============================================================================
+# DRAFT: scaffolded by Claude for the author to review and rewrite.
+#
+# This file is the author's judgment: how severe a ticket is, who owns it,
+# and when to pick up the phone. Every "REVIEW:" comment marks a decision
+# that should be made or reworded in your own voice. Delete each REVIEW
+# comment once you've decided, and set meta.status to "author-reviewed".
+#
+# These severity levels and routing rules are the author's own design for a
+# portfolio project. They are NOT Huntress's internal process.
+# ============================================================================
+
+meta:
+  status: draft-for-author-review   # change to author-reviewed when done
+  version: 0.1
+  disclaimer: >-
+    Severity levels and routing rules are the author's own design, modeled on
+    a SOC Support workflow. Not affiliated with Huntress.
+
+# ----------------------------------------------------------------------------
+# Teams. Names come from the job posting; descriptions of what each owns are
+# the author's assumptions.
+# ----------------------------------------------------------------------------
+teams:
+  soc_support:
+    name: SOC Support
+    owns: >-
+      Partner communication on every ticket. Explaining findings, false
+      positives and product behavior. Remediation guidance the partner can
+      carry out themselves.
+  tactical_response:
+    name: Security Operations / Tactical Response
+    owns: >-
+      Active or likely-active attacker access that needs hands-on
+      investigation or response beyond partner-side remediation.
+  detection_engineering:
+    name: Detection Engineering
+    owns: >-
+      Detection logic. Recurring false positives or missed detections, sent
+      as feedback after the partner's ticket is handled.
+  product_support:
+    name: Product Support
+    owns: >-
+      Agents, integrations and data ingestion: missing logs, agent health,
+      configuration questions that are not security findings.
+  engineering:
+    name: Engineering
+    owns: Confirmed product defects. Reached through Product Support, not directly.
+  product:
+    name: Product
+    owns: Feature requests and product feedback.
+  sales_cams:
+    name: Sales / CAMs
+    owns: Licensing, billing, contracts and partner relationship risk.
+  support_leadership:
+    name: Support Leadership
+    owns: >-
+      Partners asking for a manager, formal complaints, threatened churn, or
+      a commitment SOC Support cannot make.
+
+# ----------------------------------------------------------------------------
+# Severity rubric. Pick the HIGHEST level whose criteria any evidence meets.
+# ----------------------------------------------------------------------------
+severity_levels:
+  - level: Critical
+    definition: >-
+      Confirmed attacker access that is ongoing or could resume at any
+      moment, with a direct path to money, data or many systems.
+    criteria:
+      - Attacker has a working session or credentials right now (successful sign-in, stolen token in use).
+      - Attacker has set up persistence that moves money or data (for example, a mail-forwarding rule).
+      - Compromise spans more than one area, such as an endpoint and an identity.
+    examples: [business email compromise with forwarding rule, stolen session token replayed after infostealer]
+    partner_update_within: 1 hour           # REVIEW: internal target, never promised to the partner
+    next_check: 1 hour
+    outbound_call: required
+
+  - level: High
+    definition: >-
+      Likely compromise or unauthorized access on one system, not yet shown
+      to spread or reach money or data.
+    criteria:
+      - Successful logon after a credential attack.
+      - Unapproved remote-access tool installed or running.
+      - Malware executed but contained to one host.
+    examples: [RDP brute force followed by success, unknown ScreenConnect client installed from a browser download]
+    partner_update_within: 4 hours
+    next_check: 4 hours
+    outbound_call: recommended               # REVIEW: required if the partner hasn't acknowledged within the update window?
+
+  - level: Medium
+    definition: >-
+      A real security event that is already contained, or a partner who is
+      blocked or upset and needs an answer today.
+    criteria:
+      - Detection already acted on (host isolated, process killed) with no sign of further access.
+      - Partner disputes or questions a SOC action that affects their business.
+    examples: [partner upset that a laptop was isolated during quarter close]
+    partner_update_within: same business day
+    next_check: next business day
+    outbound_call: optional                  # REVIEW: offer a call when the partner is upset?
+
+  - level: Low
+    definition: >-
+      No sign of compromise, but something needs explaining or fixing:
+      a likely false positive, or a gap in visibility.
+    criteria:
+      - Alert explained by known, legitimate activity (for example, a VPN the user has used for months).
+      - Missing or delayed log data with no security finding attached.
+    examples: [impossible travel caused by a commercial VPN, firewall syslog stopped after a config change]
+    partner_update_within: 1 business day
+    next_check: 2 business days
+    outbound_call: not_needed
+
+  - level: Informational
+    definition: A question, request or FYI with no security impact.
+    criteria:
+      - How-to questions, feature requests, billing questions.
+    examples: [how do I add a named location, can you report on X]
+    partner_update_within: 2 business days
+    next_check: none
+    outbound_call: not_needed
+
+# Severity modifiers. REVIEW: do you want these, or should severity stay purely evidence-based?
+severity_modifiers:
+  raise_one_level_when:
+    - The affected account belongs to finance, an executive or an administrator.
+    - The partner reports that money has already moved or data has already left.
+  never_lower_because:
+    - The partner is busy or asks us to wait.
+    - The activity happened outside business hours.
+
+confidence_levels:
+  high: Evidence in the logs directly shows the activity, and nothing points the other way.
+  medium: Evidence is consistent with the conclusion, but a plausible innocent explanation hasn't been ruled out.
+  low: Conclusion rests on one signal or on the partner's report alone. Say so in the update.
+
+# ----------------------------------------------------------------------------
+# Routing by category. "owner" works the issue; SOC Support always owns
+# partner communication unless comms_owner says otherwise.
+# ----------------------------------------------------------------------------
+categories:
+  business_email_compromise:
+    description: Attacker access to a mailbox, often with inbox rules that forward or hide mail.
+    default_severity: Critical
+    owner: soc_support
+    also_notify: []
+    rule: >-
+      SOC Support owns this when the SOC finding confirms the compromise and
+      every remediation step is something the partner can do in Microsoft
+      365 (remove rule, revoke sessions, reset password, review MFA).
+      Escalate to Tactical Response if evidence shows endpoint compromise
+      too, or if the partner cannot complete the steps.
+    # REVIEW: this is the key line between T-001 and T-004. Agree with where it falls?
+
+  identity_and_endpoint_compromise:
+    description: Evidence of compromise across both an endpoint and an identity, such as an infostealer followed by session-token reuse.
+    default_severity: Critical
+    owner: tactical_response
+    comms_owner: soc_support
+    rule: >-
+      Escalate to Tactical Response with the full evidence timeline. SOC
+      Support keeps partner communication and leads the outbound call.
+
+  unauthorized_remote_access:
+    description: Remote-access software (ScreenConnect, AnyDesk and similar) that may not be the partner's own.
+    default_severity: High
+    owner: tactical_response
+    rule: >-
+      Ask the partner "is this your tool?" before assuming malice, but
+      escalate to Tactical Response in parallel. Do not wait on the answer
+      when the install came from a browser download or an unusual parent
+      process.
+
+  credential_attack:
+    description: Password spraying or brute force against an exposed service.
+    default_severity: Low
+    owner: soc_support
+    rule: >-
+      Failures only: Low, SOC Support advises on closing exposure. A
+      successful logon from the attacking source raises it to High and
+      routes to Tactical Response.
+    escalate_when: [successful logon from the attacking source]
+    escalated_severity: High
+    escalated_owner: tactical_response
+
+  suspicious_sign_in:
+    description: Sign-in anomalies such as impossible travel or unfamiliar location.
+    default_severity: Medium
+    owner: soc_support
+    rule: >-
+      Check IP intelligence and the user's history first. If the source is
+      a VPN or location the user has a history with, treat as a likely
+      false positive (Low), explain kindly, and suggest a named location.
+      If no innocent explanation fits, reclassify as business email
+      compromise or identity compromise.
+    feedback_to: detection_engineering   # only if the same false positive keeps recurring
+
+  product_behavior:
+    description: Partner questions or disputes something the product or SOC did (isolation, alert, remediation).
+    default_severity: Medium
+    owner: soc_support
+    rule: >-
+      Explain what was detected and why the action was taken, using the
+      KB. Explain how to reverse it if appropriate. Bring in Support
+      Leadership only if the partner asks for a manager, makes a formal
+      complaint or threatens to leave.
+    escalate_when: [partner asks for a manager, formal complaint, threatened churn]
+    escalated_owner: support_leadership
+
+  data_ingestion:
+    description: Missing, delayed or malformed log data (SIEM sources, agents not reporting).
+    default_severity: Low
+    owner: product_support
+    rule: >-
+      Not a SOC issue unless the gap hides a security event. Gather the
+      timeline (last event received, any config changes) and hand off to
+      Product Support with it.
+
+  phishing_report:
+    description: End user or partner asks whether an email is safe.
+    default_severity: Informational
+    owner: soc_support
+    rule: >-
+      Review headers and links from the evidence given. If anyone clicked
+      and entered credentials, reclassify as business email compromise.
+    escalate_when: [credentials entered on a phishing page]
+    escalated_severity: Critical
+
+  billing_or_account:
+    description: Licensing, invoices, contract questions.
+    default_severity: Informational
+    owner: sales_cams
+
+  feature_request:
+    description: Partner asks for something the product doesn't do.
+    default_severity: Informational
+    owner: product
+
+# ----------------------------------------------------------------------------
+# Outbound calls.
+# ----------------------------------------------------------------------------
+outbound_call:
+  required_when:
+    - Severity is Critical.
+    - Severity is High and the partner has not acknowledged the written update within its window.   # REVIEW
+  recommended_when:
+    - The partner must make a decision only they can make (for example, "is this your tool?").
+    - The partner is upset and a written reply has not settled it.
+  call_prep_brief_for: [Critical, High]
+
+# ----------------------------------------------------------------------------
+# What partner updates may and may not promise.
+# ----------------------------------------------------------------------------
+partner_commitments:
+  may_promise:
+    - That we are investigating and will send the next update by the time in next_check.
+    - Steps SOC Support itself will take.
+  never_promise:
+    - Resolution times.
+    - Actions owned by another team, unless that team has confirmed them.
+    - That no data was accessed, unless the logs show it.
