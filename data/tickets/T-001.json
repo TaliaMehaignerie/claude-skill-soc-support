@@ -17,7 +17,7 @@
     "employees": 9,
     "timezone": "America/Chicago"
   },
-  "partner_message": "Hi, we got your report yesterday about Jordan at Harbor Lane, but it landed in our shared inbox and nobody picked it up until this morning, sorry. Priya (the managing partner) is now asking me whether they need to worry about vendor payments, because they paid two invoices this week. What exactly do we need to do first, and is the attacker still in the account? I can get on a call this morning if that helps.\n\nRyan",
+  "partner_message": "Hi, we got your report yesterday about Jordan at Harbor Lane, but it landed in our shared inbox and nobody picked it up until this morning, sorry. Priya (the managing partner) is now asking me whether they need to worry about vendor payments, because they paid two invoices this week. What exactly do we need to do first, and is the attacker still in the account?\n\nOne more thing: Jordan says that early Tuesday, after a bunch of sign-in notifications on their phone, someone called claiming to be from our help desk and asked them to read out \"the number on the screen\". Jordan did. That wasn't us.\n\nI can get on a call this morning if that helps.\n\nRyan",
   "soc_finding": {
     "title": "Suspicious inbox rule and sign-in from hosting provider",
     "reported_at": "2026-12-08T13:38:00Z",

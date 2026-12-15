@@ -4,7 +4,12 @@ Story (all invented):
   Harbor Lane Accounting is a 9-person firm in Milwaukee, managed by the MSP
   Bluegate IT Services. Early on Tue 8 Dec 2026 an attacker who already has
   Jordan Reyes's password (accounts payable) sends repeated MFA push prompts
-  from a hosting-provider IP until Jordan approves one. Minutes later the
+  from a hosting-provider IP. Because Authenticator uses number matching,
+  blind approval isn't enough, so the attacker phones Jordan pretending to
+  be the MSP's help desk and asks for the number on screen. Jordan reads it
+  out and the sign-in succeeds (the ~5-minute gap before the approval is
+  that call). The call itself is not in any log: only the partner's message
+  reports it, so drafts must attribute it to the partner. Minutes later the
   attacker creates an inbox rule that forwards invoice and payment emails to
   an outside address, moves them to RSS Feeds and marks them read. The
   attacker reads mail that day and again overnight using the existing session.
