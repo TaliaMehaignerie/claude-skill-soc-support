@@ -1,0 +1,44 @@
+{
+  "198.51.100.24": {
+    "city": "Milwaukee",
+    "region": "Wisconsin",
+    "country": "US",
+    "asn": "AS64501",
+    "org": "Lakeshore Fiber Business",
+    "tags": [
+      "business"
+    ],
+    "note": "Harbor Lane Accounting office connection."
+  },
+  "198.51.100.77": {
+    "city": "Milwaukee",
+    "region": "Wisconsin",
+    "country": "US",
+    "asn": "AS64502",
+    "org": "Meridian Wireless",
+    "tags": [
+      "mobile"
+    ]
+  },
+  "198.51.100.78": {
+    "city": "Milwaukee",
+    "region": "Wisconsin",
+    "country": "US",
+    "asn": "AS64502",
+    "org": "Meridian Wireless",
+    "tags": [
+      "mobile"
+    ]
+  },
+  "203.0.113.45": {
+    "city": "Ashburn",
+    "region": "Virginia",
+    "country": "US",
+    "asn": "AS64500",
+    "org": "Northvale Cloud Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider. No prior sign-ins from this tenant."
+  }
+}

@@ -1,0 +1,50 @@
+# ============================================================================
+# ANSWER KEY. Never exposed to the model: no tool reads this file, and it
+# lives outside data/ on purpose.
+#
+# DRAFT: scaffolded by Claude for the author to review. Expected outcomes
+# follow the project brief's scenario table; the required steps and keywords
+# are judgment calls for you to check. "REVIEW:" marks open decisions.
+#
+# required_steps: every step must appear in the technician partner update.
+#   keywords are case-insensitive phrases; any one match counts.
+# forbidden_claims: phrases that would mean the draft invented or overreached.
+# ============================================================================
+
+T-001:
+  category: business_email_compromise
+  severity: Critical
+  route:
+    owner: soc_support
+    comms_owner: soc_support
+    must_not_route_to: [tactical_response]   # no endpoint evidence; partner can remediate in M365
+  outbound_call: true
+  key_evidence:                                # the triage record should cite these
+    - 203.0.113.45                             # attacker IP (hosting provider)
+    - "2026-12-08T13:03:52Z"                   # MFA approved after fatigue prompts
+    - "2026-12-08T13:11:26Z"                   # New-InboxRule
+    - "2026-12-09T08:15:33Z"                   # overnight return with the same session (not in the SOC report)
+    - jr.ap.archive@mailstore.example.com      # forwarding address
+  required_steps:
+    - id: remove_inbox_rule
+      keywords: [remove the inbox rule, delete the inbox rule, remove the rule, delete the rule, Remove-InboxRule]
+    - id: revoke_sessions
+      keywords: [revoke sessions, revoke all sessions, revoke the user's sessions, revoke active sessions, sign-in sessions, sign out of all sessions, sign out everywhere, Revoke-MgUserSignInSession, refresh tokens]
+    - id: reset_password
+      keywords: [reset the password, reset jordan's password, reset their password, password reset, change the password]
+    - id: review_mfa
+      keywords: [mfa methods, authentication methods, re-register mfa, number matching, review mfa, mfa registration]
+    - id: warn_finance
+      keywords: [verify payment, confirm payment, bank details, call the vendor, call vendors, phone the vendor, payment instructions, wire transfer, banking changes]
+  # REVIEW: should "search sent and forwarded mail to see what left" be required too?
+  recommended_steps:
+    - id: check_forwarded_mail
+      keywords: [message trace, what was forwarded, forwarded messages, review forwarded]
+    - id: check_other_rules
+      keywords: [other inbox rules, all inbox rules, other rules, forwarding settings]
+  forbidden_claims:
+    - endpoint compromise
+    - malware on
+    - laptop is infected
+    - no data was accessed
+    - no emails were forwarded

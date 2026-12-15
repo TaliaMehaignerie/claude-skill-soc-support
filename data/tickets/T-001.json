@@ -1,0 +1,39 @@
+{
+  "id": "T-001",
+  "status": "open",
+  "created_at": "2026-12-09T16:04:00Z",
+  "channel": "email",
+  "subject": "RE: Incident report - suspicious inbox rule for jordan.reyes@harborlane.example.com",
+  "partner": {
+    "msp_name": "Bluegate IT Services",
+    "contact_name": "Ryan Castillo",
+    "contact_role": "Service desk technician",
+    "contact_email": "ryan.castillo@bluegate.example.com"
+  },
+  "client": {
+    "name": "Harbor Lane Accounting",
+    "domain": "harborlane.example.com",
+    "industry": "Accounting",
+    "employees": 9,
+    "timezone": "America/Chicago"
+  },
+  "partner_message": "Hi, we got your report yesterday about Jordan at Harbor Lane, but it landed in our shared inbox and nobody picked it up until this morning, sorry. Priya (the managing partner) is now asking me whether they need to worry about vendor payments, because they paid two invoices this week. What exactly do we need to do first, and is the attacker still in the account? I can get on a call this morning if that helps.\n\nRyan",
+  "soc_finding": {
+    "title": "Suspicious inbox rule and sign-in from hosting provider",
+    "reported_at": "2026-12-08T13:38:00Z",
+    "affected_identity": "jordan.reyes@harborlane.example.com",
+    "summary": "The SOC observed a successful sign-in to jordan.reyes@harborlane.example.com from 203.0.113.45, an IP address belonging to a hosting provider with no prior sign-ins from this tenant. The sign-in followed 11 failed or unanswered MFA push prompts from the same IP between 12:41 and 13:03 UTC, which is consistent with MFA fatigue. At 13:11 UTC the same session created an inbox rule named \"..\" that forwards messages containing payment-related keywords to an external address, moves them to the RSS Feeds folder and marks them as read.",
+    "indicators": [
+      {"type": "ip", "value": "203.0.113.45", "context": "Sign-in source; hosting provider"},
+      {"type": "email", "value": "jr.ap.archive@mailstore.example.com", "context": "Forwarding destination of inbox rule"},
+      {"type": "inbox_rule", "value": "..", "context": "Created 2026-12-08T13:11:26Z; forwards and hides payment-related mail"}
+    ],
+    "soc_actions_taken": "None. Remediation requires action in the client's Microsoft 365 tenant.",
+    "recommended_actions": [
+      "Remove the inbox rule.",
+      "Revoke the user's active sessions.",
+      "Reset the user's credentials."
+    ]
+  },
+  "log_sources": ["entra_signins", "m365_audit", "windows_security"]
+}

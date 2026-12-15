@@ -1,0 +1,95 @@
+import json
+import re
+
+import pytest
+import yaml
+
+from partner_desk import DATA_DIR, REPO_ROOT
+from partner_desk.generate import IPV4, generate
+from partner_desk.scenarios import SCENARIOS
+from partner_desk.synth import is_doc_ip
+
+
+@pytest.fixture(scope="module")
+def generated(tmp_path_factory):
+    out = tmp_path_factory.mktemp("data")
+    generate(seed=42, data_dir=out)
+    return out
+
+
+def test_same_seed_gives_identical_files(generated, tmp_path):
+    generate(seed=42, data_dir=tmp_path)
+    for path in generated.rglob("*.json*"):
+        assert path.read_bytes() == (tmp_path / path.relative_to(generated)).read_bytes(), path
+
+
+def test_committed_data_matches_seed_42(generated):
+    """The logs in data/ must be exactly what `generate --seed 42` produces."""
+    for path in generated.rglob("*.json*"):
+        committed = DATA_DIR / path.relative_to(generated)
+        assert committed.exists(), f"{committed} missing: run `uv run python -m partner_desk.generate`"
+        assert committed.read_bytes() == path.read_bytes(), f"{committed} is stale: rerun the generator"
+
+
+def test_different_seed_changes_noise_only(generated, tmp_path):
+    generate(seed=7, data_dir=tmp_path)
+    a = (generated / "logs/T-001/m365_audit.jsonl").read_text()
+    b = (tmp_path / "logs/T-001/m365_audit.jsonl").read_text()
+    assert a != b
+    assert "jr.ap.archive@mailstore.example.com" in b    # the attack is fixed, not random
+
+
+def _ticket(ticket_id):
+    return json.loads((DATA_DIR / "tickets" / f"{ticket_id}.json").read_text(encoding="utf-8"))
+
+
+def _all_logs(ticket_id):
+    return "".join(p.read_text(encoding="utf-8") for p in (DATA_DIR / "logs" / ticket_id).glob("*.jsonl"))
+
+
+@pytest.mark.parametrize("ticket_id", sorted(SCENARIOS))
+def test_ticket_facts_appear_in_logs(ticket_id):
+    """Every IP, email address and UTC time in the SOC finding must be backed by the logs."""
+    finding = json.dumps(_ticket(ticket_id)["soc_finding"])
+    logs = _all_logs(ticket_id)
+    for ip in IPV4.findall(finding):
+        assert ip in logs, ip
+    for email in re.findall(r"[\w.]+@[\w.-]+\.example\.com", finding):
+        assert email in logs, email
+    for exact in re.findall(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", finding):
+        if exact != _ticket(ticket_id)["soc_finding"]["reported_at"]:
+            assert exact in logs, exact
+
+
+@pytest.mark.parametrize("ticket_id", sorted(SCENARIOS))
+def test_ticket_is_created_after_its_logs(ticket_id):
+    ticket = _ticket(ticket_id)
+    assert SCENARIOS[ticket_id].WINDOW_END.strftime("%Y-%m-%dT%H:%M:%SZ") <= ticket["created_at"]
+    assert set(ticket["log_sources"]) == set(SCENARIOS[ticket_id].SOURCES)
+
+
+def test_answer_key_evidence_is_in_the_logs():
+    key = yaml.safe_load((REPO_ROOT / "evals" / "answer_key.yaml").read_text(encoding="utf-8"))
+    for ticket_id, entry in key.items():
+        logs = _all_logs(ticket_id)
+        for item in entry["key_evidence"]:
+            assert str(item) in logs, f"{ticket_id}: {item}"
+
+
+def test_every_ip_is_documented_and_safe():
+    intel = json.loads((DATA_DIR / "ip_intel.json").read_text(encoding="utf-8"))
+    for ticket_id in SCENARIOS:
+        for ip in set(IPV4.findall(_all_logs(ticket_id))) - {"127.0.0.1"}:
+            assert is_doc_ip(ip), ip
+            assert ip in intel, ip
+
+
+def test_answer_key_is_not_under_data():
+    assert not list(DATA_DIR.rglob("answer_key*"))
+
+
+def test_t001_endpoint_logs_are_clean():
+    """T-001 is identity-only: nothing in the Windows logs should involve the attacker."""
+    windows = (DATA_DIR / "logs/T-001/windows_security.jsonl").read_text(encoding="utf-8")
+    assert "203.0.113.45" not in windows
+    assert "7045" not in windows

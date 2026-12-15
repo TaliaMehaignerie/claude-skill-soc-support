@@ -1,8 +1,9 @@
 # ============================================================================
 # DRAFT: scaffolded by Claude for the author to review and rewrite.
 #
-# This file is the author's judgment: how severe a ticket is, who owns it,
-# and when to pick up the phone. Every "REVIEW:" comment marks a decision
+# This file is the author's judgment: how severe a ticket is, which internal
+# team owns it (routing), and when SOC Support should call the partner (the
+# MSP). Every "REVIEW:" comment marks a decision
 # that should be made or reworded in your own voice. Delete each REVIEW
 # comment once you've decided, and set meta.status to "author-reviewed".
 #
