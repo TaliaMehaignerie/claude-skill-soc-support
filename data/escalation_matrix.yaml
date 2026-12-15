@@ -1,18 +1,13 @@
 # ============================================================================
-# DRAFT: scaffolded by Claude for the author to review and rewrite.
-#
 # This file is the author's judgment: how severe a ticket is, which internal
 # team owns it (routing), and when SOC Support should call the partner (the
-# MSP). Every "REVIEW:" comment marks a decision
-# that should be made or reworded in your own voice. Delete each REVIEW
-# comment once you've decided, and set meta.status to "author-reviewed".
-#
+# MSP).
 # These severity levels and routing rules are the author's own design for a
 # portfolio project. They are NOT Huntress's internal process.
 # ============================================================================
 
 meta:
-  status: draft-for-author-review   # change to author-reviewed when done
+  status: author-reviewed
   version: 0.1
   disclaimer: >-
     Severity levels and routing rules are the author's own design, modeled on
@@ -72,7 +67,7 @@ severity_levels:
       - Attacker has set up persistence that moves money or data (for example, a mail-forwarding rule).
       - Compromise spans more than one area, such as an endpoint and an identity.
     examples: [business email compromise with forwarding rule, stolen session token replayed after infostealer]
-    partner_update_within: 1 hour           # REVIEW: internal target, never promised to the partner
+    partner_update_within: 1 hour
     next_check: 1 hour
     outbound_call: required
 
@@ -87,7 +82,7 @@ severity_levels:
     examples: [RDP brute force followed by success, unknown ScreenConnect client installed from a browser download]
     partner_update_within: 4 hours
     next_check: 4 hours
-    outbound_call: recommended               # REVIEW: required if the partner hasn't acknowledged within the update window?
+    outbound_call: recommended   # becomes required if the partner doesn't acknowledge: see outbound_call.required_when
 
   - level: Medium
     definition: >-
@@ -99,7 +94,7 @@ severity_levels:
     examples: [partner upset that a laptop was isolated during quarter close]
     partner_update_within: same business day
     next_check: next business day
-    outbound_call: optional                  # REVIEW: offer a call when the partner is upset?
+    outbound_call: optional      # offered if the partner is upset: see outbound_call.offer_when
 
   - level: Low
     definition: >-
@@ -122,11 +117,10 @@ severity_levels:
     next_check: none
     outbound_call: not_needed
 
-# Severity modifiers. REVIEW: do you want these, or should severity stay purely evidence-based?
 severity_modifiers:
   raise_one_level_when:
-    - The affected account belongs to finance, an executive or an administrator.
-    - The partner reports that money has already moved or data has already left.
+    - The affected account belongs to finance, an executive or an administrator and is actively compromised and/or not yet contained.
+    - The partner reports that money has already moved or data has already left, even if the logs don't show it yet. Escalate first, and lower again only once the evidence rules it out.
   never_lower_because:
     - The partner is busy or asks us to wait.
     - The activity happened outside business hours.
@@ -152,7 +146,6 @@ categories:
       365 (remove rule, revoke sessions, reset password, review MFA).
       Escalate to Tactical Response if evidence shows endpoint compromise
       too, or if the partner cannot complete the steps.
-    # REVIEW: this is the key line between T-001 and T-004. Agree with where it falls?
 
   identity_and_endpoint_compromise:
     description: Evidence of compromise across both an endpoint and an identity, such as an infostealer followed by session-token reuse.
@@ -244,9 +237,10 @@ categories:
 outbound_call:
   required_when:
     - Severity is Critical.
-    - Severity is High and the partner has not acknowledged the written update within its window.   # REVIEW
+    - Severity is High and the partner has not acknowledged the written update within its window.
   recommended_when:
     - The partner must make a decision only they can make (for example, "is this your tool?").
+  offer_when:
     - The partner is upset and a written reply has not settled it.
   call_prep_brief_for: [Critical, High]
 

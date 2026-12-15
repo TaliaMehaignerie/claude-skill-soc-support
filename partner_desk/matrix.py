@@ -62,6 +62,7 @@ class Category(_Strict):
 class OutboundCall(_Strict):
     required_when: list[str]
     recommended_when: list[str] = []
+    offer_when: list[str] = []
     call_prep_brief_for: list[Severity]
 
 
