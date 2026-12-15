@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "partner-desk": {
+      "command": "uv",
+      "args": ["run", "partner-desk-mcp"]
+    }
+  }
+}
