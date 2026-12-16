@@ -17,7 +17,7 @@ def test_frontmatter():
 
 
 def test_draft_types_match_save_draft():
-    in_skill = set(re.findall(r"^\| `(\w+)` \|", SKILL, flags=re.M))
+    in_skill = set(re.findall(r"^\s*\| `(\w+)` \|", SKILL, flags=re.M))
     assert in_skill == set(tools.DRAFT_TYPES)
 
 
