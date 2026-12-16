@@ -10,6 +10,7 @@ dependencies = [
     "pydantic>=2.6",
     "pyyaml>=6.0",
     "textstat>=0.7",
+    "tzdata>=2024.1",   # time zones on Windows, for local-time grounding
 ]
 
 [project.optional-dependencies]
@@ -31,3 +32,4 @@ packages = ["partner_desk"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

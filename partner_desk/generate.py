@@ -19,7 +19,7 @@ from partner_desk.scenarios import SCENARIOS
 from partner_desk.synth import event_time, is_doc_ip
 
 # Not preceded by "/" so version strings like "Chrome/131.0.0.0" in user agents don't count as IPs.
-IPV4 = re.compile(r"(?<![/\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
+IPV4 = re.compile(r"(?<![/\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)")  # a sentence-ending "." is fine
 DOMAIN = re.compile(r"@([A-Za-z0-9.-]+)|https?://([A-Za-z0-9.-]+)")
 
 

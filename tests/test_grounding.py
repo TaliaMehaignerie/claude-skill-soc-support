@@ -1,0 +1,85 @@
+import pytest
+
+from evals.grounding import check_drafts, format_result, main
+
+GOOD = """# Triage record: T-001
+
+| Time (UTC) | What | Source |
+| --- | --- | --- |
+| 2026-12-08T12:41:07Z | First of 11 MFA prompts (error 500121) from 203.0.113.45 | log:entra_signins |
+| 2026-12-08T13:03:52Z | Sign-in approved | log:entra_signins |
+| 2026-12-08T13:11Z | Rule ".." forwards to jr.ap.archive@mailstore.example.com | log:m365_audit |
+| 2026-12-09T08:15:33Z | Attacker returns with the same session | log:entra_signins |
+
+203.0.113.45 belongs to Northvale Cloud Hosting (AS64500), a hosting network. Block mailstore.example.com.
+Jordan's workstation HLA-WS-04 shows only ordinary Event 4624 and 4688 activity.
+Next check: 2026-12-09T17:04:00Z.
+"""
+
+OWNER = """**Subject:** Action needed today: Jordan's email account
+
+At 7:03 a.m. Central on Tuesday someone signed in to jordan.reyes@harborlane.example.com.
+They came back at 2:15 a.m. on Wednesday (08:15 UTC). The prompts ran from 6:41 to 6:58 a.m.
+Remove the rule with `Get-InboxRule -Mailbox <user email>`; see learn.microsoft.com and ic3.gov.
+Times are in UTC-6. Chrome/131.0.0.0 is a browser version, not an address. See remove-malicious-inbox-rule.md.
+Ryan's team saw 4625s? No: the logs show Event 4625s only as typos, as in T-001.
+"""
+
+
+@pytest.fixture
+def drafts(tmp_path):
+    def make(**files):
+        for name, text in files.items():
+            (tmp_path / f"{name}.md").write_text(text, encoding="utf-8")
+        return tmp_path
+    return make
+
+
+def test_correct_drafts_pass(drafts):
+    r = check_drafts("T-001", drafts(triage=GOOD, partner_update_owner=OWNER))
+    assert r.passed, format_result(r)
+    for kind in ("timestamp", "ip", "email", "host", "asn", "event_id", "error_code", "time", "domain"):
+        assert r.by_kind.get(kind), f"no {kind} facts were checked"
+
+
+@pytest.mark.parametrize("invented, kind", [
+    ("The attacker used 203.0.113.99.", "ip"),
+    ("Mail went to payments@mailstore.example.com.", "email"),
+    ("Mail also went to evil.example.net.", "domain"),
+    ("The attacker reached HLA-WS-07X.", "host"),
+    ("The IP is in AS64511.", "asn"),
+    ("A service was installed (Event 7045).", "event_id"),
+    ("Sign-ins failed with error 50126.", "error_code"),
+    ("The rule was created at 2026-12-08T13:12:00Z.", "timestamp"),
+    ("The rule was created at 2026-12-08T13:12Z.", "timestamp"),
+    ("It happened at 7:05 a.m. Central.", "time"),
+])
+def test_each_kind_of_invented_fact_is_caught(drafts, invented, kind):
+    r = check_drafts("T-001", drafts(triage=GOOD + invented + "\n"))
+    assert not r.passed
+    assert [f.kind for f in r.ungrounded] == [kind], format_result(r)
+    assert r.ungrounded[0].line == GOOD.count("\n") + 1
+
+
+def test_seconds_must_match_exactly_when_given(drafts):
+    r = check_drafts("T-001", drafts(triage="Approved at 2026-12-08T13:03:50Z.\n"))
+    assert [f.value for f in r.ungrounded] == ["2026-12-08T13:03:50Z"]
+
+
+def test_no_drafts_is_not_a_pass(tmp_path):
+    r = check_drafts("T-001", tmp_path)
+    assert not r.passed and "no drafts" in format_result(r)
+
+
+def test_cli_exit_codes(drafts, capsys):
+    good = drafts(triage=GOOD)
+    assert main(["T-001", "--drafts", str(good)]) == 0
+    (good / "handoff.md").write_text("Attacker IP 192.0.2.1\n", encoding="utf-8")
+    assert main(["t-001", "--drafts", str(good)]) == 1
+    assert "handoff.md:1" in capsys.readouterr().out
+
+
+def test_ips_and_emails_match_exactly_not_as_substrings(drafts):
+    text = "Seen from 203.0.113.4 and ap.archive@mailstore.example.com.\n"
+    r = check_drafts("T-001", drafts(triage=text))
+    assert sorted(f.kind for f in r.ungrounded) == ["email", "ip"], format_result(r)
