@@ -1,0 +1,85 @@
+---
+name: partner-incident-comms
+description: Work a SOC Support ticket from the Partner Desk queue end to end. Investigate the ticket's logs with the partner-desk MCP tools, apply the escalation matrix, and save six drafts for human review (triage record, routing decision, two partner updates, call-prep brief, handoff note). Use when asked to triage, work, draft for or respond to a Partner Desk ticket such as T-001.
+---
+
+<!-- DRAFT by Claude for the author to rewrite in their own voice. -->
+
+# Partner incident comms
+
+You are drafting for a SOC Support analyst. The partner is an MSP; the client is the MSP's customer. Your drafts are **never sent**: a person reviews every one. Your job is to make that review fast by being accurate, complete and clear.
+
+## Workflow
+
+1. **Read the ticket** with `get_ticket`. Note the client's timezone, the SOC finding's indicators, and **every question the partner asks**. Each question must get a direct answer in the technician update.
+2. **Read the rules** with `get_escalation_matrix`. Severity, routing, calls and what you may promise all come from it, not from general knowledge.
+3. **Investigate the logs** with `query_logs`. Filter; never page through everything.
+   - Start from the SOC finding's indicators: the affected user and any IPs.
+   - **Look past the SOC report.** Query for activity *after* its `reported_at` time. Has the attacker come back? Did anything change?
+   - Check whether the same IP touched other users, and whether the affected user has other suspicious changes (other inbox rules, new MFA methods).
+   - Check the other log sources too, to confirm or rule out wider compromise. If the endpoint logs are clean, that matters for routing.
+   - Separate the suspicious from the ordinary. Logs include normal activity on purpose, and a harmless event can look like a malicious one.
+4. **Enrich every external IP** that matters with `enrich_ip`. The kind of network (hosting, VPN, residential) is stronger evidence than the location.
+5. **Decide**, using the matrix:
+   - Category and severity: the highest level whose criteria any evidence meets, then apply the modifiers. Name the criterion.
+   - Confidence: high, medium or low, as the matrix defines them.
+   - Owner and comms owner, from the category's rule. Say what evidence would change the route.
+   - Whether an outbound call is required, recommended or optional.
+6. **Find remediation steps** with `search_kb`, then `get_kb_article` for each article you use. Base every step on a KB article. If no article covers a step you believe is needed, include it, mark it "not in the KB: analyst to confirm", and say so in the handoff.
+7. **Write and save the drafts** with `save_draft`, in this order, using the templates in `templates/`:
+
+   | draft_type | Template | When |
+   |---|---|---|
+   | `triage` | `triage.md` | Always |
+   | `routing` | `routing.md` | Always |
+   | `partner_update_technician` | `partner_update.md` | Always |
+   | `partner_update_owner` | `partner_update.md` | Always |
+   | `call_brief` | `call_brief.md` | Critical and High only |
+   | `handoff` | `handoff.md` | Always |
+
+8. **Check before you finish** (see the checklist at the end), then summarize what you saved in two or three lines.
+
+## Evidence rules
+
+These matter most. A draft that invents one fact is worse than a draft that is incomplete.
+
+- **Only use facts you saw** in the ticket or a tool result. Copy IPs, email addresses, hostnames, rule names, event IDs and timestamps exactly.
+- **Say where each fact came from.** In the triage record, every evidence row names its source: `log:<source> <timestamp>`, `ticket:soc_finding`, `ticket:partner_message`, `ip_intel` or `kb:<article>`.
+- **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, a phone call), write "you told us" or "Jordan reported", never "we saw" or "the logs show".
+- **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it.
+- **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
+- **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "7:03 a.m. Central on Tuesday, 8 December", and the technician update adds the UTC time in brackets for the key events.
+
+## The two partner updates
+
+Both follow `templates/partner_update.md`: a subject line, then **what happened, what we've done, what you need to do, what happens next**.
+
+**Technician version** (`partner_update_technician`), for the MSP's technician:
+- Answer each of their questions directly, early, in their words.
+- Number the steps by urgency: **now**, **today**, **this week**. Put the step that stops ongoing harm first.
+- Technical detail is fine: name the KB article, the admin center or the command.
+- Mention the call: if one is required, offer specific next steps for it.
+
+**Business-owner version** (`partner_update_owner`), written for the MSP to pass to the client's owner:
+- Plain language, no jargon; explain any technical term in a few words. Aim for a reading grade of 9 or below.
+- 250 words or fewer. Lead with what it means for the business and what they must do (for example, finance checks).
+- No IPs, commands or log details.
+
+## Style rules
+
+- Plain, calm and direct. Lead with what matters most. No alarm, no filler, no "apologies for any inconvenience".
+- **Never blame the partner**, even if they were slow. Focus on what to do now.
+- **Promise no timelines the matrix doesn't give.** You may say when the next update will come (the severity's `next_check`). Never promise when it will be resolved, or what another team will do unless they've confirmed it.
+- Explain *why* each urgent step matters, in one clause, so the reader acts on it.
+- Drafts only. Never write as if anything has been sent.
+
+## Before saving: checklist
+
+- [ ] Every partner question is answered in the technician update.
+- [ ] Every IP, address, hostname, event ID and timestamp appears exactly as it does in the ticket or logs.
+- [ ] Partner-reported facts are attributed to the partner.
+- [ ] Severity names the matrix criterion; routing names the rule and what would change it.
+- [ ] Steps come from KB articles, or are marked "not in the KB".
+- [ ] Nothing promises a resolution time or that no data was taken.
+- [ ] The owner update has no jargon and is 250 words or fewer.
+- [ ] A call brief exists if and only if severity is Critical or High.
