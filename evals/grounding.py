@@ -16,6 +16,11 @@ each one up:
   error_code "error 500121"                  -> error codes in the logs
   timestamp  ISO 8601 UTC times              -> times in the ticket and logs (exact if seconds given)
   time       clock times like 7:03 a.m.      -> the same times, in UTC or the client's timezone
+             A time right after scheduling words ("call at 10:30", "next update by 11:00") is a
+             proposal, not a claim about the logs: it is counted as proposed_time and not checked.
+             Clock times carry no date, so to stay strict they must match a ticket time or an event
+             involving someone or something the drafts mention (a user, IP, host or address), and
+             respect a.m./p.m. and "UTC" vs local when the draft states them.
 
 IPs, emails and domains must match exactly, not as substrings.
 
@@ -52,6 +57,7 @@ EVENT_ID = re.compile(r"\bevent(?:\s*id)?s?\s*[:#]?\s*(\d{4})s?\b", re.I)
 ERROR_CODE = re.compile(r"\berror(?:\s*code)?\s*[:#]?\s*(\d{5,6})\b", re.I)
 ISO = re.compile(r"\b(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:\d{2})?")
 CLOCK = re.compile(r"(?<![\d:T-])(\d{1,2}):(\d{2})(?::\d{2})?(?![\d:])")
+SCHEDULING = re.compile(r"\b(call|schedule|meet|meeting|speak|talk|next update|next check|check in|follow[- ]up|update you|available|free)\b[^.!?\n]{0,40}$", re.I)
 
 TICKET_ID = re.compile(r"^T-\d{3}$")
 RESERVED = re.compile(r"(?:^|\.)example\.(?:com|net|org)$", re.I)
@@ -107,6 +113,7 @@ class TicketData:
         self.error_codes: set[int] = set()
         self.hosts: set[str] = set()
         times: set[datetime] = set()
+        self.events: list[tuple[datetime, frozenset[str]]] = []
         for path in sorted((data_dir / "logs" / ticket_id).glob("*.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():
                 log_lines.append(line)
@@ -115,6 +122,7 @@ class TicketData:
                     self.event_ids.add(int(e["EventID"]))
                 if "Computer" in e:
                     self.hosts.add(e["Computer"].upper())
+                self.events.append((_parse_utc(_raw_time(e)), _entities(e)))
                 code = (e.get("status") or {}).get("errorCode")
                 if code:
                     self.error_codes.add(int(code))
@@ -128,17 +136,19 @@ class TicketData:
 
         for m in ISO.finditer(self.text):
             times.add(_parse_utc(m.group(0) if m.group(5) else m.group(0) + "Z"))
+        self.ticket_times = {_parse_utc(m.group(0) if m.group(5) else m.group(0) + "Z")
+                             for m in ISO.finditer(ticket_text)}
         created = _parse_utc(self.ticket["created_at"])
         for level in load_matrix().severity_levels:
             delta = _duration(level.next_check)
             if delta:
                 times.add(created + delta)
+                self.ticket_times.add(created + delta)
         self.times = times
         self.minutes = {t.replace(second=0) for t in times}
 
-        tz = ZoneInfo(self.ticket.get("client", {}).get("timezone", "UTC"))
-        self.clock_times = {(t.hour % 12, t.minute) for t in times} | \
-                           {(t.astimezone(tz).hour % 12, t.astimezone(tz).minute) for t in times}
+        self.tz = ZoneInfo(self.ticket.get("client", {}).get("timezone", "UTC"))
+        self.set_focus("")
 
         intel = json.loads((data_dir / "ip_intel.json").read_text(encoding="utf-8"))
         self.asns = {intel[ip]["asn"] for ip in self.ips if ip in intel}
@@ -146,6 +156,59 @@ class TicketData:
         kb = "\n".join(p.read_text(encoding="utf-8") for p in sorted((data_dir / "kb").glob("*.md")))
         self.domains |= {d.lower() for d in DOMAIN.findall(EMAIL.sub(" ", kb))}
         self.kb_event_ids = {int(m.group(1)) for m in EVENT_ID.finditer(kb)}
+
+
+
+    def set_focus(self, drafts_text: str) -> None:
+        """Limit clock-time matching to events involving what the drafts mention (all events if none)."""
+        text = drafts_text.lower()
+        relevant = [t for t, ents in self.events if any(ent in text for ent in ents)]
+        pool = set(relevant or [t for t, _ in self.events]) | self.ticket_times
+        self.clock_utc = {(t.hour, t.minute) for t in pool}
+        self.clock_local = {(t.astimezone(self.tz).hour, t.astimezone(self.tz).minute) for t in pool}
+
+
+def _raw_time(e: dict) -> str:
+    return e.get("createdDateTime") or e.get("CreationTime") or e.get("TimeCreated") or e.get("timestamp")
+
+
+def _entities(e: dict) -> frozenset[str]:
+    data = e.get("EventData", {})
+    vals = {e.get("ipAddress"), e.get("ClientIP"), data.get("IpAddress"), e.get("userPrincipalName"),
+            e.get("UserId"), data.get("TargetUserName"), data.get("SubjectUserName"), e.get("Computer")}
+    out = set()
+    for v in filter(None, vals):
+        v = v.lower()
+        if v == "127.0.0.1":
+            continue
+        out.add(v)
+        local = v.split("@")[0]
+        out.add(local)
+        out.add(local.split(".")[0])                     # first name, e.g. "jordan"
+    if e.get("userDisplayName"):
+        out.add(e["userDisplayName"].split()[0].lower())
+    return frozenset(x for x in out if len(x) >= 3)
+
+
+AMPM = re.compile(r"\s*([ap])\.?\s?m\b\.?", re.I)
+UTC_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:UTC|GMT|Z\b)", re.I)
+LOCAL_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:Central|CT\b|CST\b|local)", re.I)
+
+
+def _clock_ok(m: re.Match, data: "TicketData") -> bool:
+    hour, minute = int(m.group(1)), int(m.group(2))
+    after = m.string[m.end():m.end() + 20]
+    ap = AMPM.match(after)
+    if UTC_AFTER.match(after):
+        pools = [data.clock_utc]
+    elif LOCAL_AFTER.match(after):
+        pools = [data.clock_local]
+    else:
+        pools = [data.clock_utc, data.clock_local]
+    if ap:
+        h24 = hour % 12 + (12 if ap.group(1).lower() == "p" else 0)
+        return any((h24, minute) in pool for pool in pools)
+    return any((h % 12, mm) == (hour % 12, minute) for pool in pools for h, mm in pool)
 
 
 # --------------------------------------------------------------------------
@@ -175,7 +238,7 @@ def _facts(line: str):
     for m in ERROR_CODE.finditer(no_email):
         yield "error_code", m.group(1)
     for m in CLOCK.finditer(no_email):
-        yield "time", m
+        yield ("proposed_time" if SCHEDULING.search(no_email[:m.start()]) else "time"), m
 
 
 def _grounded(kind: str, value, data: TicketData) -> bool:
@@ -183,8 +246,10 @@ def _grounded(kind: str, value, data: TicketData) -> bool:
         date, hh, mm, ss, zone = value.groups()
         t = _parse_utc(f"{date}T{hh}:{mm}:{ss or '00'}{zone or 'Z'}")
         return t in data.times if ss else t in data.minutes
+    if kind == "proposed_time":
+        return True
     if kind == "time":
-        return (int(value.group(1)) % 12, int(value.group(2))) in data.clock_times
+        return _clock_ok(value, data)
     if kind == "ip":
         return value in data.ips
     if kind == "email":
@@ -206,6 +271,7 @@ def check_drafts(ticket_id: str, drafts_dir: Path | None = None, data_dir: Path 
     drafts_dir = drafts_dir or OUTPUTS_DIR / ticket_id
     data = TicketData(ticket_id, data_dir)
     files = sorted(drafts_dir.glob("*.md")) if drafts_dir.exists() else []
+    data.set_focus("\n".join(f.read_text(encoding="utf-8") for f in files))
     result = GroundingResult(ticket_id, [f.name for f in files])
     for f in files:
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), start=1):

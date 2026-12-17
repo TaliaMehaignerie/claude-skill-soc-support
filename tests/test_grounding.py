@@ -83,3 +83,13 @@ def test_ips_and_emails_match_exactly_not_as_substrings(drafts):
     text = "Seen from 203.0.113.4 and ap.archive@mailstore.example.com.\n"
     r = check_drafts("T-001", drafts(triage=text))
     assert sorted(f.kind for f in r.ungrounded) == ["email", "ip"], format_result(r)
+
+
+@pytest.mark.parametrize("line, kind, ok", [
+    ("Can we schedule a call for 10:30 a.m. Central?", "proposed_time", True),
+    ("I'll send the next update by 11:15 a.m.", "proposed_time", True),
+    ("The attacker signed in at 10:30 a.m.", "time", False),        # a claim about the logs
+])
+def test_proposed_times_are_not_checked_against_logs(drafts, line, kind, ok):
+    r = check_drafts("T-001", drafts(triage=line + "\n"))
+    assert kind in r.by_kind and r.passed is ok, format_result(r)
