@@ -49,7 +49,7 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 - **Put identifiers in backticks** (rule names, addresses, hostnames, commands) and copy them character for character, even when they look like typos or are only punctuation. Attackers choose odd names on purpose.
 - **Say where each fact came from.** In the triage record, every evidence row names its source: `log:<source> <timestamp>`, `ticket:soc_finding`, `ticket:partner_message`, `ip_intel` or `kb:<article>`.
 - **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, something a user told them), write "you told us" or "the user reported", never "we saw" or "the logs show". Attribute plainly, without bold or quotation marks: the aim is accuracy, not distance from the partner.
-- **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it.
+- **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it. Scope every "no sign" to what was reviewed, and if something hasn't been checked yet (such as other mailboxes), say so rather than implying all is clear. This applies to the owner update too: "in the records we reviewed".
 - **Presence is not proof either.** A rule, setting or permission shows what *could* happen, not what did. Say "the rule forwards any matching mail", not "the rule has been sending mail", unless a log shows a message actually sent.
 - **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
 - **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "9:15 a.m. Eastern on Monday, 2 March", and the technician update adds the UTC time in brackets for the key events.
@@ -75,7 +75,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 ## Style rules
 
 - Plain, calm and direct. Lead with what matters most. No alarm, no filler, no "apologies for any inconvenience".
-- **Subject lines** are specific and urgent without shouting: no capitals for emphasis, no commands.
+- **Subject lines** name the situation and, if needed, the urgency ("action needed today"), without shouting: no capitals for emphasis, and no remediation steps such as "reset the password now". The steps belong in the email.
 - **Bold only the urgency labels** (now, today, this week) **and on-screen labels** the reader has to find, such as a menu item or button (select **Save**). Never bold the partner's words, their questions, or who reported a fact.
 - **Write as "we"**, never as "SOC Support" in the third person, and **name the client** (for example, "Riverside Dental's Microsoft 365") rather than "the client". "Tenant" is fine for technicians, not for business owners.
 - **Frame handovers, not inaction.** Say "these fixes have to be made in the client's Microsoft 365, so they're steps for your team", not "we have taken no action".

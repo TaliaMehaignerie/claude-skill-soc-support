@@ -67,8 +67,11 @@
         "third_person": []
       },
       "subject": {
-        "pass": true,
-        "shouting": []
+        "pass": false,
+        "shouting": [],
+        "commands": [
+          "Harbor Lane: attacker was in Jordan's mailbox again early Wednesday, revoke sessions now"
+        ]
       }
     },
     "recommended_steps": {

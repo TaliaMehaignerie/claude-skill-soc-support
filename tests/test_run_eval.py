@@ -51,7 +51,7 @@ def test_table_field_and_team_key():
 
 TRIAGE = "| Category | `business_email_compromise` |\n| Severity | Critical |\n"
 ROUTING = "| Owner | SOC Support |\n| Outbound call | required |\n"
-TECH = """**Subject:** Jordan's account: lock it down today
+TECH = """**Subject:** Jordan's account: action needed today
 
 Hi Ryan,
 
@@ -102,7 +102,8 @@ def test_missing_call_brief_fails_for_critical(drafts):
 @pytest.mark.parametrize("old, new, check", [
     ("Hi Ryan,", "Hi Ryan, you asked **is the attacker still in?**", "bold"),
     ("We reviewed the logs.", "SOC Support has taken no action.", "voice"),
-    ("lock it down today", "LOCK IT DOWN NOW", "subject"),
+    ("action needed today", "ACTION NEEDED NOW", "subject"),
+    ("action needed today", "attacker back early Wednesday, revoke sessions now", "subject"),  # run 4
     ("We reviewed the logs.", "We reviewed the logs. " + "More detail here. " * 150, "tech_length"),
 ])
 def test_style_problems_are_reported(drafts, old, new, check):

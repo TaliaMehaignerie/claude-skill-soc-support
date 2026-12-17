@@ -20,7 +20,7 @@ Style checks (reported, not failing; they follow the author's Skill rules):
   tech length     technician update <= 450 words
   bold            bold only on urgency labels (now / today / this week) and on-screen UI labels
   voice           no third-person "SOC Support has/is/will ..." in partner updates
-  subject         no shouting (all-caps words, exclamation marks)
+  subject         no shouting (all-caps words, exclamation marks) and no remediation steps
 """
 
 from __future__ import annotations
@@ -53,6 +53,9 @@ NEGATIONS = {"no", "not", "never", "without", "nothing", "none", "isn't", "wasn'
              "didn't", "aren't", "weren't", "cannot", "can't", "ruled"}
 HYPOTHETICAL = {"would", "could", "if", "whether"}
 URGENCY_LABELS = ("now", "today", "this week", "subject")
+# Remediation verbs that mean a subject line is giving a step instead of naming the situation.
+SUBJECT_COMMANDS = {"revoke", "reset", "remove", "block", "delete", "disable", "lock", "run", "rotate", "wipe",
+                    "isolate", "uninstall"}
 ACRONYMS = {"MFA", "SOC", "IP", "BEC", "RDP", "EDR", "SIEM", "ITDR", "ACH", "UTC", "IT",
             "KB", "AD", "CFO", "MSP", "VPN", "FBI", "IC3", "OWA", "CT", "CST"}
 
@@ -212,7 +215,8 @@ def score_ticket(ticket_id: str, key: dict, drafts_dir: Path | None = None) -> d
     subjects = re.findall(r"^\*\*Subject:\*\*\s*(.+)$", tech + "\n" + owner, flags=re.M)
     shouting = [s for s in subjects if "!" in s or any(w.isupper() and len(w) >= 3 and w not in ACRONYMS
                                                         for w in re.findall(r"[A-Za-z]+", s))]
-    style["subject"] = {"pass": not shouting, "shouting": shouting}
+    commands = [s for s in subjects if set(words(s)) & SUBJECT_COMMANDS]
+    style["subject"] = {"pass": not shouting and not commands, "shouting": shouting, "commands": commands}
 
     return {"ticket": ticket_id, "drafts": sorted(p.name for p in d.glob("*.md")),
             "pass": all(c["pass"] for c in hard.values()), "hard": hard, "style": style,
@@ -259,7 +263,8 @@ def to_markdown(results: list[dict]) -> str:
                          + (f", missing {[k for k, v in rec.items() if not v]}" if not all(rec.values()) else ""))
         if h["forbidden"]["found"]:
             lines.append(f"- Forbidden claims: {h['forbidden']['found']}")
-        for name, label in (("bold", "other_bold"), ("voice", "third_person"), ("subject", "shouting")):
+        for name, label in (("bold", "other_bold"), ("voice", "third_person"),
+                            ("subject", "shouting"), ("subject", "commands")):
             if s[name][label]:
                 lines.append(f"- {name.capitalize()}: {s[name][label]}")
         lines.append("")
