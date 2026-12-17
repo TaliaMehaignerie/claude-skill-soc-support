@@ -1,43 +1,41 @@
-**Subject:** T-001 Harbor Lane: attacker likely still in Jordan Reyes's mailbox. Please start now and let's call
+**Subject:** URGENT: Jordan Reyes's account is compromised and the attacker came back on 9 Dec. Lock it down now.
 
 Hi Ryan,
 
-Short answer to both questions: assume the attacker is still in Jordan's account, and the first thing to do is block sign-in, reset the password and revoke sessions in Entra.
+Thanks for the detail. Start with the account lockdown below and have Priya's team check the two paid invoices at the same time.
 
 ## What happened
-- **Is the attacker still in the account?** Treat it as yes. The logs show they signed in again at 2:15 a.m. Central on Wednesday, 9 December [2026-12-09T08:15:33Z] without an MFA prompt. They read mail until 2:37 a.m. [08:37:58Z]. The logs we have show no activity from them after that, but nothing shows their session ended, the password was changed or the rule was removed.
-- **How they got in.** From 6:41 a.m. Central on Tuesday, 8 December [2026-12-08T12:41:07Z], 11 MFA prompts were sent to Jordan from 203.0.113.45, a hosting provider (Northvale Cloud Hosting). At 7:03 a.m. [13:03:52Z] a prompt was approved and the attacker was in.
-- **The call Jordan took.** You told us a caller posing as your help desk asked Jordan to read out "the number on the screen", and Jordan did. That fits the sign-in: approval came about five minutes after the last failed prompt. We can't prove from the logs that the call caused it, and it was not you. We are treating the account as compromised.
-- **The rule.** At 7:11 a.m. [13:11:26Z] the attacker created an inbox rule named ".". It forwards mail containing "invoice;payment;remittance;wire;ACH;bank details" to jr.ap.archive@mailstore.example.com, moves it to RSS Feeds and marks it read.
-- **Mail access.** The logs show the attacker opening mail in Jordan's mailbox on both days. They don't show which messages.
-- **Wider compromise.** The logs we have show no other user signing in from 203.0.113.45 and no other rule like this one. The Windows events we checked show no sign of compromise on Jordan's PC (HLA-WS-04).
+You asked **is the attacker still in the account?** We can't confirm either way, so please treat it as yes. The attacker was still using Jordan's session after our report. The logs we have show the attacker IP `203.0.113.45` (a hosting provider, Northvale Cloud Hosting) signing in again at 2:15 a.m. Central on Wednesday, 9 December [2026-12-09T08:15:33Z]. It did not need a new MFA approval because it reused an existing session. It then read mail until 2:37 a.m. Central [2026-12-09T08:37:58Z]. The logs we have show nothing after that, but nothing in them shows the sessions being revoked or the rule being removed.
+
+How it started:
+- From 6:41 a.m. to 6:58 a.m. Central on Tuesday, 8 December [12:41:07Z to 12:58:46Z], there were 11 failed MFA prompts for `jordan.reyes@harborlane.example.com` from `203.0.113.45`.
+- At 7:03 a.m. Central [2026-12-08T13:03:52Z] a prompt was approved and the attacker signed in.
+- At 7:11 a.m. Central [2026-12-08T13:11:26Z] the attacker created an inbox rule named `..`. It matches mail containing `invoice;payment;remittance;wire;ACH;bank details`. It forwards that mail to `jr.ap.archive@mailstore.example.com`, moves it to `RSS Feeds` and marks it read.
+
+About the call: **you told us** someone claiming to be your help desk phoned Jordan after the prompts and Jordan read out "the number on the screen". That wasn't us. The logs don't show the call itself, but the timing fits the approval at 7:03 a.m. Central. Treat Jordan's account as fully compromised, and don't blame Jordan.
+
+**Vendor payments.** Yes, Priya should check them. The forwarding rule forwards any matching mail, and the attacker read mail from the account. The logs we have don't show what was forwarded or which messages were read. The exposure window starts at 7:03 a.m. Central on Tuesday, 8 December and runs until sessions are revoked.
 
 ## What we've done
-- Investigated the logs and confirmed the compromise.
-- Checked the other users and the endpoint logs (see above).
-- Written the steps below from our knowledge base. We can't make changes in Harbor Lane's Microsoft 365 tenant, so these steps need your admin account.
+We reviewed the sign-in, mail audit and workstation logs for Jordan's account. SOC Support has taken no action in the client's tenant, because the fixes have to be made there. The logs we have show no other user signing in from `203.0.113.45` and no sign of compromise on Jordan's workstation `HLA-WS-04`. That is a partial check, not a clean bill of health.
 
 ## What you need to do
-**Now**
-1. **Block sign-in, reset the password, revoke sessions** (KB: revoke-sessions-and-reset-password). In the Entra admin center, clear **Account enabled**, reset the password with a temporary one, then **Revoke sessions**. This ends the attacker's session, which is what let them back in at 2:15 a.m. If the account syncs from on-premises AD, reset it there. Give Jordan the new password by phone, not email. Jordan will be signed out everywhere. Please tell them first.
-2. **Review Jordan's MFA methods before you unblock** (KB: review-mfa-methods). Delete any method Jordan doesn't recognise, and check Entra audit logs for "User registered security info" since 7:03 a.m. Tuesday. An attacker can add their own.
-3. **Remove the rule, after step 1** (KB: remove-malicious-inbox-rule). Otherwise they can recreate it. Run `Get-InboxRule -Mailbox jordan.reyes@harborlane.example.com -IncludeHidden | Format-List Name,Description,Enabled,ForwardTo,ForwardAsAttachmentTo,RedirectTo,MoveToFolder,MarkAsRead,DeleteMessage,SubjectOrBodyContainsWords` and keep the output. Then `Remove-InboxRule -Mailbox jordan.reyes@harborlane.example.com -Identity ".."`, re-run the first command, and check `Get-Mailbox -Identity jordan.reyes@harborlane.example.com | Format-List ForwardingSmtpAddress,ForwardingAddress,DeliverToMailboxAndForward`.
-4. **Vendor payments: Priya's question** (KB: prevent-payment-fraud-after-bec). Yes, Priya should be concerned. The rule has been sending payment-related mail to the attacker and hiding it since 7:11 a.m. Tuesday. Ask the finance team to hold any change to vendor bank details and to list every payment made or scheduled since 7:03 a.m. Tuesday, including the two invoices you mention (partner-reported). Confirm each with the vendor by phone on a number from their own records, not from a recent email. If a payment went to an account the vendor doesn't recognise, call the bank right away. Speed matters for any recall.
+1. **Now: lock the account** (`revoke-sessions-and-reset-password.md`). Do these first. If you remove the rule while the attacker is still signed in, they can recreate it.
+   - In the Entra admin center, block sign-in for Jordan (**Account enabled** off). This stops the attacker signing back in between steps.
+   - Reset the password to a temporary one with change at next sign-in. If the account is synced from on-premises AD, reset it there.
+   - Select **Revoke sessions**, or run `Revoke-MgUserSignInSession -UserId jordan.reyes@harborlane.example.com`. This ends the stolen session. A password reset alone would not.
+2. **Now, in parallel: check the two paid invoices** (`prevent-payment-fraud-after-bec.md`). Ask Priya's team to list every payment made or scheduled since 7:03 a.m. Central on Tuesday, 8 December. Confirm each one with the vendor by phone, using a number from their own records and never one from a recent email, and check the bank details are the vendor's real ones. If any went to an account the vendor doesn't recognize, call the client's bank right away and report it to the FBI's IC3. Don't promise Priya the money can be recovered.
+3. **Now: remove the rule** (`remove-malicious-inbox-rule.md`), once sessions are revoked. Run `Get-InboxRule -Mailbox jordan.reyes@harborlane.example.com -IncludeHidden | Format-List Name,Description,Enabled,ForwardTo,ForwardAsAttachmentTo,RedirectTo,MoveToFolder,MarkAsRead,DeleteMessage,SubjectOrBodyContainsWords` and save the output. Then run `Remove-InboxRule -Mailbox jordan.reyes@harborlane.example.com -Identity ".."` and re-run the first command to confirm it's gone.
+4. **Today: check the mailbox's own forwarding** with `Get-Mailbox -Identity jordan.reyes@harborlane.example.com | Format-List ForwardingSmtpAddress,ForwardingAddress,DeliverToMailboxAndForward`. Both forwarding fields should be empty.
+5. **Today: run a message trace** in the Exchange admin center for mail sent to `jr.ap.archive@mailstore.example.com`. This is the only way to see what left. Also have Jordan look in `RSS Feeds` for vendor replies or payment questions they never saw.
+6. **Today: review Jordan's MFA methods** (`review-mfa-methods.md`) before unblocking. Check **Authentication methods** and **User registered security info** events, and delete anything Jordan doesn't recognize. Confirm number matching and additional context are on for Microsoft Authenticator.
+7. **Today: warn all staff** (`recognize-fake-help-desk-calls.md`) that IT will never ask for a sign-in code, the on-screen number or a password. Ask Jordan what else the caller asked for, such as installing software, and whether anyone else got a call. Tell us the answers, because installed software would change our route.
+8. **Today: check other mailboxes**, especially finance, for the same rule, and watch Jordan's sign-in logs over the next day for `203.0.113.45`. Hand the temporary password to Jordan by phone or in person, never by email.
+9. **This week:** hold any change to vendor bank details until it is confirmed by phone, and ask for two approvers on unusual payments. Move finance accounts to a phishing-resistant method such as a passkey, because a prompt can be talked out of a user but a passkey can't. Consider telling key vendors the mailbox was compromised.
 
-**Today**
-5. **Run a message trace** for mail sent to jr.ap.archive@mailstore.example.com (KB: remove-malicious-inbox-rule, step 9). This shows what has left. We can't say what was taken until it runs. Have Jordan check the RSS Feeds folder for vendor replies they never saw.
-6. **Follow up on the call** (KB: recognize-fake-help-desk-calls). Ask Jordan what else the caller asked for or was given (remote access? software?), and whether anyone else got a call. Don't blame Jordan. Tell us right away if the answer is yes. Send staff the short warning in the KB.
-7. **Check other mailboxes for new rules, finance first** (KB: remove-malicious-inbox-rule, caveats). The logs we have show no sign the attacker reached anyone else, but attackers often take more than one account.
-8. **Watch Jordan's sign-ins over the next day** (KB: revoke-sessions-and-reset-password, step 7) for anything further from 203.0.113.45.
-
-**This week**
-9. **Check number matching and additional context** are on for Microsoft Authenticator, and move finance staff to a passkey or other phishing-resistant method (KB: review-mfa-methods). Reading out a number can't help an attacker once there is nothing to read out.
-10. **Keep the payment controls in place** (KB: prevent-payment-fraud-after-bec): confirm bank-detail changes by phone, and have two people approve unusual payments for the next few weeks. If any payment was fraudulent, report it to the bank and to IC3 (ic3.gov). Consider telling key vendors about the compromise.
+Still unknown: how the attacker got Jordan's password, what was forwarded, and which messages were read.
 
 ## What happens next
-- This is Critical, so we'd like a call. Thanks for offering this morning. Please bring whoever can use the Entra and Exchange admin centers. We'll walk steps 1 to 4 and agree who does what.
-- Our next update will come by 11:04 a.m. Central on Wednesday, 9 December [2026-12-09T17:04:00Z].
-- Once steps 1 and 3 are done, tell us. We'll check the sign-in and audit logs for any further activity from 203.0.113.45.
-- We can't say yet what mail was forwarded, or whether the invoices were affected. The message trace and the vendor calls will answer that.
+This is Critical, so our next update will come by 11:04 a.m. Central on Wednesday, 9 December [2026-12-09T17:04:00Z]. A call is required, and we'd like to take you up on your offer this morning. In it we'd walk through steps 1 to 3, agree who does each one and by when, and ask Jordan about the call. Please tell us as soon as step 1 is done. After that we'll check the sign-in logs for further activity from `203.0.113.45`.
 
 SOC Support

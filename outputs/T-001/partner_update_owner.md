@@ -1,23 +1,22 @@
-**Subject:** Harbor Lane: please check recent vendor payments today
+**Subject:** Jordan's email was taken over: please check the two vendor payments today
 
 Hello Priya,
 
-Someone outside the company got into Jordan Reyes's work email. Please check the two invoices paid this week with each vendor.
+Please treat the two invoices paid this week as possibly affected, and check both today.
 
 ## What happened
-Around 7 a.m. Central on Tuesday, 8 December, a criminal got into Jordan's email. Ryan told us someone posing as IT had phoned Jordan and asked for a number on their screen. The criminal set up a hidden rule that copies invoice and payment emails to an outside address. They came back early Wednesday. We can't yet say which emails were copied.
+Early on Tuesday 8 December, someone outside the company got into Jordan's email account. Bluegate told us Jordan got a call from a person pretending to be IT, who asked for a number shown on Jordan's phone. Jordan read it out. Our records show the intruder then set up a hidden rule that copies payment-related emails to an outside address and hides them from Jordan. They were back in the account at 2:15 a.m. on Wednesday 9 December. We can't yet say what was copied, or whether it is linked to the two payments.
 
 ## What we've done
-Our records show no sign of trouble on the office computers or in other people's email. Ryan has our steps to lock the criminal out.
+We reviewed the account records and sent Bluegate the exact steps to remove the intruder. Nothing has been changed in your systems yet.
 
 ## What you need to do
-1. **Now:** List every payment made or planned since Tuesday morning, including the two invoices.
-2. **Now:** Phone each vendor to confirm bank details, on a number you already have, not one from an email.
-3. **Now:** If money went to an account the vendor doesn't know, call your bank straight away.
-4. **Today:** Don't change any vendor's bank details because of an email.
-5. **Today:** Tell staff that IT will never ask for a sign-in code or a number on their screen.
+1. **Now:** let Bluegate lock Jordan's account and reset the password. Jordan will have to sign in again. This cuts the intruder off.
+2. **Today:** for each of the two invoices, phone the vendor on a number from your own files, not from an email. Confirm the bank details were theirs. If anything looks wrong, call your bank right away.
+3. **Today:** tell staff that IT will never ask for a sign-in number or password. If someone calls asking, they should hang up and call Bluegate.
+4. **This week:** don't change any vendor's bank details because of an email. Confirm by phone first, and have two people approve unusual payments.
 
 ## What happens next
-Our next update comes by 11:04 a.m. Central today, Wednesday, 9 December. We're glad to join a call with Ryan.
+We'll send the next update by 11:04 a.m. Central on Wednesday 9 December. We'd also like a short call with Bluegate this morning to go over the steps.
 
 SOC Support
