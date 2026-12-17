@@ -46,7 +46,7 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 - **Only use facts you saw** in the ticket or a tool result. Copy IPs, email addresses, hostnames, rule names, event IDs and timestamps exactly.
 - **Put identifiers in backticks** (rule names, addresses, hostnames, commands) and copy them character for character, even when they look like typos or are only punctuation. Attackers choose odd names on purpose.
 - **Say where each fact came from.** In the triage record, every evidence row names its source: `log:<source> <timestamp>`, `ticket:soc_finding`, `ticket:partner_message`, `ip_intel` or `kb:<article>`.
-- **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, something a user told them), write "you told us" or "the user reported", never "we saw" or "the logs show".
+- **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, something a user told them), write "you told us" or "the user reported", never "we saw" or "the logs show". Attribute plainly, without bold or quotation marks: the aim is accuracy, not distance from the partner.
 - **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it.
 - **Presence is not proof either.** A rule, setting or permission shows what *could* happen, not what did. Say "the rule forwards any matching mail", not "the rule has been sending mail", unless a log shows a message actually sent.
 - **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
@@ -57,9 +57,12 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 Both follow `templates/partner_update.md`: a subject line, then **what happened, what we've done, what you need to do, what happens next**.
 
 **Technician version** (`partner_update_technician`), for the MSP's technician:
-- Answer each of their questions directly, early, in their words.
-- Number the steps by urgency: **now**, **today**, **this week**. Put the step that stops ongoing harm first.
-- Technical detail is fine: name the KB article, the admin center or the command.
+- **450 words or fewer.** The reader has to act within the hour; the first step should be visible without scrolling.
+- Answer each of their questions directly, early. Paraphrase the question; don't quote it back.
+- Number the steps by urgency: **now**, **today**, **this week**. Put the step that stops ongoing harm first. Steps that don't depend on each other (for example, a business check alongside a technical fix) say so: "now, at the same time".
+- Keep "what happened" to the few events that explain the steps (three or four lines at most). The full timeline belongs in the triage record.
+- Say each fact once. Don't repeat a time or an instruction in two sections.
+- Technical detail is fine: name the KB article, and give the one command that matters for a step so it can be copied. Leave long-term hardening (stronger MFA, payment policies, telling vendors) to the call and the handoff, with a one-line mention at most.
 - Mention the call: if one is required, offer specific next steps for it.
 
 **Business-owner version** (`partner_update_owner`), written for the MSP to pass to the client's owner:
@@ -70,6 +73,11 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 ## Style rules
 
 - Plain, calm and direct. Lead with what matters most. No alarm, no filler, no "apologies for any inconvenience".
+- **Subject lines** are specific and urgent without shouting: no capitals for emphasis, no commands.
+- **Bold only the urgency labels** (now, today, this week). Never bold the partner's words, their questions, or who reported a fact.
+- **Write as "we"**, never as "SOC Support" in the third person, and **name the client** (for example, "Riverside Dental's Microsoft 365") rather than "the client". "Tenant" is fine for technicians, not for business owners.
+- **Frame handovers, not inaction.** Say "these fixes have to be made in the client's Microsoft 365, so they're steps for your team", not "we have taken no action".
+- **Give instructions, not analyst terms.** "Check every payment made since Monday 9:15 a.m." rather than "the exposure window"; if a term is needed, say what to do with it.
 - **Never blame the partner**, even if they were slow. Focus on what to do now.
 - **Promise no timelines the matrix doesn't give.** You may say when the next update will come (the severity's `next_check`). Never promise when it will be resolved, or what another team will do unless they've confirmed it.
 - Explain *why* each urgent step matters, in one clause, so the reader acts on it.
@@ -77,7 +85,8 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 
 ## Before saving: checklist
 
-- [ ] Every partner question is answered in the technician update.
+- [ ] Every partner question is answered in the technician update, which is 450 words or fewer, with no fact repeated.
+- [ ] Bold appears only on urgency labels; the email says "we" and names the client.
 - [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.
 - [ ] Nothing says a rule or setting *did* something that no log shows happening.
 - [ ] Partner-reported facts are attributed to the partner.
