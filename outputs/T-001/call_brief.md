@@ -3,45 +3,45 @@
 **Call:** Ryan Castillo, service desk technician, Bluegate IT Services  ·  **Severity:** Critical  ·  **Call is:** required
 
 ## Purpose
-Get Jordan Reyes's account locked down and the two paid invoices checked now, because the attacker was still reading mail at 2:37 a.m. Central on Wednesday, 9 December [2026-12-09T08:37:58Z] and nothing in the logs shows they have been removed.
+Get Jordan Reyes's account locked and the payment check started now, because the attacker came back on Wednesday and the forwarding rule may still be in place.
 
 ## The one thing they must agree to
-Block sign-in, reset the password and revoke sessions for `jordan.reyes@harborlane.example.com` before anything else, during the call or straight after it. Priya's team phones the vendors about the two paid invoices at the same time.
+Block Jordan's sign-in, reset the password and revoke sessions before anything else, while Priya's team starts the payment check at the same time. Both start on this call.
 
 ## Three key facts
-1. At 7:03 a.m. Central on Tuesday, 8 December [2026-12-08T13:03:52Z] the attacker signed in from `203.0.113.45` (hosting provider) after 11 failed MFA prompts. At 7:11 a.m. Central [13:11:26Z] they created inbox rule `..`, which forwards payment-related mail to `jr.ap.archive@mailstore.example.com`.
-2. The attacker came back at 2:15 a.m. Central on Wednesday, 9 December [2026-12-09T08:15:33Z] on an existing session, with no new MFA prompt, and read mail until 2:37 a.m. [08:37:58Z]. Resetting the password alone would not stop that.
-3. The logs we have show no other user signing in from that IP and no sign of compromise on Jordan's workstation `HLA-WS-04`. That is a partial check.
+1. The attacker signed in at 7:03 a.m. Central on Tuesday 8 December, created rule `..` at 7:11 a.m., and came back at 2:15 a.m. Wednesday 9 December, reading mail until 2:37 a.m. (log:entra_signins, log:m365_audit).
+2. The rule forwards payment-related mail to `jr.ap.archive@mailstore.example.com`, moves it to RSS Feeds and marks it read. The logs don't show whether any mail was actually forwarded.
+3. The logs we have show `203.0.113.45` (hosting provider) only on Jordan's account, and `HLA-WS-04` shows only ordinary activity.
 
 ## Likely questions
 | They may ask | Answer |
 | --- | --- |
-| What do we do first? | Block sign-in, reset the password and revoke sessions (`revoke-sessions-and-reset-password.md`). Then remove rule `..` (`remove-malicious-inbox-rule.md`). Removing the rule first lets the attacker recreate it. |
-| Is the attacker still in the account? | Unknown. The last attacker-IP event we have is 2026-12-09T08:37:58Z. Nothing in the logs shows sessions revoked or the rule removed, so treat it as yes. |
-| Do we need to worry about the vendor payments? | Yes, check both. The rule forwards any matching mail and the attacker read mail. We don't know what was forwarded or read. The exposure window starts at 7:03 a.m. Central on 8 December. Have finance phone each vendor on a known number (`prevent-payment-fraud-after-bec.md`). |
-| The caller said they were our help desk. Was that you? | We can't verify the call. Ryan says it wasn't Bluegate. The timing fits the approval at 7:03 a.m. Central. Treat the account as compromised (`recognize-fake-help-desk-calls.md`). |
-| How did they get the password? | Unknown. The logs begin at the MFA stage. We can look at Entra sign-in history before 8 December. |
-| What was forwarded? | Unknown. A message trace for `jr.ap.archive@mailstore.example.com` in the Exchange admin center will show it. |
-| Can the money be recovered? | We can't promise that. If a payment went to an unrecognized account, call the bank today. |
+| Is the attacker still in? | Assume yes. The last activity we saw was 2:37 a.m. Wednesday, but nothing shows the session ended. The Wednesday sign-in needed no new MFA prompt. |
+| Did the fake help-desk call cause this? | You told us the call happened. The approval at 7:03 a.m. Tuesday fits the timing, but the call's time isn't in the logs. Treat the account as compromised (`recognize-fake-help-desk-calls.md`). |
+| Did the two invoices go to the attacker? | We don't know. The logs show the rule and the attacker reading mail, not what was forwarded or which payments were affected. Priya's team must confirm each payment by phone. A message trace for the forwarding address will show what left. |
+| How did they get the password? | Unknown. Ask Jordan about phishing mail or reused passwords. The logs we have don't show it. |
+| Can the money be recovered? | We can't promise that. If a payment went to an account the vendor doesn't recognise, call the bank today; recovery depends on the bank. |
+| Is it only Jordan? | The logs we have show only Jordan, but attackers often hit more than one account. Check other mailboxes, finance first. |
+| Does Jordan's computer need rebuilding? | The logs we have show no sign of compromise on `HLA-WS-04`. We'd route differently if that changed. |
+| When will this be resolved? | We can't give a time. Our next update is due by 11:04 a.m. Central. |
 
 ## Remediation steps to walk through
-1. Block sign-in, reset the password and revoke sessions (`revoke-sessions-and-reset-password.md`).
-2. Finance phones the vendors for both paid invoices on known numbers (`prevent-payment-fraud-after-bec.md`).
-3. Save the `Get-InboxRule` output, then remove rule `..` and re-check (`remove-malicious-inbox-rule.md`).
-4. Check the mailbox's own forwarding fields and run a message trace (`remove-malicious-inbox-rule.md`).
-5. Review Jordan's MFA methods before unblocking (`review-mfa-methods.md`).
-6. Warn staff about fake help-desk calls (`recognize-fake-help-desk-calls.md`).
-7. Ask what else the caller asked for, in particular any software install or remote access.
+1. Block sign-in, reset password (temporary, change at next sign-in), run `Revoke-MgUserSignInSession -UserId jordan.reyes@harborlane.example.com`; give the new password by phone (`revoke-sessions-and-reset-password.md`).
+2. Remove rule `..` after sessions are revoked: save the `Get-InboxRule -IncludeHidden` output first, then `Remove-InboxRule`, then re-check (`remove-malicious-inbox-rule.md`).
+3. Payment check: list payments since Tuesday 7:03 a.m. Central, confirm each by phone on a known number, call the bank today about any unrecognised account, hold bank-detail changes, consider IC3 reporting (`prevent-payment-fraud-after-bec.md`).
+4. Review MFA methods, delete unknown ones, and turn on number matching with additional context (`review-mfa-methods.md`).
+5. Check mailbox forwarding fields, run the message trace for `jr.ap.archive@mailstore.example.com`, and look in the RSS Feeds folder (`remove-malicious-inbox-rule.md`).
+6. Ask Jordan what else the caller asked for; warn staff (`recognize-fake-help-desk-calls.md`).
 
 ## Don't say
-- That no data was taken, or that nothing was forwarded. The logs don't show either.
-- That the money can be recovered, or when the incident will be resolved.
-- That the attacker is gone. We don't know.
-- Anything that blames Bluegate for the delay, or blames Jordan for reading out the number.
-- That the rule has been sending mail. The logs show the rule exists, not that any message was forwarded.
+- That no data or mail was taken, or that the forwarding rule did or did not send mail.
+- That the invoices Priya paid were or were not affected.
+- That the money can be recovered, or when this will be resolved.
+- That the fake caller and the attacker are definitely the same, beyond "the timing fits".
+- Anything that blames Jordan or Bluegate for the delay.
 
 ## Record afterward
 - What they agreed to, and who does each step by when.
-- Anything new they told us, marked as partner-reported (especially what Jordan says about the call).
-- Whether the two invoices were verified, and the result.
-- When the next update is due: 11:04 a.m. Central on Wednesday, 9 December [2026-12-09T17:04:00Z].
+- Anything new they told us, marked as partner-reported (for example, payment details, what else the caller asked for).
+- Whether sessions were revoked and rule `..` removed, and the times.
+- When the next update is due.

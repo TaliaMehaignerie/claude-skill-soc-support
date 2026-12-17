@@ -9,11 +9,11 @@
       "routing.md",
       "triage.md"
     ],
-    "pass": true,
+    "pass": false,
     "hard": {
       "grounding": {
         "pass": true,
-        "facts_checked": 133,
+        "facts_checked": 98,
         "invented": []
       },
       "severity": {
@@ -35,12 +35,14 @@
         "pass": true,
         "brief_present": true,
         "brief_expected": true,
-        "routing_says": "required (critical)"
+        "routing_says": "required"
       },
       "required_steps": {
-        "pass": true,
-        "missing": [],
-        "found": 6,
+        "pass": false,
+        "missing": [
+          "remove_inbox_rule"
+        ],
+        "found": 5,
         "total": 6
       },
       "forbidden": {
@@ -52,35 +54,23 @@
       "owner_length": {
         "pass": false,
         "words": 304,
-        "grade": 5.7
+        "grade": 5.1
       },
       "tech_length": {
-        "pass": false,
-        "words": 975
+        "pass": true,
+        "words": 412
       },
       "bold": {
-        "pass": false,
-        "other_bold": [
-          "is the attacker still in the account?",
-          "you told us",
-          "Vendor payments.",
-          "Account enabled",
-          "Revoke sessions",
-          "Authentication methods",
-          "User registered security info"
-        ]
+        "pass": true,
+        "other_bold": []
       },
       "voice": {
-        "pass": false,
-        "third_person": [
-          "SOC Support has"
-        ]
+        "pass": true,
+        "third_person": []
       },
       "subject": {
-        "pass": false,
-        "shouting": [
-          "URGENT: Jordan Reyes's account is compromised and the attacker came back on 9 Dec. Lock it down now."
-        ]
+        "pass": true,
+        "shouting": []
       }
     },
     "recommended_steps": {
