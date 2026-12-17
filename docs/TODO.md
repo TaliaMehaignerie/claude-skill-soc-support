@@ -3,7 +3,7 @@
 Things only the author can do. Claude sessions should remind the author of open items at natural checkpoints.
 
 ## Before running T-001 through Claude (step 5)
-- [ ] **Write the gold partner update for T-001** in `gold/T-001_partner_update.md`, before seeing any AI draft (avoids anchoring). Technician version required; business-owner version if time allows.
+- [x] **Write the gold partner update for T-001** in `gold/T-001_partner_update.md`, before seeing any AI draft (avoids anchoring). Technician version required; business-owner version if time allows.
 
 ## Knowledge base
 - [x] `remove-malicious-inbox-rule.md` (written by the author)
