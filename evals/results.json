@@ -13,7 +13,7 @@
     "hard": {
       "grounding": {
         "pass": true,
-        "facts_checked": 98,
+        "facts_checked": 115,
         "invented": []
       },
       "severity": {
@@ -50,13 +50,13 @@
     },
     "style": {
       "owner_length": {
-        "pass": false,
-        "words": 304,
-        "grade": 5.1
+        "pass": true,
+        "words": 250,
+        "grade": 7.0
       },
       "tech_length": {
         "pass": true,
-        "words": 412
+        "words": 447
       },
       "bold": {
         "pass": true,
