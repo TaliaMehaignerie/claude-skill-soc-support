@@ -13,6 +13,7 @@ each one up:
   host       hostnames like HLA-WS-04        -> ticket and logs
   asn        AS numbers like AS64500         -> IP intelligence for this ticket's IPs
   event_id   "Event 4624", "event ID 7045"   -> event IDs in the logs, or named in the KB
+  rule_name  rule named `X`, -Identity "X"   -> inbox rule names in the logs
   error_code "error 500121"                  -> error codes in the logs
   timestamp  ISO 8601 UTC times              -> times in the ticket and logs (exact if seconds given)
   time       clock times like 7:03 a.m.      -> the same times, in UTC or the client's timezone
@@ -23,6 +24,9 @@ each one up:
              respect a.m./p.m. and "UTC" vs local when the draft states them.
 
 IPs, emails and domains must match exactly, not as substrings.
+
+Allowed query bounds: start/end times the run itself passed to query_logs (read from
+transcript.jsonl beside the drafts) describe what was searched, not an event.
 
 Allowed derived times: ticket created_at plus each next_check interval in
 the escalation matrix (the handoff's "next check" is computed, not invented).
@@ -56,6 +60,7 @@ ASN = re.compile(r"\bAS\d{4,6}\b")
 EVENT_ID = re.compile(r"\bevent(?:\s*id)?s?\s*[:#]?\s*(\d{4})s?\b", re.I)
 ERROR_CODE = re.compile(r"\berror(?:\s*code)?\s*[:#]?\s*(\d{5,6})\b", re.I)
 ISO = re.compile(r"\b(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:\d{2})?")
+RULE_NAME = re.compile(r"""(?:rule\s+(?:named|called)\s+|-Identity\s+)[`"\u201c']([^`"\u201d'\n]+)[`"\u201d']""", re.I)
 CLOCK = re.compile(r"(?<![\d:T-])(\d{1,2}):(\d{2})(?::\d{2})?(?![\d:])")
 SCHEDULING = re.compile(r"\b(call|schedule|meet|meeting|speak|talk|next update|next check|check in|follow[- ]up|update you|available|free)\b[^.!?\n]{0,40}$", re.I)
 
@@ -114,6 +119,7 @@ class TicketData:
         self.hosts: set[str] = set()
         times: set[datetime] = set()
         self.events: list[tuple[datetime, frozenset[str]]] = []
+        self.rule_names: set[str] = set()
         for path in sorted((data_dir / "logs" / ticket_id).glob("*.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():
                 log_lines.append(line)
@@ -123,6 +129,9 @@ class TicketData:
                 if "Computer" in e:
                     self.hosts.add(e["Computer"].upper())
                 self.events.append((_parse_utc(_raw_time(e)), _entities(e)))
+                for prm in e.get("Parameters", []):
+                    if prm.get("Name") == "Name":
+                        self.rule_names.add(prm["Value"])
                 code = (e.get("status") or {}).get("errorCode")
                 if code:
                     self.error_codes.add(int(code))
@@ -158,6 +167,23 @@ class TicketData:
         self.kb_event_ids = {int(m.group(1)) for m in EVENT_ID.finditer(kb)}
 
 
+
+    def add_query_bounds(self, transcript: Path) -> None:
+        """Allow the start/end times this run passed to query_logs: they describe the search, not events."""
+        if not transcript.exists():
+            return
+        for line in transcript.read_text(encoding="utf-8").splitlines():
+            try:
+                msg = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            for block in (msg.get("message") or {}).get("content") or []:
+                if isinstance(block, dict) and block.get("type") == "tool_use" and block["name"].endswith("query_logs"):
+                    for bound in ("start", "end"):
+                        if block["input"].get(bound):
+                            t = _parse_utc(block["input"][bound])
+                            self.times.add(t)
+                            self.minutes.add(t.replace(second=0))
 
     def set_focus(self, drafts_text: str) -> None:
         """Limit clock-time matching to events involving what the drafts mention (all events if none)."""
@@ -237,6 +263,8 @@ def _facts(line: str):
         yield "event_id", m.group(1)
     for m in ERROR_CODE.finditer(no_email):
         yield "error_code", m.group(1)
+    for m in RULE_NAME.finditer(line):
+        yield "rule_name", m.group(1)
     for m in CLOCK.finditer(no_email):
         yield ("proposed_time" if SCHEDULING.search(no_email[:m.start()]) else "time"), m
 
@@ -246,6 +274,8 @@ def _grounded(kind: str, value, data: TicketData) -> bool:
         date, hh, mm, ss, zone = value.groups()
         t = _parse_utc(f"{date}T{hh}:{mm}:{ss or '00'}{zone or 'Z'}")
         return t in data.times if ss else t in data.minutes
+    if kind == "rule_name":
+        return value in data.rule_names
     if kind == "proposed_time":
         return True
     if kind == "time":
@@ -272,6 +302,7 @@ def check_drafts(ticket_id: str, drafts_dir: Path | None = None, data_dir: Path 
     data = TicketData(ticket_id, data_dir)
     files = sorted(drafts_dir.glob("*.md")) if drafts_dir.exists() else []
     data.set_focus("\n".join(f.read_text(encoding="utf-8") for f in files))
+    data.add_query_bounds(drafts_dir / "transcript.jsonl")
     result = GroundingResult(ticket_id, [f.name for f in files])
     for f in files:
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), start=1):

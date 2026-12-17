@@ -44,11 +44,13 @@ You are drafting for a SOC Support analyst. The partner is an MSP; the client is
 These matter most. A draft that invents one fact is worse than a draft that is incomplete.
 
 - **Only use facts you saw** in the ticket or a tool result. Copy IPs, email addresses, hostnames, rule names, event IDs and timestamps exactly.
+- **Put identifiers in backticks** (rule names, addresses, hostnames, commands) and copy them character for character, even when they look like typos or are only punctuation. Attackers choose odd names on purpose.
 - **Say where each fact came from.** In the triage record, every evidence row names its source: `log:<source> <timestamp>`, `ticket:soc_finding`, `ticket:partner_message`, `ip_intel` or `kb:<article>`.
-- **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, a phone call), write "you told us" or "Jordan reported", never "we saw" or "the logs show".
+- **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, something a user told them), write "you told us" or "the user reported", never "we saw" or "the logs show".
 - **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it.
+- **Presence is not proof either.** A rule, setting or permission shows what *could* happen, not what did. Say "the rule forwards any matching mail", not "the rule has been sending mail", unless a log shows a message actually sent.
 - **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
-- **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "7:03 a.m. Central on Tuesday, 8 December", and the technician update adds the UTC time in brackets for the key events.
+- **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "9:15 a.m. Eastern on Monday, 2 March", and the technician update adds the UTC time in brackets for the key events.
 
 ## The two partner updates
 
@@ -76,7 +78,8 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 ## Before saving: checklist
 
 - [ ] Every partner question is answered in the technician update.
-- [ ] Every IP, address, hostname, event ID and timestamp appears exactly as it does in the ticket or logs.
+- [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.
+- [ ] Nothing says a rule or setting *did* something that no log shows happening.
 - [ ] Partner-reported facts are attributed to the partner.
 - [ ] Severity names the matrix criterion; routing names the rule and what would change it.
 - [ ] Steps come from KB articles, or are marked "not in the KB".

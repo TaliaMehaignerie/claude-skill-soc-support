@@ -93,3 +93,23 @@ def test_ips_and_emails_match_exactly_not_as_substrings(drafts):
 def test_proposed_times_are_not_checked_against_logs(drafts, line, kind, ok):
     r = check_drafts("T-001", drafts(triage=line + "\n"))
     assert kind in r.by_kind and r.passed is ok, format_result(r)
+
+
+@pytest.mark.parametrize("line, ok", [
+    ('The attacker created an inbox rule named `..` at 7:11 a.m.', True),
+    ('Run `Remove-InboxRule -Mailbox x -Identity ".."`', True),
+    ('The attacker created an inbox rule named "." at 7:11 a.m.', False),     # run 1's real mistake
+])
+def test_rule_names_must_match_the_logs(drafts, line, ok):
+    r = check_drafts("T-001", drafts(triage=line + "\n"))
+    assert "rule_name" in r.by_kind and r.passed is ok, format_result(r)
+
+
+def test_query_bounds_from_the_transcript_are_allowed(drafts):
+    import json
+    d = drafts(triage="The events we checked from 2026-12-08T12:00:00Z show nothing.\n")
+    assert not check_drafts("T-001", d).passed
+    call = {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "mcp__partner-desk__query_logs",
+            "input": {"ticket_id": "T-001", "source": "windows_security", "start": "2026-12-08T12:00:00Z"}}]}}
+    (d / "transcript.jsonl").write_text(json.dumps(call) + "\n", encoding="utf-8")
+    assert check_drafts("T-001", d).passed

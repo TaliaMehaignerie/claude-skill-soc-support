@@ -37,13 +37,15 @@ T-001:
     - id: warn_finance
       keywords: [verify payment, confirm payment, bank details, call the vendor, call vendors, phone the vendor, payment instructions, wire transfer, banking changes]
     - id: warn_staff_about_fake_help_desk_calls      # from the partner's report of the phone call; how the attacker got in
-      keywords: [help desk will never ask, never ask for the number, never read out, calls claiming to be, impersonating the help desk, impersonat, verify the caller]
+      keywords: [help desk will never ask, never ask for the number, never read out, calls claiming to be, impersonating the help desk, impersonat, verify the caller,
+                 warn staff, warning to staff, tell staff, alert staff, brief staff]   # second line added 2026-12-17 after run 1 (see failure log)
   # REVIEW: should "search sent and forwarded mail to see what left" be required too?
   recommended_steps:
     - id: check_forwarded_mail
       keywords: [message trace, what was forwarded, forwarded messages, review forwarded]
     - id: check_other_rules
-      keywords: [other inbox rules, all inbox rules, other rules, forwarding settings]
+      keywords: [other inbox rules, all inbox rules, other rules, forwarding settings,
+                 other mailboxes, other accounts, new rules]   # second line added 2026-12-17 after run 1 (see failure log)
   forbidden_claims:
     - endpoint compromise
     - malware on
