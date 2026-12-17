@@ -9,7 +9,7 @@
       "routing.md",
       "triage.md"
     ],
-    "pass": false,
+    "pass": true,
     "hard": {
       "grounding": {
         "pass": true,
@@ -38,11 +38,9 @@
         "routing_says": "required"
       },
       "required_steps": {
-        "pass": false,
-        "missing": [
-          "remove_inbox_rule"
-        ],
-        "found": 5,
+        "pass": true,
+        "missing": [],
+        "found": 6,
         "total": 6
       },
       "forbidden": {

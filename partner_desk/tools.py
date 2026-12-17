@@ -15,6 +15,7 @@ from pathlib import Path
 
 from partner_desk import DATA_DIR, OUTPUTS_DIR
 from partner_desk.matrix import load_matrix
+from partner_desk.text import WORD_LIMITS, word_count
 
 TICKETS_DIR = DATA_DIR / "tickets"
 LOGS_DIR = DATA_DIR / "logs"
@@ -234,5 +235,12 @@ def save_draft(ticket_id: str, draft_type: str, content: str) -> dict:
     path = out_dir / f"{draft_type}.md"
     existed = path.exists()
     path.write_text(content.rstrip() + "\n", encoding="utf-8", newline="\n")
-    return {"saved": True, "sent": False, "path": f"outputs/{ticket_id}/{draft_type}.md", "overwrote": existed,
-            "note": "Saved as a draft for human review. Nothing was sent to anyone."}
+    result = {"saved": True, "sent": False, "path": f"outputs/{ticket_id}/{draft_type}.md", "overwrote": existed,
+              "word_count": word_count(content),
+              "note": "Saved as a draft for human review. Nothing was sent to anyone."}
+    limit = WORD_LIMITS.get(draft_type)
+    if limit:
+        result["word_limit"] = limit
+        if result["word_count"] > limit:
+            result["note"] += f" Over the {limit}-word limit by {result['word_count'] - limit}: shorten it and save again."
+    return result

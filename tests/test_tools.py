@@ -132,6 +132,15 @@ def test_save_draft(tmp_path, monkeypatch):
     assert tools.save_draft("T-001", "triage", "v2")["overwrote"] is True
 
 
+def test_save_draft_reports_word_count_and_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(tools, "OUTPUTS_DIR", tmp_path)
+    r = tools.save_draft("T-001", "partner_update_owner", "**Subject:** Hi\n\nPlease check `two` payments.")
+    assert (r["word_count"], r["word_limit"]) == (6, 250) and "Over" not in r["note"]
+    long = tools.save_draft("T-001", "partner_update_owner", "word " * 260)
+    assert "Over the 250-word limit by 10" in long["note"]
+    assert "word_limit" not in tools.save_draft("T-001", "triage", "# Triage")
+
+
 @pytest.mark.parametrize("ticket, kind, content", [
     ("T-001", "email_to_partner", "x"),
     ("T-001", "triage", "   "),

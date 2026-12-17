@@ -37,12 +37,17 @@ import yaml
 from evals.grounding import check_drafts
 from partner_desk import OUTPUTS_DIR, REPO_ROOT
 from partner_desk.matrix import load_matrix
+from partner_desk.text import WORD_LIMITS, plain, words
 
 ANSWER_KEY = REPO_ROOT / "evals" / "answer_key.yaml"
 RESULTS_MD = REPO_ROOT / "evals" / "results.md"
 RESULTS_JSON = REPO_ROOT / "evals" / "results.json"
 
-OWNER_MAX_WORDS, OWNER_MAX_GRADE, TECH_MAX_WORDS = 250, 9.0, 450
+OWNER_MAX_GRADE = 9.0
+OWNER_MAX_WORDS = WORD_LIMITS["partner_update_owner"]
+TECH_MAX_WORDS = WORD_LIMITS["partner_update_technician"]
+# Function words a keyword may leave out: "remove the rule" also matches "remove rule".
+FILLER = {"the", "a", "an", "all", "any", "their", "this", "that"}
 MAX_GAP = 2                       # words allowed between a keyword's words ("warn all staff" ~ "warn staff")
 NEGATIONS = {"no", "not", "never", "without", "nothing", "none", "isn't", "wasn't", "don't", "doesn't",
              "didn't", "aren't", "weren't", "cannot", "can't", "ruled"}
@@ -56,22 +61,10 @@ ACRONYMS = {"MFA", "SOC", "IP", "BEC", "RDP", "EDR", "SIEM", "ITDR", "ACH", "UTC
 # Text helpers
 # --------------------------------------------------------------------------
 
-def words(text: str) -> list[str]:
-    """Lower-case words, keeping inner hyphens and apostrophes (e.g. remove-inboxrule, don't)."""
-    return re.findall(r"[a-z0-9]+(?:['\-][a-z0-9]+)*", text.lower().replace("’", "'"))
-
-
-def plain(md: str) -> str:
-    """Markdown to plain prose for counting: drop code spans, link targets and markup."""
-    md = re.sub(r"`[^`]*`", " x ", md)
-    md = re.sub(r"\]\([^)]*\)", "]", md)
-    return re.sub(r"[#*_>|\[\]]", " ", md)
-
-
 def keyword_hit(keyword: str, text_words: list[str]) -> bool:
     """True if the keyword's words appear in order, each within MAX_GAP words of the last.
     A keyword word also matches a longer text word it starts (rule ~ rules, impersonat ~ impersonating)."""
-    kw = words(keyword)
+    kw = [w for w in words(keyword) if w not in FILLER] or words(keyword)
     if not kw:
         return False
     for start, w in enumerate(text_words):

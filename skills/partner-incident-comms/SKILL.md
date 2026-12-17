@@ -37,6 +37,8 @@ You are drafting for a SOC Support analyst. The partner is an MSP; the client is
    | `call_brief` | `call_brief.md` | Critical and High only |
    | `handoff` | `handoff.md` | Always |
 
+   `save_draft` returns the draft's word count, and for partner updates its word limit. If a draft is over its limit, shorten it and save it again. Don't estimate word counts yourself.
+
 8. **Check before you finish** (see the checklist at the end), then summarize what you saved in two or three lines.
 
 ## Evidence rules

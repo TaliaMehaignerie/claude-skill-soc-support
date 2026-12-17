@@ -16,6 +16,8 @@ KEY = yaml.safe_load((REPO_ROOT / "evals" / "answer_key.yaml").read_text(encodin
     ("impersonat", "a caller impersonating the help desk", True),               # prefix keyword
     ("Remove-InboxRule", "run Remove-InboxRule -Identity", True),
     ("reset the password", "the password reset page", False),                   # order matters
+    ("remove the rule", "then remove rule x", True),                            # filler words optional (run 3)
+    ("warn staff", "warn the finance team and the rest of staff", False),        # still not too loose
 ])
 def test_keyword_hit(keyword, text, hit):
     assert keyword_hit(keyword, words(text)) is hit
