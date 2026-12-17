@@ -19,5 +19,8 @@
 ## Risks
 <What could go wrong if actions slip, e.g. attacker returns, payment fraud.>
 
+## Suggestions offered to the partner
+<Prevention ideas raised as suggestions, not actions, and whether the partner has responded; or "None.">
+
 ## Not in the KB
 <Steps used that no KB article covers, for the analyst to confirm, or "None.">

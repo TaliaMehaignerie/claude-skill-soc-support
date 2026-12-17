@@ -64,7 +64,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - Number the steps by urgency: **now**, **today**, **this week**. Put the step that stops ongoing harm first. Steps that don't depend on each other (for example, a business check alongside a technical fix) say so: "now, at the same time".
 - Keep "what happened" to the few events that explain the steps (three or four lines at most). The full timeline belongs in the triage record.
 - Say each fact once. Don't repeat a time or an instruction in two sections.
-- Technical detail is fine: name the KB article, and give the one command that matters for a step so it can be copied. Leave long-term hardening (stronger MFA, payment policies, telling vendors) to the call and the handoff, with a one-line mention at most.
+- Technical detail is fine: name the KB article, and give the one command that matters for a step so it can be copied. Leave long-term hardening (stronger MFA, payment policies, telling vendors) to the call and the handoff, with a one-line mention at most, and never as a numbered step.
 - Mention the call: if one is required, offer specific next steps for it.
 
 **Business-owner version** (`partner_update_owner`), written for the MSP to pass to the client's owner:
@@ -81,6 +81,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - **Frame handovers, not inaction.** Say "these fixes have to be made in the client's Microsoft 365, so they're steps for your team", not "we have taken no action".
 - **Give instructions, not analyst terms.** "Check every payment made since Monday 9:15 a.m." rather than "the exposure window"; if a term is needed, say what to do with it.
 - **Never blame the partner**, even if they were slow. Focus on what to do now.
+- **The partner owns the client's environment.** Direct only the steps that contain and fix this incident. Anything beyond that (MFA methods, policies, training) is a suggestion for the partner to consider: put it in the call brief or handoff, worded as an offer ("worth considering"), with the reason this incident gives for it. Don't claim to know the client's setup, such as which accounts handle money or what MFA they use, unless the ticket or logs show it.
 - **Promise no timelines the matrix doesn't give.** You may say when the next update will come (the severity's `next_check`). Never promise when it will be resolved, or what another team will do unless they've confirmed it.
 - Explain *why* each urgent step matters, in one clause, so the reader acts on it.
 - Drafts only. Never write as if anything has been sent.
@@ -95,5 +96,6 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - [ ] Severity names the matrix criterion; routing names the rule and what would change it.
 - [ ] Steps come from KB articles, or are marked "not in the KB".
 - [ ] Nothing promises a resolution time or that no data was taken.
+- [ ] The action lists contain only steps that contain and fix this incident; prevention ideas are suggestions in the call brief or handoff.
 - [ ] The owner update has no jargon and is 250 words or fewer.
 - [ ] A call brief exists if and only if severity is Critical or High.

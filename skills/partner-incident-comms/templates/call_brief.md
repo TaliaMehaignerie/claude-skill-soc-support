@@ -21,6 +21,9 @@
 ## Remediation steps to walk through
 1. <step, with KB article>
 
+## Suggestions for the partner (optional)
+<Prevention ideas beyond this incident, worded as offers, each with the reason this incident gives for it. Leave out if none.>
+
 ## Don't say
 <Things the evidence doesn't support, e.g. "that no data was taken".>
 
