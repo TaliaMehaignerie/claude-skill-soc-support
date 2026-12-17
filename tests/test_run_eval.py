@@ -1,7 +1,7 @@
 import pytest
 import yaml
 
-from evals.run_eval import (affirmative_claims, drop_sections, keyword_hit, score_ticket, table_field, team_key,
+from evals.run_eval import (affirmative_claims, bold_spans, drop_sections, is_ui_label, keyword_hit, score_ticket, table_field, team_key,
                             words)
 from partner_desk import REPO_ROOT
 from partner_desk.matrix import load_matrix
@@ -109,3 +109,16 @@ def test_style_problems_are_reported(drafts, old, new, check):
     r = score_ticket("T-001", KEY["T-001"], drafts)
     assert not r["style"][check]["pass"]
     assert r["pass"], "style problems are reported, not failed"
+
+
+@pytest.mark.parametrize("line, allowed", [
+    ("In the admin center, select **Revoke sessions**.", True),
+    ("block sign-in for the user (**Account enabled** off).", True),
+    ("1. **Now:** reset the password.", False),            # urgency label: allowed separately, not a UI label
+    ("You asked **is the attacker still in the account?**", False),
+    ("About the call: **you told us** someone phoned.", False),
+    ("**Vendor payments.** Yes, check them.", False),       # bold lead-in, not on screen
+    ("- **Authentication methods**", False),                # nothing around it to say it's on screen
+])
+def test_ui_labels(line, allowed):
+    assert is_ui_label(bold_spans(line)[0]) is allowed

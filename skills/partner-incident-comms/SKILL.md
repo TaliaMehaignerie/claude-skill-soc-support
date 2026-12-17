@@ -74,7 +74,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 
 - Plain, calm and direct. Lead with what matters most. No alarm, no filler, no "apologies for any inconvenience".
 - **Subject lines** are specific and urgent without shouting: no capitals for emphasis, no commands.
-- **Bold only the urgency labels** (now, today, this week). Never bold the partner's words, their questions, or who reported a fact.
+- **Bold only the urgency labels** (now, today, this week) **and on-screen labels** the reader has to find, such as a menu item or button (select **Save**). Never bold the partner's words, their questions, or who reported a fact.
 - **Write as "we"**, never as "SOC Support" in the third person, and **name the client** (for example, "Riverside Dental's Microsoft 365") rather than "the client". "Tenant" is fine for technicians, not for business owners.
 - **Frame handovers, not inaction.** Say "these fixes have to be made in the client's Microsoft 365, so they're steps for your team", not "we have taken no action".
 - **Give instructions, not analyst terms.** "Check every payment made since Monday 9:15 a.m." rather than "the exposure window"; if a term is needed, say what to do with it.
@@ -86,7 +86,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 ## Before saving: checklist
 
 - [ ] Every partner question is answered in the technician update, which is 450 words or fewer, with no fact repeated.
-- [ ] Bold appears only on urgency labels; the email says "we" and names the client.
+- [ ] Bold appears only on urgency labels and on-screen labels; the email says "we" and names the client.
 - [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.
 - [ ] Nothing says a rule or setting *did* something that no log shows happening.
 - [ ] Partner-reported facts are attributed to the partner.

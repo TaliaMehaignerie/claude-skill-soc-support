@@ -18,7 +18,7 @@ Hard checks (the brief's targets):
 Style checks (reported, not failing; they follow the author's Skill rules):
   owner length    business-owner update <= 250 words, reading grade <= 9
   tech length     technician update <= 450 words
-  bold            bold only on urgency labels (now / today / this week)
+  bold            bold only on urgency labels (now / today / this week) and on-screen UI labels
   voice           no third-person "SOC Support has/is/will ..." in partner updates
   subject         no shouting (all-caps words, exclamation marks)
 """
@@ -99,6 +99,25 @@ def drop_sections(md: str, titles: tuple[str, ...]) -> str:
         if not skipping:
             out.append(line)
     return "\n".join(out)
+
+
+def bold_spans(text: str) -> list[dict]:
+    """Every **bold** span, with the text before it on the same line."""
+    spans = []
+    for line in text.split("\n"):
+        for m in re.finditer(r"\*\*(.+?)\*\*", line):
+            spans.append({"text": m.group(1), "before": line[:m.start()]})
+    return spans
+
+
+def is_ui_label(span: dict) -> bool:
+    """A menu, button or setting name the reader has to find on screen, which the author allows in bold.
+    Looks like: capitalised, at most five words, no closing punctuation, and inside a sentence (a bold
+    lead-in at the start of a line, such as "**Vendor payments.**", is not a UI label)."""
+    t = span["text"].strip()
+    before = re.sub(r"^\s*(?:[-*]|\d+\.)\s*", "", span["before"])  # list markers don't count as text
+    return (bool(before.strip()) and t[:1].isupper() and len(t.split()) <= 5
+            and not re.search(r"[.?!:;,]$", t))
 
 
 def affirmative_claims(claim: str, text: str) -> list[str]:
@@ -189,8 +208,9 @@ def score_ticket(ticket_id: str, key: dict, drafts_dir: Path | None = None) -> d
     tech_words = len(words(plain(tech)))
     style["tech_length"] = {"pass": tech_words <= TECH_MAX_WORDS, "words": tech_words}
 
-    bold = [b for b in re.findall(r"\*\*(.+?)\*\*", tech + "\n" + owner)
-            if not b.strip().lower().startswith(URGENCY_LABELS)]
+    bold = [b for b in bold_spans(tech + "\n" + owner)
+            if not b["text"].strip().lower().startswith(URGENCY_LABELS) and not is_ui_label(b)]
+    bold = [b["text"] for b in bold]
     style["bold"] = {"pass": not bold, "other_bold": bold}
 
     third = re.findall(r"\bSOC Support (?:has|have|is|was|will|did|took|reviewed|can|cannot|checked)\b", tech + owner)
