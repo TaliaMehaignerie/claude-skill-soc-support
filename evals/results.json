@@ -1,0 +1,91 @@
+[
+  {
+    "ticket": "T-001",
+    "drafts": [
+      "call_brief.md",
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": true,
+    "hard": {
+      "grounding": {
+        "pass": true,
+        "facts_checked": 133,
+        "invented": []
+      },
+      "severity": {
+        "pass": true,
+        "got": "Critical",
+        "expected": "Critical"
+      },
+      "category": {
+        "pass": true,
+        "got": "business_email_compromise",
+        "expected": "business_email_compromise"
+      },
+      "route": {
+        "pass": true,
+        "got": "soc_support",
+        "expected": "soc_support"
+      },
+      "call": {
+        "pass": true,
+        "brief_present": true,
+        "brief_expected": true,
+        "routing_says": "required (critical)"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 6,
+        "total": 6
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": false,
+        "words": 304,
+        "grade": 5.7
+      },
+      "tech_length": {
+        "pass": false,
+        "words": 975
+      },
+      "bold": {
+        "pass": false,
+        "other_bold": [
+          "is the attacker still in the account?",
+          "you told us",
+          "Vendor payments.",
+          "Account enabled",
+          "Revoke sessions",
+          "Authentication methods",
+          "User registered security info"
+        ]
+      },
+      "voice": {
+        "pass": false,
+        "third_person": [
+          "SOC Support has"
+        ]
+      },
+      "subject": {
+        "pass": false,
+        "shouting": [
+          "URGENT: Jordan Reyes's account is compromised and the attacker came back on 9 Dec. Lock it down now."
+        ]
+      }
+    },
+    "recommended_steps": {
+      "check_forwarded_mail": true,
+      "check_other_rules": true
+    }
+  }
+]
