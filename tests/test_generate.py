@@ -127,3 +127,16 @@ def test_t003_install_chain_and_partner_rmm():
     assert len(rmm_hosts) == 8, "the partner's RMM runs on every PC"
     other_hosts = {e["Computer"] for e in sec if "ScreenConnect" in json.dumps(e)}
     assert other_hosts == {t003.HOST}, "nothing shows the activity spreading"
+
+
+def test_t004_replay_uses_the_stolen_session():
+    """T-004's link between endpoint and identity: the replay sign-in reuses the session the stealer took."""
+    from partner_desk.scenarios import t004
+    signins = [json.loads(line) for line in (DATA_DIR / "logs/T-004/entra_signins.jsonl").open(encoding="utf-8")]
+    replay = next(e for e in signins if e["ipAddress"] == t004.REPLAY_IP)
+    same_session = [e for e in signins if e["sessionId"] == replay["sessionId"]]
+    assert same_session[0]["createdDateTime"] == "2026-12-10T15:38:12Z", "the session began before the stealer ran"
+    assert replay["mfaDetail"]["authMethod"] == "Previously satisfied" and replay["createdDateTime"] == "2026-12-15T09:12:44Z"
+    assert len({e["sessionId"] for e in signins}) == len(signins) - len(same_session) + 1, "session IDs are unique"
+    sec = (DATA_DIR / "logs/T-004/windows_security.jsonl").read_text(encoding="utf-8")
+    assert "Cookies" in sec and "Login Data" in sec and t004.EXFIL_IP in sec

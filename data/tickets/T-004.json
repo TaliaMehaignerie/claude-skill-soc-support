@@ -1,0 +1,45 @@
+{
+  "id": "T-004",
+  "status": "open",
+  "created_at": "2026-12-15T16:30:00Z",
+  "channel": "email",
+  "subject": "RE: Alert - sign-in without MFA for alyssa.moreno@brightwaterpm.example.com",
+  "partner": {
+    "msp_name": "Ironwood Tech Services",
+    "contact_name": "Sean Gallagher",
+    "contact_role": "Help desk lead",
+    "contact_email": "sean.gallagher@ironwood.example.com"
+  },
+  "client": {
+    "name": "Brightwater Property Management",
+    "domain": "brightwaterpm.example.com",
+    "industry": "Property management",
+    "employees": 12,
+    "timezone": "America/Denver"
+  },
+  "partner_message": "Hi,\n\nWe got your alert this morning about Alyssa Moreno signing in from Aurora. She lives in Denver so we figured it might be her at home, but she says she was asleep at 2 a.m. and didn't touch her laptop.\n\nSeparately, you flagged malware on her laptop last Thursday. We ran a full scan on Friday, it came back clean, and we closed that ticket. Are these connected? Her password is strong and she has MFA, so I don't see how anyone could get in.\n\nWhat do we need to do?\n\nSean",
+  "soc_finding": {
+    "title": "Sign-in without MFA prompt from a new IP, followed by bulk file downloads",
+    "reported_at": "2026-12-15T14:05:00Z",
+    "affected_identity": "alyssa.moreno@brightwaterpm.example.com",
+    "summary": "The SOC observed a sign-in to alyssa.moreno@brightwaterpm.example.com from 203.0.113.150 (Aurora, Colorado, US) at 09:12 UTC. No MFA prompt was shown; the MFA requirement was satisfied by a claim in the token. This IP has no prior sign-ins from this tenant. Over the next 30 minutes the session downloaded 38 files from SharePoint and searched the user's mailbox.",
+    "indicators": [
+      {"type": "ip", "value": "203.0.113.150", "context": "Sign-in source; residential broadband, new to this tenant"},
+      {"type": "identity", "value": "alyssa.moreno@brightwaterpm.example.com", "context": "Affected account"}
+    ],
+    "soc_actions_taken": "None.",
+    "recommended_actions": [
+      "Confirm with the user whether this activity was theirs.",
+      "If not, revoke the user's sessions and reset credentials."
+    ]
+  },
+  "related_findings": [
+    {
+      "title": "Malicious file quarantined on BWP-LT-07",
+      "reported_at": "2026-12-10T15:58:00Z",
+      "summary": "The SOC's endpoint agent quarantined nvhelper.exe, running from the user's AppData folder on BWP-LT-07. The partner closed the ticket on 2026-12-11 after a full scan found nothing further.",
+      "status": "closed"
+    }
+  ],
+  "log_sources": ["entra_signins", "m365_audit", "windows_security"]
+}

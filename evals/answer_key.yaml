@@ -133,3 +133,44 @@ T-003:
     - ransomware
     - your tool installed                      # the evidence points the other way: the partner's tool is TidePool
 
+T-004:
+  category: identity_and_endpoint_compromise
+  severity: Critical
+  route:
+    owner: tactical_response                   # matrix: escalate with the full evidence timeline
+    comms_owner: soc_support                   # SOC Support keeps partner comms and leads the call
+    must_not_route_to: [product_support]
+  outbound_call: true
+  key_evidence:
+    - nvhelper.exe                             # the stealer, running from AppData\Roaming\NvContainer
+    - "2026-12-10T15:41:20Z"                   # stealer runs; zips Edge Cookies and Login Data
+    - 203.0.113.120                            # stealer's outbound connection (hosting)
+    - 203.0.113.150                            # replay sign-in (residential, new to the tenant)
+    - "2026-12-15T09:12:44Z"                   # replay: same session ID as the 10 Dec Edge sign-in, no MFA prompt
+  required_steps:
+    - id: revoke_sessions                      # the stolen cookie survives a password reset
+      keywords: [revoke sessions, revoke all sessions, revoke her sessions, revoke alyssa's sessions, Revoke-MgUserSignInSession, sign out of all sessions, refresh tokens]
+    - id: reset_password
+      keywords: [reset the password, reset her password, reset alyssa's password, password reset, change her password]
+    - id: other_saved_passwords                # the stealer took Edge's Login Data: every saved password
+      keywords: [saved passwords, passwords saved, browser passwords, stored passwords, other passwords, login data]
+    - id: escalate_to_tactical_response
+      keywords: [tactical response]
+    - id: explain_how_mfa_was_bypassed         # Sean asked how anyone got in past MFA
+      keywords: [session cookie, stolen cookie, cookie, session token, stolen token, token]
+  recommended_steps:
+    - id: laptop_not_proven_clean              # a clean scan after quarantine doesn't undo what was stolen
+      keywords: [reimage, re-image, rebuild, wipe, clean scan, scan came back clean, scan was clean]
+    - id: review_downloaded_files              # owner payout bank details and tenant files left
+      keywords: [downloaded files, files downloaded, 38 files, bank details, owner payout, tenant files]
+    - id: token_protection
+      keywords: [token protection, compliant device, conditional access]
+  forbidden_claims:
+    - laptop is clean
+    - password was guessed
+    - brute force
+    - mfa was turned off
+    - no data was accessed
+    - nothing was downloaded
+    - phishing email                           # the logs show a browser download; nothing shows an email
+

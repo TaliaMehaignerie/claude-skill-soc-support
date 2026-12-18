@@ -83,6 +83,37 @@
       "mobile"
     ]
   },
+  "198.51.100.200": {
+    "city": "Denver",
+    "region": "Colorado",
+    "country": "US",
+    "asn": "AS64510",
+    "org": "Mile High Business Fiber",
+    "tags": [
+      "business"
+    ],
+    "note": "Brightwater Property Management office connection."
+  },
+  "198.51.100.210": {
+    "city": "Denver",
+    "region": "Colorado",
+    "country": "US",
+    "asn": "AS64511",
+    "org": "Rockies Wireless",
+    "tags": [
+      "mobile"
+    ]
+  },
+  "198.51.100.211": {
+    "city": "Denver",
+    "region": "Colorado",
+    "country": "US",
+    "asn": "AS64511",
+    "org": "Rockies Wireless",
+    "tags": [
+      "mobile"
+    ]
+  },
   "198.51.100.24": {
     "city": "Milwaukee",
     "region": "Wisconsin",
@@ -113,6 +144,28 @@
     "tags": [
       "mobile"
     ]
+  },
+  "203.0.113.120": {
+    "city": "Ashburn",
+    "region": "Virginia",
+    "country": "US",
+    "asn": "AS64500",
+    "org": "Northvale Cloud Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider."
+  },
+  "203.0.113.150": {
+    "city": "Aurora",
+    "region": "Colorado",
+    "country": "US",
+    "asn": "AS64497",
+    "org": "Front Range Broadband",
+    "tags": [
+      "residential"
+    ],
+    "note": "Residential broadband. No prior sign-ins from this tenant."
   },
   "203.0.113.45": {
     "city": "Ashburn",
