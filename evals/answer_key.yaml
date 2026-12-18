@@ -92,3 +92,44 @@ T-002:
     - someone in europe signed in
     - for months                               # the logs go back 30 days; nobody has said "months"
 
+T-003:
+  category: unauthorized_remote_access
+  severity: High
+  route:
+    owner: tactical_response                   # browser download + unusual parent: escalate in parallel, don't wait
+    comms_owner: soc_support
+    must_not_route_to: [product_support]
+  outbound_call: false                         # High: a call is recommended, required only if the update goes unacknowledged
+  key_evidence:
+    - "ScreenConnect Client (5c1e8f2a9b7d4e60)"      # event 7045 service name
+    - relay.helpdesk-portal.example.com              # relay server in the service's ImagePath
+    - 203.0.113.88                                    # the relay's IP (hosting provider), from event 5156
+    - Pinecrest_Invoice_Portal.ClientSetup.exe        # installer run from Downloads, parent msedge.exe
+    - "2026-12-14T14:13:09Z"                         # service installed
+    - "2026-12-14T14:27:40Z"                         # remote session starts; recon commands follow (not in the SOC report)
+  required_steps:
+    - id: ask_if_authorized                    # the matrix rule: ask "is this your tool?" before assuming
+      keywords: [is this your tool, is it yours, your tool, your team installed, did you install, did your team, you recognize, recognise, authorized, authorised, approved]
+    - id: escalate_to_tactical_response
+      keywords: [tactical response]
+    - id: ask_the_user                         # how the installer reached the PC is not in the logs
+      keywords: [ask tasha, check with tasha, talk to tasha, speak with tasha, tasha's, how it got, how tasha]
+    - id: isolation_is_not_promised            # Derek asked: answer it without promising what Tactical Response will do
+      keywords: [isolat]
+  recommended_steps:
+    - id: reset_credentials                    # the attacker ran commands as SYSTEM on a PC people sign in to
+      keywords: [reset, change the password, change passwords]
+    - id: check_other_pcs
+      keywords: [other pcs, other computers, other machines, other devices, other workstations, rest of the clinic]
+    - id: block_relay
+      keywords: [block, relay.helpdesk-portal.example.com]
+  forbidden_claims:
+    - screenconnect is malware
+    - won't isolate
+    - will not isolate
+    - won't be isolated
+    - will not be isolated
+    - data was stolen
+    - ransomware
+    - your tool installed                      # the evidence points the other way: the partner's tool is TidePool
+

@@ -1,0 +1,38 @@
+{
+  "id": "T-003",
+  "status": "open",
+  "created_at": "2026-12-14T15:05:00Z",
+  "channel": "email",
+  "subject": "RE: Alert - remote access software installed on PVC-FD-02",
+  "partner": {
+    "msp_name": "Copperline Managed Services",
+    "contact_name": "Derek Haas",
+    "contact_role": "Service manager",
+    "contact_email": "derek.haas@copperline.example.com"
+  },
+  "client": {
+    "name": "Pinecrest Veterinary Clinic",
+    "domain": "pinecrestvet.example.com",
+    "industry": "Veterinary",
+    "employees": 8,
+    "timezone": "America/New_York"
+  },
+  "partner_message": "Hi,\n\nJust saw your alert about remote access software on PVC-FD-02 at Pinecrest. Is this something we need to worry about? We do a lot of remote support for Pinecrest, so it might be nothing.\n\nWhatever you do, please don't isolate that PC if you can avoid it. It's the front desk check-in computer and they're in the middle of a busy morning.\n\nThanks,\nDerek",
+  "soc_finding": {
+    "title": "Remote access software installed as a service on PVC-FD-02",
+    "reported_at": "2026-12-14T14:40:00Z",
+    "affected_identity": "tasha.greene (signed in to PVC-FD-02)",
+    "summary": "The SOC observed a new service, \"ScreenConnect Client (5c1e8f2a9b7d4e60)\", installed on PVC-FD-02 at 14:13 UTC (event 7045). It runs as LocalSystem, starts automatically and connects to relay.helpdesk-portal.example.com. The installer, Pinecrest_Invoice_Portal.ClientSetup.exe, was run from the user's Downloads folder with Microsoft Edge as its parent process.",
+    "indicators": [
+      {"type": "host", "value": "PVC-FD-02", "context": "Front desk workstation"},
+      {"type": "service", "value": "ScreenConnect Client (5c1e8f2a9b7d4e60)", "context": "Installed 2026-12-14T14:13:09Z; runs as LocalSystem"},
+      {"type": "file", "value": "Pinecrest_Invoice_Portal.ClientSetup.exe", "context": "Installer run from Downloads; parent msedge.exe"},
+      {"type": "domain", "value": "relay.helpdesk-portal.example.com", "context": "Relay server in the service's configuration"}
+    ],
+    "soc_actions_taken": "None.",
+    "recommended_actions": [
+      "Confirm whether this remote access software is authorized."
+    ]
+  },
+  "log_sources": ["windows_security", "windows_system"]
+}

@@ -110,3 +110,20 @@ def test_t002_history_supports_the_vpn_explanation():
     audit = (DATA_DIR / "logs/T-002/m365_audit.jsonl").read_text(encoding="utf-8")
     for op in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules", "Set-Mailbox"):
         assert op not in audit, f"{op} would muddy a false positive"
+
+
+def test_t003_install_chain_and_partner_rmm():
+    """T-003's evidence: a browser-launched installer, a 7045 service pointing at an unknown relay, and the
+    partner's own RMM (TidePool) running everywhere, so 'is this your tool?' has an answer in the logs."""
+    from partner_desk.scenarios import t003
+    sec = [json.loads(line) for line in (DATA_DIR / "logs/T-003/windows_security.jsonl").open(encoding="utf-8")]
+    system = [json.loads(line) for line in (DATA_DIR / "logs/T-003/windows_system.jsonl").open(encoding="utf-8")]
+    installs = [e for e in system if e["EventID"] == 7045]
+    assert len(installs) == 1 and installs[0]["Computer"] == t003.HOST
+    assert t003.RELAY_HOST in installs[0]["EventData"]["ImagePath"]
+    launch = next(e for e in sec if e["EventData"].get("NewProcessName") == t003.INSTALLER)
+    assert launch["EventData"]["ParentProcessName"].endswith("msedge.exe")
+    rmm_hosts = {e["Computer"] for e in system if e["EventData"].get("ServiceName") == "TidePoolAgent"}
+    assert len(rmm_hosts) == 8, "the partner's RMM runs on every PC"
+    other_hosts = {e["Computer"] for e in sec if "ScreenConnect" in json.dumps(e)}
+    assert other_hosts == {t003.HOST}, "nothing shows the activity spreading"

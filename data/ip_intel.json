@@ -62,6 +62,27 @@
       "mobile"
     ]
   },
+  "198.51.100.170": {
+    "city": "Columbus",
+    "region": "Ohio",
+    "country": "US",
+    "asn": "AS64507",
+    "org": "Scioto Business Internet",
+    "tags": [
+      "business"
+    ],
+    "note": "Pinecrest Veterinary Clinic office connection."
+  },
+  "198.51.100.180": {
+    "city": "Columbus",
+    "region": "Ohio",
+    "country": "US",
+    "asn": "AS64508",
+    "org": "Buckeye Mobile",
+    "tags": [
+      "mobile"
+    ]
+  },
   "198.51.100.24": {
     "city": "Milwaukee",
     "region": "Wisconsin",
@@ -103,5 +124,16 @@
       "hosting"
     ],
     "note": "Virtual server hosting provider. No prior sign-ins from this tenant."
+  },
+  "203.0.113.88": {
+    "city": "Frankfurt",
+    "region": "Hesse",
+    "country": "DE",
+    "asn": "AS64509",
+    "org": "Coldharbor Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider. No prior connections from this client."
   }
 }
