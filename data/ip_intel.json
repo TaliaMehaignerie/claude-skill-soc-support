@@ -191,6 +191,27 @@
     ],
     "note": "Harbor Lane Accounting office connection."
   },
+  "198.51.100.240": {
+    "city": "Atlanta",
+    "region": "Georgia",
+    "country": "US",
+    "asn": "AS65536",
+    "org": "Peachtree Business Fiber",
+    "tags": [
+      "business"
+    ],
+    "note": "Northgate Freight Brokers office connection."
+  },
+  "198.51.100.241": {
+    "city": "Atlanta",
+    "region": "Georgia",
+    "country": "US",
+    "asn": "AS65537",
+    "org": "Magnolia Wireless",
+    "tags": [
+      "mobile"
+    ]
+  },
   "198.51.100.77": {
     "city": "Milwaukee",
     "region": "Wisconsin",
@@ -254,6 +275,17 @@
       "hosting"
     ],
     "note": "Virtual server hosting provider. No prior sign-ins from this tenant."
+  },
+  "203.0.113.60": {
+    "city": "Prague",
+    "region": "Prague",
+    "country": "CZ",
+    "asn": "AS65538",
+    "org": "Vltava Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider. No prior connections from this client."
   },
   "203.0.113.88": {
     "city": "Frankfurt",

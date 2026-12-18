@@ -157,3 +157,19 @@ def test_t005_success_follows_the_report():
     assert attacker_rdp[0]["EventData"]["TargetUserName"] == t005.VENDOR_ACCOUNT
     assert [e["EventData"]["TargetUserName"] for e in ev if e["EventID"] == 4720] == [t005.NEW_ACCOUNT]
     assert [e["EventData"]["MemberName"] for e in ev if e["EventID"] == 4732] == [f"SPI-SRV-01\\{t005.NEW_ACCOUNT}"]
+
+
+def test_t006_persistence_still_fires_behind_isolation():
+    """T-006: the scheduled task the SOC report doesn't mention keeps relaunching the payload, and isolation
+    blocks every call home. Diane's sign-ins show nothing from the payload host."""
+    from partner_desk.scenarios import t006
+    ev = [json.loads(line) for line in (DATA_DIR / "logs/T-006/windows_security.jsonl").open(encoding="utf-8")]
+    isolated = t006.ISOLATED.strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = [e for e in ev if e["Computer"] == t006.HOST and e["TimeCreated"] > isolated]
+    assert {e["EventID"] for e in after} == {4688, 5157}, "only the task's relaunches and blocked connections"
+    assert sum(e["EventID"] == 5157 for e in after) >= 12
+    assert [e["EventData"]["TaskName"] for e in ev if e["EventID"] == 4698] == [t006.TASK_NAME]
+    ticket = _ticket("T-006")
+    assert "OneDriveSyncHelper" not in json.dumps(ticket), "the report doesn't mention the task"
+    signins = (DATA_DIR / "logs/T-006/entra_signins.jsonl").read_text(encoding="utf-8")
+    assert t006.PAYLOAD_IP not in signins

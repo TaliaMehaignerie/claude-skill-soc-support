@@ -29,7 +29,7 @@ _Coming soon:_ what Claude built, what the author wrote, and how the output was 
 
 ## Disclaimer
 
-All data in this repository is synthetic: invented companies, people and domains (`example.com`), and IP addresses from the documentation ranges (RFC 5737). This project is modeled on a SOC Support workflow like Huntress's but is **not affiliated with or endorsed by Huntress**. The severity levels and routing rules are the author's own design, not Huntress's internal process.
+All data in this repository is synthetic: invented companies, people and domains (`example.com`), and IP addresses from the documentation ranges (RFC 5737), and network numbers (ASNs) from the documentation ranges (RFC 5398). This project is modeled on a SOC Support workflow like Huntress's but is **not affiliated with or endorsed by Huntress**. The severity levels and routing rules are the author's own design, not Huntress's internal process.
 
 ## License
 

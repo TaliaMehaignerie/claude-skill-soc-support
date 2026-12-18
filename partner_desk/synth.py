@@ -5,7 +5,7 @@ Microsoft 365 unified audit log, Windows Security events) but trimmed to the
 fields the scenarios need. Every value is invented:
 
 - IPs come only from the RFC 5737 documentation ranges.
-- ASNs come only from the RFC 5398 documentation range (AS64496-AS64511).
+- ASNs come only from the RFC 5398 documentation ranges (AS64496-AS64511 and AS65536-AS65551).
 - Domains are subdomains of example.com.
 """
 
@@ -44,7 +44,7 @@ def new_id(rng: random.Random) -> str:
 # --------------------------------------------------------------------------
 
 def ip_info(city: str, region: str, country: str, asn: int, org: str, tags: list[str], note: str = "") -> dict:
-    assert 64496 <= asn <= 64511, f"ASN {asn} is outside the documentation range"
+    assert 64496 <= asn <= 64511 or 65536 <= asn <= 65551, f"ASN {asn} is outside the documentation ranges"
     assert set(tags) <= IP_TAGS, f"unknown tags {set(tags) - IP_TAGS}"
     info = {"city": city, "region": region, "country": country, "asn": f"AS{asn}", "org": org, "tags": tags}
     if note:

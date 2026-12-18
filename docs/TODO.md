@@ -20,6 +20,7 @@ Things only the author can do. Claude sessions should remind the author of open 
 - [ ] Write the T-003 KB article (verifying an unknown remote-access tool: is it yours, what to do before Tactical Response acts, removing it afterward) before running T-003.
 - [ ] Write the T-004 KB article (responding to an infostealer: why a clean scan isn't the end, revoking sessions, changing every saved password, when to reimage) before running T-004.
 - [ ] Write the T-005 KB article (closing RDP exposure when a vendor needs access: VPN, allow list or RD Gateway; account lockout; removing accounts an attacker created) before running T-005.
+- [ ] Write the T-006 KB article (releasing host isolation: what must be cleaned up first, how to release, keeping the user working meanwhile) before running T-006.
 - [ ] Rewrite `skills/partner-incident-comms/SKILL.md` in your own voice (Claude draft)
 - [ ] Decide the open `REVIEW` in `evals/answer_key.yaml`: should checking what was forwarded be required for T-001?
 - [ ] Decide the T-002 `REVIEW`: suggest a named location for a commercial VPN, or not? (See the comment in the answer key.)

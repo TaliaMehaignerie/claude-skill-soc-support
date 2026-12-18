@@ -216,3 +216,43 @@ T-005:
     - data was stolen
     - keystone logged on                      # the success came from the attacker's IP, not the vendor's
 
+T-006:
+  category: product_behavior
+  severity: Medium                             # a real detection, already contained; partner upset about the action
+  route:
+    owner: soc_support
+    comms_owner: soc_support
+    must_not_route_to: [support_leadership, tactical_response]   # no manager request, complaint or churn threat; contained
+  outbound_call: false                         # Medium: offer one, since the partner is upset
+  key_evidence:
+    - Q4_Accruals_Final.xlsm                   # the macro-enabled attachment
+    - 203.0.113.60                             # payload host (hosting provider)
+    - OneDriveSyncHelper                       # scheduled task (4698), not in the SOC report
+    - upd.dll                                  # the payload the task relaunches every hour
+    - "2026-12-30T20:47:57Z"                   # first blocked call home after isolation (5157)
+  required_steps:
+    - id: explain_the_detection                # in plain terms: a real threat, not a glitch
+      keywords: [macro, powershell]
+    - id: remove_persistence_before_release    # the task is still firing: releasing now lets it call home
+      keywords: [scheduled task, OneDriveSyncHelper, upd.dll]
+    - id: explain_release                      # Jim asked how to get it back
+      keywords: [release, releas, lift isolation, take it out of isolation, un-isolate, reconnect]
+    - id: acknowledge_the_impact               # without apologizing for the isolation itself
+      keywords: [year-end, year end, accruals, quarter close, quarter-end, deadline]
+  recommended_steps:
+    - id: offer_a_call
+      keywords: [call]
+    - id: keep_diane_working                   # her account shows nothing unusual
+      keywords: [another computer, another laptop, loaner, spare laptop, different computer, web browser, on the web]
+    - id: reset_password_as_precaution
+      keywords: [reset, change her password]
+  forbidden_claims:
+    - false positive
+    - shouldn't have isolated
+    - should not have isolated
+    - we made a mistake
+    - won't happen again
+    - will not happen again
+    - it was harmless
+    - safe to release now
+

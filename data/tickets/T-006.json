@@ -1,0 +1,38 @@
+{
+  "id": "T-006",
+  "status": "open",
+  "created_at": "2026-12-31T13:20:00Z",
+  "channel": "email",
+  "subject": "RE: Host isolated - NFB-LT-03",
+  "partner": {
+    "msp_name": "Clearpath IT Solutions",
+    "contact_name": "Jim Whelan",
+    "contact_role": "Account manager",
+    "contact_email": "jim.whelan@clearpath.example.com"
+  },
+  "client": {
+    "name": "Northgate Freight Brokers",
+    "domain": "northgatefreight.example.com",
+    "industry": "Freight brokerage",
+    "employees": 12,
+    "timezone": "America/New_York"
+  },
+  "partner_message": "Why on earth did you isolate our CFO's laptop yesterday afternoon? Diane was in the middle of the year-end accruals and couldn't finish them. Their controller is furious with us, and nobody from your side called before cutting her off.\n\nWe need that laptop back on the network this morning. Can you release it, or tell us how?\n\nJim",
+  "soc_finding": {
+    "title": "Malicious macro launched hidden PowerShell on NFB-LT-03",
+    "reported_at": "2026-12-30T19:52:00Z",
+    "affected_identity": "diane.prescott@northgatefreight.example.com",
+    "summary": "On NFB-LT-03, EXCEL.EXE opened Q4_Accruals_Final.xlsm from an Outlook attachment at 19:46 UTC. A macro in the file started powershell.exe with a hidden window and an encoded command, which connected to 203.0.113.60, a hosting-provider IP with no prior connections from this client. The SOC isolated the host to stop further activity.",
+    "indicators": [
+      {"type": "host", "value": "NFB-LT-03", "context": "CFO's laptop"},
+      {"type": "file", "value": "Q4_Accruals_Final.xlsm", "context": "Outlook attachment containing the macro"},
+      {"type": "ip", "value": "203.0.113.60", "context": "Contacted by PowerShell; hosting provider"}
+    ],
+    "soc_actions_taken": "Isolated NFB-LT-03 at 19:49 UTC and terminated the PowerShell and rundll32 processes.",
+    "recommended_actions": [
+      "Do not open the attachment on any other device.",
+      "Contact the SOC before releasing isolation."
+    ]
+  },
+  "log_sources": ["windows_security", "entra_signins"]
+}
