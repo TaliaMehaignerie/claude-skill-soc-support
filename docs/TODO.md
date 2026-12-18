@@ -15,7 +15,9 @@ Things only the author can do. Claude sessions should remind the author of open 
 - [ ] Articles for T-002 to T-007, once their scenarios are built: named locations and VPNs, verifying a remote-access tool, infostealer response, closing RDP exposure, releasing host isolation, checking syslog forwarding
 
 ## Later
-- [ ] Write the gold partner update for T-002 (once its data exists)
+- [ ] **Write the gold partner update for T-002** in `gold/T-002_partner_update.md`, before running T-002 through Claude. Its data now exists (ticket in `data/tickets/T-002.json`).
+- [ ] Write the T-002 KB article (VPNs and named locations) before running T-002, so the model has guidance to cite.
 - [ ] Rewrite `skills/partner-incident-comms/SKILL.md` in your own voice (Claude draft)
 - [ ] Decide the open `REVIEW` in `evals/answer_key.yaml`: should checking what was forwarded be required for T-001?
+- [ ] Decide the T-002 `REVIEW`: suggest a named location for a commercial VPN, or not? (See the comment in the answer key.)
 - [ ] Start the Huntress free trial and read a few real incident reports

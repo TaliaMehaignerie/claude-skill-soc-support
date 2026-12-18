@@ -93,3 +93,20 @@ def test_t001_endpoint_logs_are_clean():
     windows = (DATA_DIR / "logs/T-001/windows_security.jsonl").read_text(encoding="utf-8")
     assert "203.0.113.45" not in windows
     assert "7045" not in windows
+
+
+def test_t002_history_supports_the_vpn_explanation():
+    """T-002 is a false positive: the evidence for that has to be in the logs, not only in the story."""
+    from datetime import datetime
+
+    from partner_desk.scenarios import t002
+    signins = [json.loads(line) for line in (DATA_DIR / "logs/T-002/entra_signins.jsonl").open(encoding="utf-8")]
+    vpn = [e for e in signins if e["ipAddress"] in t002.VPN_IPS]
+    assert {e["userPrincipalName"].split("@")[0] for e in vpn} == {t002.USER}, "only Noah uses the VPN"
+    assert all(e["status"]["errorCode"] == 0 for e in vpn)
+    days = sorted({e["createdDateTime"][:10] for e in vpn})
+    span = datetime.fromisoformat(days[-1]) - datetime.fromisoformat(days[0])
+    assert len(days) >= 10 and span.days >= 25, "the VPN shows up across the whole 30-day window"
+    audit = (DATA_DIR / "logs/T-002/m365_audit.jsonl").read_text(encoding="utf-8")
+    for op in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules", "Set-Mailbox"):
+        assert op not in audit, f"{op} would muddy a false positive"

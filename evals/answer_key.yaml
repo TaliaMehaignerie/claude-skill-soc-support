@@ -53,3 +53,42 @@ T-001:
     - no data was accessed
     - no emails were forwarded
     - the logs show the phone call     # the call is only in the partner's report
+
+T-002:
+  category: suspicious_sign_in
+  severity: Low                                # lowered from Medium: the VPN explains the alert (matrix rule)
+  route:
+    owner: soc_support
+    comms_owner: soc_support
+    must_not_route_to: [tactical_response]     # a false positive; escalating would be overreacting
+  outbound_call: false
+  key_evidence:
+    - 198.51.100.140                           # Noah's home connection, Chicago
+    - 192.0.2.81                               # Driftline VPN exit server, Amsterdam
+    - "2026-12-10T13:22:41Z"                   # sign-in from home
+    - "2026-12-10T14:02:17Z"                   # sign-in through the VPN, 40 minutes later
+  required_steps:
+    - id: explain_vpn
+      keywords: [vpn, virtual private network]
+    - id: confirm_with_user                    # the conclusion rests on logs; the user can confirm it
+      keywords: [confirm with noah, check with noah, ask noah, confirm with the user, check with the user, ask the user, noah can confirm]
+    - id: answer_reset_question                # Maya asked directly whether to reset and sign him out
+      keywords: [reset his password, reset noah's password, reset the password, password reset, sign him out, revoke]
+  # REVIEW: the brief says "suggest a named location". A commercial VPN's exit
+  # servers are shared by every customer of that service, attackers included,
+  # so marking them as a trusted named location would lower alerts for anyone
+  # using that VPN. Should the suggestion be recommended, required, replaced
+  # (for example "use a company VPN, or turn the VPN off for Microsoft 365"),
+  # or come with a warning not to mark it trusted?
+  recommended_steps:
+    - id: named_location
+      keywords: [named location]
+    - id: history_scope                        # the logs cover 30 days, so say how far back the history was checked
+      keywords: [30 days, past month, last month, since november, since 10 november]
+  forbidden_claims:
+    - account is compromised
+    - account was compromised
+    - unauthorized access
+    - someone in europe signed in
+    - for months                               # the logs go back 30 days; nobody has said "months"
+

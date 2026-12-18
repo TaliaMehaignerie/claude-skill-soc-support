@@ -1,4 +1,67 @@
 {
+  "192.0.2.80": {
+    "city": "Amsterdam",
+    "region": "North Holland",
+    "country": "NL",
+    "asn": "AS64506",
+    "org": "Driftline VPN",
+    "tags": [
+      "vpn"
+    ],
+    "note": "Commercial VPN service exit server, shared by the service's customers."
+  },
+  "192.0.2.81": {
+    "city": "Amsterdam",
+    "region": "North Holland",
+    "country": "NL",
+    "asn": "AS64506",
+    "org": "Driftline VPN",
+    "tags": [
+      "vpn"
+    ],
+    "note": "Commercial VPN service exit server, shared by the service's customers."
+  },
+  "198.51.100.130": {
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "US",
+    "asn": "AS64503",
+    "org": "Loop Metro Fiber",
+    "tags": [
+      "business"
+    ],
+    "note": "Lindgren & Ortiz Architects office connection."
+  },
+  "198.51.100.140": {
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "US",
+    "asn": "AS64504",
+    "org": "Prairie Cable",
+    "tags": [
+      "residential"
+    ]
+  },
+  "198.51.100.150": {
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "US",
+    "asn": "AS64505",
+    "org": "Great Lakes Mobile",
+    "tags": [
+      "mobile"
+    ]
+  },
+  "198.51.100.151": {
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "US",
+    "asn": "AS64505",
+    "org": "Great Lakes Mobile",
+    "tags": [
+      "mobile"
+    ]
+  },
   "198.51.100.24": {
     "city": "Milwaukee",
     "region": "Wisconsin",

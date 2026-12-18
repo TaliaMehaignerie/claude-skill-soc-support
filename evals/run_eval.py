@@ -288,9 +288,12 @@ def main(argv: list[str] | None = None) -> int:
         for t in tickets:
             run(t, args.claude, DEFAULT_MODEL)
 
-    results = [score_ticket(t, key[t]) for t in tickets]
+    not_run = [t for t in tickets if not (OUTPUTS_DIR / t).is_dir()]
+    results = [score_ticket(t, key[t]) for t in tickets if t not in not_run]
     RESULTS_JSON.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8", newline="\n")
     report = to_markdown(results)
+    if not_run:
+        report += f"\nNot run yet (no drafts in outputs/): {', '.join(not_run)}\n"
     RESULTS_MD.write_text(report + "\n", encoding="utf-8", newline="\n")
     print(report)
     return 0 if all(r["pass"] for r in results) else 1

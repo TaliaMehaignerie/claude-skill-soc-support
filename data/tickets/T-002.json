@@ -1,0 +1,37 @@
+{
+  "id": "T-002",
+  "status": "open",
+  "created_at": "2026-12-10T15:20:00Z",
+  "channel": "email",
+  "subject": "RE: Alert - impossible travel for noah.brennan@lindgrenortiz.example.com",
+  "partner": {
+    "msp_name": "Kestrel Ridge IT",
+    "contact_name": "Maya Okafor",
+    "contact_role": "Systems administrator",
+    "contact_email": "maya.okafor@kestrelridge.example.com"
+  },
+  "client": {
+    "name": "Lindgren & Ortiz Architects",
+    "domain": "lindgrenortiz.example.com",
+    "industry": "Architecture",
+    "employees": 10,
+    "timezone": "America/Chicago"
+  },
+  "partner_message": "Hi,\n\nWe got your impossible travel alert for Noah Brennan at Lindgren & Ortiz this morning. Claire, their office manager, saw it and is worried someone in Europe is in Noah's email. As far as we know Noah hasn't left Chicago.\n\nShould we reset his password and sign him out of everything? He's in the middle of a submission deadline, so we'd rather not lock him out unless we really need to.\n\nThanks,\nMaya",
+  "soc_finding": {
+    "title": "Impossible travel: sign-ins from Chicago and Amsterdam 40 minutes apart",
+    "reported_at": "2026-12-10T14:31:00Z",
+    "affected_identity": "noah.brennan@lindgrenortiz.example.com",
+    "summary": "The SOC observed a successful sign-in to noah.brennan@lindgrenortiz.example.com from 198.51.100.140 (Chicago, Illinois, US) at 13:22 UTC, followed by a successful sign-in from 192.0.2.81 (Amsterdam, North Holland, NL) at 14:02 UTC. The distance between the two locations cannot be travelled in 40 minutes. Further review is needed to determine whether the second sign-in is legitimate.",
+    "indicators": [
+      {"type": "ip", "value": "198.51.100.140", "context": "First sign-in; Chicago"},
+      {"type": "ip", "value": "192.0.2.81", "context": "Second sign-in; Amsterdam"}
+    ],
+    "soc_actions_taken": "None.",
+    "recommended_actions": [
+      "Confirm with the user whether they were travelling or using a VPN or proxy.",
+      "If the user does not recognize the activity, revoke sessions and reset credentials."
+    ]
+  },
+  "log_sources": ["entra_signins", "m365_audit"]
+}
