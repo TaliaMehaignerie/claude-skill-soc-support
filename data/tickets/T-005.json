@@ -1,0 +1,38 @@
+{
+  "id": "T-005",
+  "status": "open",
+  "created_at": "2026-12-16T16:40:00Z",
+  "channel": "email",
+  "subject": "RE: Alert - repeated failed logons on SPI-SRV-01",
+  "partner": {
+    "msp_name": "Bayline Networks",
+    "contact_name": "Andrea Kim",
+    "contact_role": "Network technician",
+    "contact_email": "andrea.kim@bayline.example.com"
+  },
+  "client": {
+    "name": "Sequoia Point Insurance",
+    "domain": "sequoiapoint.example.com",
+    "industry": "Insurance",
+    "employees": 7,
+    "timezone": "America/Los_Angeles"
+  },
+  "partner_message": "Hi,\n\nSaw your overnight alert about failed logons on SPI-SRV-01. That server gets hit by bots all the time, so I'm assuming this is the usual background noise? Let me know if there's anything we actually need to do.\n\nFor context, we can't just close RDP on it. Keystone, the agency's software vendor, connects in over RDP to support their system, and the agency would be stuck without them.\n\nThanks,\nAndrea",
+  "soc_finding": {
+    "title": "Brute-force logon attempts against SPI-SRV-01 over RDP",
+    "reported_at": "2026-12-16T10:30:00Z",
+    "affected_identity": "SPI-SRV-01 (local accounts)",
+    "summary": "The SOC observed 166 failed logons (event 4625) on SPI-SRV-01 from 203.0.113.200 between 09:14 and 10:29 UTC, cycling through common usernames and, increasingly, the local account amsvendor. The source is a hosting-provider IP with no prior connections to this client. No successful logon from this IP had been observed at the time of this report.",
+    "indicators": [
+      {"type": "ip", "value": "203.0.113.200", "context": "Source of failed logons; hosting provider"},
+      {"type": "host", "value": "SPI-SRV-01", "context": "Target; RDP reachable from the internet"},
+      {"type": "account", "value": "amsvendor", "context": "Most-targeted local account"}
+    ],
+    "soc_actions_taken": "None.",
+    "recommended_actions": [
+      "Restrict RDP access to SPI-SRV-01 from the internet.",
+      "Make sure local accounts on SPI-SRV-01 have strong, unique passwords."
+    ]
+  },
+  "log_sources": ["windows_security"]
+}

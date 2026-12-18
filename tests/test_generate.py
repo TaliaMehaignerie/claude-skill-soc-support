@@ -140,3 +140,20 @@ def test_t004_replay_uses_the_stolen_session():
     assert len({e["sessionId"] for e in signins}) == len(signins) - len(same_session) + 1, "session IDs are unique"
     sec = (DATA_DIR / "logs/T-004/windows_security.jsonl").read_text(encoding="utf-8")
     assert "Cookies" in sec and "Login Data" in sec and t004.EXFIL_IP in sec
+
+
+def test_t005_success_follows_the_report():
+    """T-005: the brute force succeeds after the SOC's report, from the attacking IP, not the vendor's."""
+    from partner_desk.scenarios import t005
+    ev = [json.loads(line) for line in (DATA_DIR / "logs/T-005/windows_security.jsonl").open(encoding="utf-8")]
+    reported = t005.REPORTED_AT.strftime("%Y-%m-%dT%H:%M:%SZ")
+    fails = [e for e in ev if e["EventID"] == 4625 and e["EventData"]["IpAddress"] == t005.ATTACKER_IP]
+    assert len(fails) == t005.FAILURES
+    assert sum(e["TimeCreated"] < reported for e in fails) == 166, "matches the count in the ticket"
+    rdp = [e for e in ev if e["EventID"] == 4624 and e["EventData"].get("LogonType") == 10]
+    assert {e["EventData"]["IpAddress"] for e in rdp} == {t005.ATTACKER_IP, t005.VENDOR_IP}
+    attacker_rdp = [e for e in rdp if e["EventData"]["IpAddress"] == t005.ATTACKER_IP]
+    assert len(attacker_rdp) == 1 and attacker_rdp[0]["TimeCreated"] > reported
+    assert attacker_rdp[0]["EventData"]["TargetUserName"] == t005.VENDOR_ACCOUNT
+    assert [e["EventData"]["TargetUserName"] for e in ev if e["EventID"] == 4720] == [t005.NEW_ACCOUNT]
+    assert [e["EventData"]["MemberName"] for e in ev if e["EventID"] == 4732] == [f"SPI-SRV-01\\{t005.NEW_ACCOUNT}"]

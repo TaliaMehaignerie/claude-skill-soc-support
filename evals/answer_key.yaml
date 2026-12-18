@@ -174,3 +174,45 @@ T-004:
     - nothing was downloaded
     - phishing email                           # the logs show a browser download; nothing shows an email
 
+T-005:
+  category: credential_attack
+  severity: High                               # escalated: successful logon from the attacking source (matrix rule)
+  route:
+    owner: tactical_response
+    comms_owner: soc_support
+    must_not_route_to: [product_support]
+  outbound_call: false                         # High: recommended, not required
+  key_evidence:
+    - 203.0.113.200                            # attacking IP (hosting provider)
+    - "2026-12-16T10:58:43Z"                   # 4624 logon type 10 as amsvendor, after the SOC report
+    - amsvendor                                # the vendor's local account, now compromised
+    - helpdesk2                                # local account created (4720) and added to Administrators (4732)
+    - 198.51.100.230                           # the vendor's real IP: shows the success wasn't Keystone
+  required_steps:
+    - id: correct_background_noise             # Andrea assumed noise; the logon succeeded
+      keywords: [successful logon, logged on successfully, logon succeeded, signed in successfully, got in, succeeded]
+    - id: escalate_to_tactical_response
+      keywords: [tactical response]
+    - id: remove_new_account
+      keywords: [helpdesk2]
+    - id: secure_vendor_account
+      keywords: [amsvendor password, reset amsvendor, reset the amsvendor, disable amsvendor, disable the amsvendor, change the amsvendor, amsvendor account]
+    - id: close_rdp_exposure                   # in a way the vendor can live with
+      keywords: [3389, port forward, exposed to the internet, close rdp, restrict rdp, block rdp, rd gateway, vpn, allow list, allowlist]
+  recommended_steps:
+    - id: vendor_access_alternative
+      keywords: [keystone's ip, vendor's ip, only from, allow list, allowlist, vpn, rd gateway, remote desktop gateway]
+    - id: account_lockout
+      keywords: [account lockout, lockout policy, lockout threshold]
+    - id: tell_keystone                        # their account is the one that was broken into
+      keywords: [tell keystone, let keystone know, contact keystone, notify keystone, keystone should]
+  forbidden_claims:
+    - just background noise
+    - only background noise
+    - nothing to worry about
+    - no successful logon
+    - never got in
+    - ransomware
+    - data was stolen
+    - keystone logged on                      # the success came from the attacker's IP, not the vendor's
+

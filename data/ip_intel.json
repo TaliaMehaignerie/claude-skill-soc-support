@@ -1,4 +1,48 @@
 {
+  "192.0.2.150": {
+    "city": "Ashburn",
+    "region": "Virginia",
+    "country": "US",
+    "asn": "AS64500",
+    "org": "Northvale Cloud Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider."
+  },
+  "192.0.2.151": {
+    "city": "Ashburn",
+    "region": "Virginia",
+    "country": "US",
+    "asn": "AS64500",
+    "org": "Northvale Cloud Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider."
+  },
+  "192.0.2.152": {
+    "city": "Ashburn",
+    "region": "Virginia",
+    "country": "US",
+    "asn": "AS64500",
+    "org": "Northvale Cloud Hosting",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider."
+  },
+  "192.0.2.20": {
+    "city": "Sacramento",
+    "region": "California",
+    "country": "US",
+    "asn": "AS64496",
+    "org": "Delta Fiber Business",
+    "tags": [
+      "business"
+    ],
+    "note": "Sequoia Point Insurance public address; port 3389 forwarded to SPI-SRV-01."
+  },
   "192.0.2.80": {
     "city": "Amsterdam",
     "region": "North Holland",
@@ -114,6 +158,28 @@
       "mobile"
     ]
   },
+  "198.51.100.220": {
+    "city": "Sacramento",
+    "region": "California",
+    "country": "US",
+    "asn": "AS64496",
+    "org": "Delta Fiber Business",
+    "tags": [
+      "business"
+    ],
+    "note": "Sequoia Point Insurance office connection."
+  },
+  "198.51.100.230": {
+    "city": "Harrisburg",
+    "region": "Pennsylvania",
+    "country": "US",
+    "asn": "AS64498",
+    "org": "Keystone Software Support",
+    "tags": [
+      "business"
+    ],
+    "note": "Office network of an agency-management software vendor."
+  },
   "198.51.100.24": {
     "city": "Milwaukee",
     "region": "Wisconsin",
@@ -166,6 +232,17 @@
       "residential"
     ],
     "note": "Residential broadband. No prior sign-ins from this tenant."
+  },
+  "203.0.113.200": {
+    "city": "Singapore",
+    "region": "Singapore",
+    "country": "SG",
+    "asn": "AS64499",
+    "org": "Quillfeather VPS",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Virtual server hosting provider. No prior connections to this client."
   },
   "203.0.113.45": {
     "city": "Ashburn",
