@@ -1,0 +1,35 @@
+{
+  "id": "T-007",
+  "status": "open",
+  "created_at": "2026-12-17T17:10:00Z",
+  "channel": "portal",
+  "subject": "Firewall logs missing from SIEM - Fernhill Legal",
+  "partner": {
+    "msp_name": "Larchmont Systems",
+    "contact_name": "Rachel Stein",
+    "contact_role": "Security engineer",
+    "contact_email": "rachel.stein@larchmont.example.com"
+  },
+  "client": {
+    "name": "Fernhill Legal",
+    "domain": "fernhilllegal.example.com",
+    "industry": "Legal",
+    "employees": 10,
+    "timezone": "America/Los_Angeles"
+  },
+  "partner_message": "Hi,\n\nFernhill Legal's firewall logs stopped showing up in the SIEM about three days ago. As far as I know nobody has touched the firewall. Is your collector down? Are we blind on that client right now?\n\nThanks,\nRachel",
+  "soc_finding": {
+    "title": "Log source silent: FHL-FW-01 firewall syslog",
+    "reported_at": "2026-12-15T23:45:00Z",
+    "affected_identity": "FHL-FW-01 (firewall syslog source)",
+    "summary": "Automated data-health notice: the SIEM has received no syslog events from FHL-FW-01 for 24 hours. The last event received was at 2026-12-14T23:42:03Z. Other log sources for this client are reporting normally.",
+    "indicators": [
+      {"type": "host", "value": "FHL-FW-01", "context": "Firewall; syslog source"}
+    ],
+    "soc_actions_taken": "None.",
+    "recommended_actions": [
+      "Check the firewall's syslog configuration and connectivity to the collector."
+    ]
+  },
+  "log_sources": ["firewall_syslog", "windows_security", "entra_signins"]
+}

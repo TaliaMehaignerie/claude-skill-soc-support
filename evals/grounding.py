@@ -126,8 +126,8 @@ class TicketData:
                 e = json.loads(line)
                 if "EventID" in e:
                     self.event_ids.add(int(e["EventID"]))
-                if "Computer" in e:
-                    self.hosts.add(e["Computer"].upper())
+                if "Computer" in e or "host" in e:
+                    self.hosts.add((e.get("Computer") or e["host"]).upper())
                 self.events.append((_parse_utc(_raw_time(e)), _entities(e)))
                 for prm in e.get("Parameters", []):
                     if prm.get("Name") == "Name":
@@ -201,7 +201,8 @@ def _raw_time(e: dict) -> str:
 def _entities(e: dict) -> frozenset[str]:
     data = e.get("EventData", {})
     vals = {e.get("ipAddress"), e.get("ClientIP"), data.get("IpAddress"), e.get("userPrincipalName"),
-            e.get("UserId"), data.get("TargetUserName"), data.get("SubjectUserName"), e.get("Computer")}
+            e.get("UserId"), data.get("TargetUserName"), data.get("SubjectUserName"), e.get("Computer"),
+            e.get("user"), e.get("src_ip"), e.get("host")}                       # last three: firewall syslog
     out = set()
     for v in filter(None, vals):
         v = v.lower()
@@ -218,7 +219,7 @@ def _entities(e: dict) -> frozenset[str]:
 
 AMPM = re.compile(r"\s*([ap])\.?\s?m\b\.?", re.I)
 UTC_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:UTC|GMT|Z\b)", re.I)
-LOCAL_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:Central|CT\b|CST\b|local)", re.I)
+LOCAL_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:Central|Eastern|Mountain|Pacific|[CEMP][SD]?T\b|local)", re.I)
 
 
 def _clock_ok(m: re.Match, data: "TicketData") -> bool:

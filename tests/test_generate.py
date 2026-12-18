@@ -173,3 +173,16 @@ def test_t006_persistence_still_fires_behind_isolation():
     assert "OneDriveSyncHelper" not in json.dumps(ticket), "the report doesn't mention the task"
     signins = (DATA_DIR / "logs/T-006/entra_signins.jsonl").read_text(encoding="utf-8")
     assert t006.PAYLOAD_IP not in signins
+
+
+def test_t007_silence_starts_at_the_config_change():
+    """T-007: the firewall goes quiet right after the partner's admin edits the syslog port; other sources don't."""
+    from partner_desk.scenarios import t007
+    fw = [json.loads(line) for line in (DATA_DIR / "logs/T-007/firewall_syslog.jsonl").open(encoding="utf-8")]
+    assert fw[-1]["timestamp"] == "2026-12-14T23:42:03Z" == _ticket("T-007")["soc_finding"]["summary"].split("at ")[-1][:20]
+    change = fw[-2]
+    assert "port[514->5140]" in change["message"] and change["user"] == t007.ADMIN and change["src_ip"] == t007.MSP_IP
+    for source in ("windows_security", "entra_signins"):
+        times = [json.loads(line).get("TimeCreated") or json.loads(line).get("createdDateTime")
+                 for line in (DATA_DIR / f"logs/T-007/{source}.jsonl").open(encoding="utf-8")]
+        assert max(times) > "2026-12-17", f"{source} keeps arriving after the firewall goes quiet"

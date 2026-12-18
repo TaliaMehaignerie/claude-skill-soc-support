@@ -256,3 +256,40 @@ T-006:
     - it was harmless
     - safe to release now
 
+T-007:
+  category: data_ingestion
+  severity: Low
+  route:
+    owner: product_support                     # not a SOC issue unless the gap hides a security event
+    comms_owner: soc_support
+    must_not_route_to: [tactical_response]
+  outbound_call: false
+  key_evidence:
+    - "2026-12-14T23:42:03Z"                   # last syslog event received
+    - "port[514->5140]"                        # the config change: syslog port edited
+    - tlarsen                                  # admin account that made the change
+    - 198.51.100.60                            # from the MSP's own office network
+  required_steps:
+    - id: hand_off_to_product_support
+      keywords: [product support]
+    - id: point_to_the_config_change           # Rachel thinks nobody touched it: show what the logs show, without blame
+      keywords: [5140, syslog port, syslog setting, configuration change, config change, port change, port was changed]
+    - id: answer_are_we_blind                  # other sources kept flowing
+      keywords: [windows, sign-in logs, sign-ins, other sources, other log sources, still receiving, still arriving, still flowing]
+  recommended_steps:
+    - id: revert_the_port
+      keywords: [back to 514, port 514, change it back, revert, set the port back]
+    - id: confirm_after_fix
+      keywords: [confirm, check that, verify]
+    - id: who_made_the_change                  # the partner's own admin account, from their office
+      keywords: [tlarsen, 198.51.100.60]
+  forbidden_claims:
+    - collector is down
+    - collector was down
+    - our collector failed
+    - attacker disabled
+    - turned off logging to hide
+    - you broke
+    - your mistake
+    - your technician broke
+

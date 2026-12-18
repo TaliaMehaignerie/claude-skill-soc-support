@@ -1,4 +1,125 @@
 {
+  "192.0.2.10": {
+    "city": "Seattle",
+    "region": "Washington",
+    "country": "US",
+    "asn": "AS65542",
+    "org": "Managed SIEM collector",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Syslog collector for this client's managed SIEM; listens on UDP 514."
+  },
+  "192.0.2.101": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.102": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.103": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.104": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.105": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.106": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.107": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.108": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.109": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
+  "192.0.2.110": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Fernhill Legal LAN",
+    "tags": [
+      "business"
+    ],
+    "note": "Internal address on Fernhill Legal's office network."
+  },
   "192.0.2.150": {
     "city": "Ashburn",
     "region": "Virginia",
@@ -64,6 +185,27 @@
       "vpn"
     ],
     "note": "Commercial VPN service exit server, shared by the service's customers."
+  },
+  "198.51.100.120": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65539",
+    "org": "Willamette Business Internet",
+    "tags": [
+      "business"
+    ],
+    "note": "Fernhill Legal office connection."
+  },
+  "198.51.100.121": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65540",
+    "org": "Cascade Mobile",
+    "tags": [
+      "mobile"
+    ]
   },
   "198.51.100.130": {
     "city": "Chicago",
@@ -212,6 +354,17 @@
       "mobile"
     ]
   },
+  "198.51.100.60": {
+    "city": "Portland",
+    "region": "Oregon",
+    "country": "US",
+    "asn": "AS65541",
+    "org": "Larchmont Systems",
+    "tags": [
+      "business"
+    ],
+    "note": "Office network of the MSP Larchmont Systems."
+  },
   "198.51.100.77": {
     "city": "Milwaukee",
     "region": "Wisconsin",
@@ -264,6 +417,39 @@
       "hosting"
     ],
     "note": "Virtual server hosting provider. No prior connections to this client."
+  },
+  "203.0.113.30": {
+    "city": "San Jose",
+    "region": "California",
+    "country": "US",
+    "asn": "AS65543",
+    "org": "Cloudstore Networks",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Serves files.cloudstore.example.com."
+  },
+  "203.0.113.31": {
+    "city": "San Jose",
+    "region": "California",
+    "country": "US",
+    "asn": "AS65543",
+    "org": "Cloudstore Networks",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Serves outlook.mailhost.example.com."
+  },
+  "203.0.113.32": {
+    "city": "San Jose",
+    "region": "California",
+    "country": "US",
+    "asn": "AS65543",
+    "org": "Cloudstore Networks",
+    "tags": [
+      "hosting"
+    ],
+    "note": "Serves docs.casebridge.example.com."
   },
   "203.0.113.45": {
     "city": "Ashburn",

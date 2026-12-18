@@ -263,7 +263,7 @@ def noise_day(rng: random.Random, org: Org, day: datetime, start: datetime, end:
 
 
 def _event_time(event: dict) -> datetime:
-    raw = event.get("createdDateTime") or event.get("CreationTime") or event.get("TimeCreated")
+    raw = event.get("createdDateTime") or event.get("CreationTime") or event.get("TimeCreated") or event.get("timestamp")
     return datetime.strptime(raw, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
 
 

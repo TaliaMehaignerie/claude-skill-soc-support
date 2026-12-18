@@ -72,7 +72,7 @@ def _event_time(event: dict) -> datetime:
 
 def _event_users(event: dict) -> set[str]:
     data = event.get("EventData", {})
-    names = {event.get("userPrincipalName"), event.get("UserId"),
+    names = {event.get("userPrincipalName"), event.get("UserId"), event.get("user"),
              data.get("TargetUserName"), data.get("SubjectUserName")}
     out = set()
     for n in filter(None, names):
@@ -84,7 +84,8 @@ def _event_users(event: dict) -> set[str]:
 
 def _event_ips(event: dict) -> set[str]:
     data = event.get("EventData", {})
-    return {ip for ip in (event.get("ipAddress"), event.get("ClientIP"), data.get("IpAddress"), event.get("src_ip"))
+    return {ip for ip in (event.get("ipAddress"), event.get("ClientIP"), data.get("IpAddress"), data.get("DestAddress"),
+                          event.get("src_ip"), event.get("dst_ip"))
             if ip}
 
 
