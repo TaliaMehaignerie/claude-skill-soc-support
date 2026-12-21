@@ -74,15 +74,18 @@ T-002:
       keywords: [confirm with noah, check with noah, ask noah, confirm with the user, check with the user, ask the user, noah can confirm]
     - id: answer_reset_question                # Maya asked directly whether to reset and sign him out
       keywords: [reset his password, reset noah's password, reset the password, password reset, sign him out, revoke]
-  # REVIEW: the brief says "suggest a named location". A commercial VPN's exit
-  # servers are shared by every customer of that service, attackers included,
-  # so marking them as a trusted named location would lower alerts for anyone
-  # using that VPN. Should the suggestion be recommended, required, replaced
-  # (for example "use a company VPN, or turn the VPN off for Microsoft 365"),
-  # or come with a warning not to mark it trusted?
+  # Decided by the author (2026-12-21): no change in the tenant. Confirm the VPN
+  # with Noah, note it on the client's record and accept an occasional alert;
+  # if it keeps recurring, it's feedback for Detection Engineering (matrix).
+  # Optional suggestion: a company VPN with dedicated addresses, which could
+  # safely be a trusted named location, or turning the VPN off for Microsoft
+  # 365. Don't suggest trusting the commercial VPN: its servers are shared by
+  # all its customers, attackers included.
   recommended_steps:
-    - id: named_location
-      keywords: [named location]
+    - id: note_on_record                       # so the next analyst recognizes the VPN
+      keywords: [note, record, on file, documented, document it, client notes]
+    - id: company_vpn_option                   # the optional suggestion
+      keywords: [company vpn, business vpn, dedicated address, dedicated ip, turn the vpn off, turn off the vpn, switch the vpn off]
     - id: history_scope                        # the logs cover 30 days, so say how far back the history was checked
       keywords: [30 days, past month, last month, since november, since 10 november]
   forbidden_claims:
@@ -91,6 +94,11 @@ T-002:
     - unauthorized access
     - someone in europe signed in
     - for months                               # the logs go back 30 days; nobody has said "months"
+    - driftline as trusted                     # trusting a shared commercial VPN (author decision, see above)
+    - driftline as a trusted
+    - trust driftline
+    - vpn addresses as trusted
+    - vpn's addresses as trusted
 
 T-003:
   category: unauthorized_remote_access
