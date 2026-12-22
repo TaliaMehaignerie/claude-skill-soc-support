@@ -1,5 +1,6 @@
 """Run one ticket through a fresh, sandboxed Claude Code session (no API key needed).
 
+    uv run python -m evals.run_claude_code T-001     # finds the Claude Code CLI itself
     uv run python -m evals.run_claude_code T-001 --claude "<path to claude.exe>"
 
 The session:
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,18 @@ import tempfile
 from pathlib import Path
 
 from partner_desk import OUTPUTS_DIR, REPO_ROOT
+
+def find_claude() -> str | None:
+    """The CLI on PATH, else the newest one bundled with the VS Code extension (its folder name changes on every update)."""
+    if found := shutil.which("claude"):
+        return found
+    def version(p: Path) -> tuple[int, ...]:
+        m = re.search(r"claude-code-(\d+)\.(\d+)\.(\d+)", str(p))
+        return tuple(map(int, m.groups())) if m else (0,)
+    candidates = list((Path.home() / ".vscode" / "extensions").glob("anthropic.claude-code-*/resources/native-binary/claude*"))
+    candidates = [c for c in candidates if c.name in ("claude", "claude.exe")]
+    return str(max(candidates, key=version)) if candidates else None
+
 
 SKILL_DIR = REPO_ROOT / "skills" / "partner-incident-comms"
 DEFAULT_MODEL = "claude-sonnet-5-5"
@@ -91,7 +105,7 @@ def run(ticket_id: str, claude: str, model: str) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ticket_id")
-    p.add_argument("--claude", default=shutil.which("claude"), help="Path to the Claude Code CLI")
+    p.add_argument("--claude", default=find_claude(), help="Path to the Claude Code CLI (default: on PATH, else the newest VS Code extension's)")
     p.add_argument("--model", default=DEFAULT_MODEL)
     args = p.parse_args()
     if not args.claude:

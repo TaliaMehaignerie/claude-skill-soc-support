@@ -31,6 +31,10 @@ transcript.jsonl beside the drafts) describe what was searched, not an event.
 Allowed derived times: ticket created_at plus each next_check interval in
 the escalation matrix (the handoff's "next check" is computed, not invented).
 
+Allowed future times: any timestamp after the ticket's created_at. No log event
+can postdate the ticket, so such a time can only be a commitment (a deadline or
+next-update time), not evidence.
+
 It cannot check meaning: a draft can cite real values and still misread
 them. That is what human review and the other eval checks are for.
 """
@@ -148,6 +152,7 @@ class TicketData:
         self.ticket_times = {_parse_utc(m.group(0) if m.group(5) else m.group(0) + "Z")
                              for m in ISO.finditer(ticket_text)}
         created = _parse_utc(self.ticket["created_at"])
+        self.created = created
         for level in load_matrix().severity_levels:
             delta = _duration(level.next_check)
             if delta:
@@ -274,6 +279,8 @@ def _grounded(kind: str, value, data: TicketData) -> bool:
     if kind == "timestamp":
         date, hh, mm, ss, zone = value.groups()
         t = _parse_utc(f"{date}T{hh}:{mm}:{ss or '00'}{zone or 'Z'}")
+        if t > data.created:  # a commitment, not a fact: no log event postdates the ticket
+            return True
         return t in data.times if ss else t in data.minutes
     if kind == "rule_name":
         return value in data.rule_names

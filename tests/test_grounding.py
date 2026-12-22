@@ -113,3 +113,11 @@ def test_query_bounds_from_the_transcript_are_allowed(drafts):
             "input": {"ticket_id": "T-001", "source": "windows_security", "start": "2026-12-08T12:00:00Z"}}]}}
     (d / "transcript.jsonl").write_text(json.dumps(call) + "\n", encoding="utf-8")
     assert check_drafts("T-001", d).passed
+
+
+def test_times_after_the_ticket_are_commitments_not_facts(drafts):
+    # T-001 was created at 2026-12-09T16:04:00Z: a later time can only be a deadline.
+    r = check_drafts("T-001", drafts(handoff="Next check by 2026-12-11T16:04:00Z.\n"))
+    assert r.passed, format_result(r)
+    r = check_drafts("T-001", drafts(handoff="The attacker signed in at 2026-12-09T16:03:00Z.\n"))
+    assert [f.value for f in r.ungrounded] == ["2026-12-09T16:03:00Z"]

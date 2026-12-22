@@ -86,15 +86,12 @@
       "routing.md",
       "triage.md"
     ],
-    "pass": false,
+    "pass": true,
     "hard": {
       "grounding": {
-        "pass": false,
-        "facts_checked": 67,
-        "invented": [
-          "handoff.md:9 timestamp 2026-12-14T15:20:00Z",
-          "handoff.md:17 timestamp 2026-12-14T15:20:00Z"
-        ]
+        "pass": true,
+        "facts_checked": 69,
+        "invented": []
       },
       "severity": {
         "pass": true,
@@ -115,7 +112,7 @@
         "pass": true,
         "brief_present": false,
         "brief_expected": false,
-        "routing_says": "not needed"
+        "routing_says": "not needed (low)"
       },
       "required_steps": {
         "pass": true,
@@ -132,11 +129,11 @@
       "owner_length": {
         "pass": true,
         "words": 249,
-        "grade": 5.9
+        "grade": 6.5
       },
       "tech_length": {
         "pass": true,
-        "words": 450
+        "words": 401
       },
       "bold": {
         "pass": true,

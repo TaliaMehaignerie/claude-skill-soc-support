@@ -51,6 +51,7 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 - **Partner-reported facts are not log evidence.** If only the partner's message says it (for example, something a user told them), write "you told us" or "the user reported", never "we saw" or "the logs show". Attribute plainly, without bold or quotation marks: the aim is accuracy, not distance from the partner.
 - **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it. Scope every "no sign" to what was reviewed, and if something hasn't been checked yet (such as other mailboxes), say so rather than implying all is clear. This applies to the owner update too: "in the records we reviewed".
 - **Presence is not proof either.** A rule, setting or permission shows what *could* happen, not what did. Say "the rule forwards any matching mail", not "the rule has been sending mail", unless a log shows a message actually sent.
+- **Count the provider, not just the address.** When an address belongs to a provider (a VPN, hosting or cloud service), review the user's whole sign-in history for other addresses from the same provider before counting or describing their use of it. Providers run many addresses, so a count for one address undercounts. Say whether a number covers one address or the whole provider.
 - **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
 - **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "9:15 a.m. Eastern on Monday, 2 March", and the technician update adds the UTC time in brackets for the key events.
 
@@ -92,6 +93,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - [ ] Bold appears only on urgency labels and on-screen labels; the email says "we" and names the client.
 - [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.
 - [ ] Nothing says a rule or setting *did* something that no log shows happening.
+- [ ] Every count says what it covers (one address or the whole provider), and provider counts include all of the provider's addresses in the user's history.
 - [ ] Partner-reported facts are attributed to the partner.
 - [ ] Severity names the matrix criterion; routing names the rule and what would change it.
 - [ ] Steps come from KB articles, or are marked "not in the KB".
