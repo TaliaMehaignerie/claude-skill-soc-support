@@ -12,16 +12,10 @@ Things only the author can do. Claude sessions should remind the author of open 
 - [ ] Rewrite `prevent-payment-fraud-after-bec.md` (Claude draft)
 - [ ] Rewrite `recognize-fake-help-desk-calls.md` (Claude draft)
 - [ ] Check every command and menu path in the KB against Microsoft Learn
-- [ ] Articles for T-002 to T-007, once their scenarios are built: named locations and VPNs, verifying a remote-access tool, infostealer response, closing RDP exposure, releasing host isolation, checking syslog forwarding
+- [ ] Rewrite the six T-002 to T-007 drafts (Claude drafts, 2026-12-22): `impossible-travel-and-vpns.md`, `verify-unknown-remote-access-tool.md`, `respond-to-infostealer.md`, `close-exposed-rdp.md`, `release-host-isolation.md`, `syslog-source-stopped.md`
 
 ## Later
 - [ ] **Write the gold partner update for T-002** in `gold/T-002_partner_update.md`, before running T-002 through Claude. Its data now exists (ticket in `data/tickets/T-002.json`).
-- [ ] Write the T-002 KB article (VPNs and named locations) before running T-002, so the model has guidance to cite.
-- [ ] Write the T-003 KB article (verifying an unknown remote-access tool: is it yours, what to do before Tactical Response acts, removing it afterward) before running T-003.
-- [ ] Write the T-004 KB article (responding to an infostealer: why a clean scan isn't the end, revoking sessions, changing every saved password, when to reimage) before running T-004.
-- [ ] Write the T-005 KB article (closing RDP exposure when a vendor needs access: VPN, allow list or RD Gateway; account lockout; removing accounts an attacker created) before running T-005.
-- [ ] Write the T-006 KB article (releasing host isolation: what must be cleaned up first, how to release, keeping the user working meanwhile) before running T-006.
-- [ ] Write the T-007 KB article (firewall syslog not reaching the SIEM: what to check on the firewall, what Product Support needs in the handoff) before running T-007.
 - [ ] Rewrite `skills/partner-incident-comms/SKILL.md` in your own voice (Claude draft)
 - [ ] Decide the open `REVIEW` in `evals/answer_key.yaml`: should checking what was forwarded be required for T-001?
 - [x] Decide the T-002 `REVIEW`: no tenant change; confirm with Noah, note it on record; a company VPN as an optional suggestion. Don't trust the commercial VPN. (Decided 2026-12-21.)

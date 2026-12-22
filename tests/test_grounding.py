@@ -48,7 +48,7 @@ def test_correct_drafts_pass(drafts):
     ("Mail also went to evil.example.net.", "domain"),
     ("The attacker reached HLA-WS-07X.", "host"),
     ("The IP is in AS64511.", "asn"),
-    ("A service was installed (Event 7045).", "event_id"),
+    ("A registry value was changed (Event 4657).", "event_id"),
     ("Sign-ins failed with error 50126.", "error_code"),
     ("The rule was created at 2026-12-08T13:12:00Z.", "timestamp"),
     ("The rule was created at 2026-12-08T13:12Z.", "timestamp"),
