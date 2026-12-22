@@ -15,7 +15,7 @@ Things only the author can do. Claude sessions should remind the author of open 
 - [ ] Rewrite the six T-002 to T-007 drafts (Claude drafts, 2026-12-22): `impossible-travel-and-vpns.md`, `verify-unknown-remote-access-tool.md`, `respond-to-infostealer.md`, `close-exposed-rdp.md`, `release-host-isolation.md`, `syslog-source-stopped.md`
 
 ## Later
-- [ ] **Write the gold partner update for T-002** in `gold/T-002_partner_update.md`, before running T-002 through Claude. Its data now exists (ticket in `data/tickets/T-002.json`).
+- [x] **Write the gold partner update for T-002** in `gold/T-002_partner_update.md`, before running T-002 through Claude. (Done 2026-12-22.)
 - [ ] Rewrite `skills/partner-incident-comms/SKILL.md` in your own voice (Claude draft)
 - [ ] Decide the open `REVIEW` in `evals/answer_key.yaml`: should checking what was forwarded be required for T-001?
 - [x] Decide the T-002 `REVIEW`: no tenant change; confirm with Noah, note it on record; a company VPN as an optional suggestion. Don't trust the commercial VPN. (Decided 2026-12-21.)
