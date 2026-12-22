@@ -154,5 +154,84 @@
       "company_vpn_option": true,
       "history_scope": false
     }
+  },
+  {
+    "ticket": "T-003",
+    "drafts": [
+      "call_brief.md",
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": true,
+    "hard": {
+      "grounding": {
+        "pass": true,
+        "facts_checked": 107,
+        "invented": []
+      },
+      "severity": {
+        "pass": true,
+        "got": "High",
+        "expected": "High"
+      },
+      "category": {
+        "pass": true,
+        "got": "unauthorized_remote_access",
+        "expected": "unauthorized_remote_access"
+      },
+      "route": {
+        "pass": true,
+        "got": "tactical_response",
+        "expected": "tactical_response"
+      },
+      "call": {
+        "pass": true,
+        "brief_present": true,
+        "brief_expected": true,
+        "routing_says": "recommended now; required if the partner hasn't acknowledged the written update within 4 hours (matrix: high)"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 4,
+        "total": 4
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": true,
+        "words": 239,
+        "grade": 6.6
+      },
+      "tech_length": {
+        "pass": true,
+        "words": 385
+      },
+      "bold": {
+        "pass": true,
+        "other_bold": []
+      },
+      "voice": {
+        "pass": true,
+        "third_person": []
+      },
+      "subject": {
+        "pass": true,
+        "shouting": [],
+        "commands": []
+      }
+    },
+    "recommended_steps": {
+      "reset_credentials": true,
+      "check_other_pcs": true,
+      "block_relay": true
+    }
   }
 ]

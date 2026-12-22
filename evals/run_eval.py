@@ -56,6 +56,12 @@ URGENCY_LABELS = ("now", "today", "this week", "subject")
 # Remediation verbs that mean a subject line is giving a step instead of naming the situation.
 SUBJECT_COMMANDS = {"revoke", "reset", "remove", "block", "delete", "disable", "lock", "run", "rotate", "wipe",
                     "isolate", "uninstall"}
+def shout_candidates(subject: str) -> list[str]:
+    """Words that could be shouting: identifiers such as hostnames (PVC-FD-02) are skipped."""
+    tokens = [t.strip(".,:;!?()'\"`") for t in subject.split()]
+    return [w for t in tokens if not re.search(r"[\d\-_\\.]", t) for w in re.findall(r"[A-Za-z]+", t)]
+
+
 ACRONYMS = {"MFA", "SOC", "IP", "BEC", "RDP", "EDR", "SIEM", "ITDR", "ACH", "UTC", "IT",
             "KB", "AD", "CFO", "MSP", "VPN", "FBI", "IC3", "OWA", "CT", "CST"}
 
@@ -215,7 +221,7 @@ def score_ticket(ticket_id: str, key: dict, drafts_dir: Path | None = None) -> d
 
     subjects = re.findall(r"^\*\*Subject:\*\*\s*(.+)$", tech + "\n" + owner, flags=re.M)
     shouting = [s for s in subjects if "!" in s or any(w.isupper() and len(w) >= 3 and w not in ACRONYMS
-                                                        for w in re.findall(r"[A-Za-z]+", s))]
+                                                        for w in shout_candidates(s))]
     commands = [s for s in subjects if set(words(s)) & SUBJECT_COMMANDS]
     style["subject"] = {"pass": not shouting and not commands, "shouting": shouting, "commands": commands}
 

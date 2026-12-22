@@ -132,3 +132,9 @@ def test_step_given_only_as_a_command_counts():
     from partner_desk.text import plain, words
     tech = "Then run `Remove-InboxRule -Mailbox x -Identity \"..\"` and re-check."
     assert keyword_hit("Remove-InboxRule", words(plain(tech.replace("`", " "))))
+
+
+def test_hostnames_in_subjects_are_not_shouting():
+    from evals.run_eval import shout_candidates
+    assert "PVC" not in shout_candidates("Unknown tool on PVC-FD-02: action needed")
+    assert "URGENT" in shout_candidates("URGENT: unknown tool on PVC-FD-02")

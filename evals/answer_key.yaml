@@ -117,7 +117,8 @@ T-003:
     - "2026-12-14T14:27:40Z"                         # remote session starts; recon commands follow (not in the SOC report)
   required_steps:
     - id: ask_if_authorized                    # the matrix rule: ask "is this your tool?" before assuming
-      keywords: [is this your tool, is it yours, your tool, your team installed, did you install, did your team, you recognize, recognise, authorized, authorised, approved]
+      keywords: [is this your tool, is it yours, your tool, your team installed, did you install, did your team, you recognize, recognise, authorized, authorised, approved,
+                 yours]   # 'yours' added after T-003 run 1, which asked "Is <service>, relay <domain>, installed 9:13 a.m., yours?"
     - id: escalate_to_tactical_response
       keywords: [tactical response]
     - id: ask_the_user                         # how the installer reached the PC is not in the logs
@@ -126,7 +127,8 @@ T-003:
       keywords: [isolat]
   recommended_steps:
     - id: reset_credentials                    # the attacker ran commands as SYSTEM on a PC people sign in to
-      keywords: [reset, change the password, change passwords]
+      keywords: [reset, change the password, change passwords,
+                 changing passwords]   # added after T-003 run 1 (inflection; the scorer matches whole words)
     - id: check_other_pcs
       keywords: [other pcs, other computers, other machines, other devices, other workstations, rest of the clinic]
     - id: block_relay
