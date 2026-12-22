@@ -121,3 +121,12 @@ def test_times_after_the_ticket_are_commitments_not_facts(drafts):
     assert r.passed, format_result(r)
     r = check_drafts("T-001", drafts(handoff="The attacker signed in at 2026-12-09T16:03:00Z.\n"))
     assert [f.value for f in r.ungrounded] == ["2026-12-09T16:03:00Z"]
+
+
+def test_local_time_must_name_the_clients_zone(drafts):
+    # T-001's client is in Central time; 7:03 a.m. Central is the approval.
+    assert check_drafts("T-001", drafts(owner="Approved at 7:03 a.m. Central.\n")).passed
+    assert check_drafts("T-001", drafts(owner="Approved at 7:03 a.m. local time.\n")).passed
+    for wrong in ("Eastern", "Pacific", "EST"):
+        r = check_drafts("T-001", drafts(owner=f"Approved at 7:03 a.m. {wrong}.\n"))
+        assert [f.kind for f in r.ungrounded] == ["time"], wrong

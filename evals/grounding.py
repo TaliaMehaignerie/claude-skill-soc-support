@@ -224,7 +224,9 @@ def _entities(e: dict) -> frozenset[str]:
 
 AMPM = re.compile(r"\s*([ap])\.?\s?m\b\.?", re.I)
 UTC_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:UTC|GMT|Z\b)", re.I)
-LOCAL_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?:Central|Eastern|Mountain|Pacific|[CEMP][SD]?T\b|local)", re.I)
+LOCAL_AFTER = re.compile(r"\s*(?:[ap]\.?\s?m\.?\s*)?(?P<zone>Central|Eastern|Mountain|Pacific|[CEMP][SD]?T\b|local)", re.I)
+# The first letter of a US zone name ("Eastern", "EST", "ET") for each client timezone used in the tickets.
+ZONE_LETTER = {"America/New_York": "E", "America/Chicago": "C", "America/Denver": "M", "America/Los_Angeles": "P"}
 
 
 def _clock_ok(m: re.Match, data: "TicketData") -> bool:
@@ -233,7 +235,11 @@ def _clock_ok(m: re.Match, data: "TicketData") -> bool:
     ap = AMPM.match(after)
     if UTC_AFTER.match(after):
         pools = [data.clock_utc]
-    elif LOCAL_AFTER.match(after):
+    elif local := LOCAL_AFTER.match(after):
+        zone = local.group("zone")
+        expected = ZONE_LETTER.get(str(data.tz))
+        if zone.lower() != "local" and expected and zone[0].upper() != expected:
+            return False  # right number, wrong zone name: "9:12 a.m. Central" for an Eastern client
         pools = [data.clock_local]
     else:
         pools = [data.clock_utc, data.clock_local]
