@@ -13,7 +13,7 @@
     "hard": {
       "grounding": {
         "pass": true,
-        "facts_checked": 115,
+        "facts_checked": 134,
         "invented": []
       },
       "severity": {
@@ -35,7 +35,7 @@
         "pass": true,
         "brief_present": true,
         "brief_expected": true,
-        "routing_says": "required"
+        "routing_says": "required (severity is critical)"
       },
       "required_steps": {
         "pass": true,
@@ -51,12 +51,12 @@
     "style": {
       "owner_length": {
         "pass": true,
-        "words": 250,
-        "grade": 7.0
+        "words": 249,
+        "grade": 6.1
       },
       "tech_length": {
         "pass": true,
-        "words": 447
+        "words": 448
       },
       "bold": {
         "pass": true,
@@ -67,16 +67,95 @@
         "third_person": []
       },
       "subject": {
-        "pass": false,
+        "pass": true,
         "shouting": [],
-        "commands": [
-          "Harbor Lane: attacker was in Jordan's mailbox again early Wednesday, revoke sessions now"
-        ]
+        "commands": []
       }
     },
     "recommended_steps": {
       "check_forwarded_mail": true,
       "check_other_rules": true
+    }
+  },
+  {
+    "ticket": "T-002",
+    "drafts": [
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": false,
+    "hard": {
+      "grounding": {
+        "pass": false,
+        "facts_checked": 67,
+        "invented": [
+          "handoff.md:9 timestamp 2026-12-14T15:20:00Z",
+          "handoff.md:17 timestamp 2026-12-14T15:20:00Z"
+        ]
+      },
+      "severity": {
+        "pass": true,
+        "got": "Low",
+        "expected": "Low"
+      },
+      "category": {
+        "pass": true,
+        "got": "suspicious_sign_in",
+        "expected": "suspicious_sign_in"
+      },
+      "route": {
+        "pass": true,
+        "got": "soc_support",
+        "expected": "soc_support"
+      },
+      "call": {
+        "pass": true,
+        "brief_present": false,
+        "brief_expected": false,
+        "routing_says": "not needed"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 3,
+        "total": 3
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": true,
+        "words": 249,
+        "grade": 5.9
+      },
+      "tech_length": {
+        "pass": true,
+        "words": 450
+      },
+      "bold": {
+        "pass": true,
+        "other_bold": []
+      },
+      "voice": {
+        "pass": true,
+        "third_person": []
+      },
+      "subject": {
+        "pass": true,
+        "shouting": [],
+        "commands": []
+      }
+    },
+    "recommended_steps": {
+      "note_on_record": false,
+      "company_vpn_option": true,
+      "history_scope": false
     }
   }
 ]

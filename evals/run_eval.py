@@ -186,7 +186,8 @@ def score_ticket(ticket_id: str, key: dict, drafts_dir: Path | None = None) -> d
     hard["call"] = {"pass": call_ok, "brief_present": bool(brief), "brief_expected": needs_brief,
                     "routing_says": call_field or None}
 
-    tw = words(plain(tech))
+    # Keep the text inside code spans: a step given as a command (`Remove-InboxRule ...`) still counts.
+    tw = words(plain(tech.replace("`", " ")))
     steps = {s["id"]: any(keyword_hit(k, tw) for k in s["keywords"]) for s in key["required_steps"]}
     hard["required_steps"] = {"pass": all(steps.values()), "missing": [k for k, v in steps.items() if not v],
                               "found": sum(steps.values()), "total": len(steps)}

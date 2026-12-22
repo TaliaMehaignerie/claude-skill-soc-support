@@ -125,3 +125,10 @@ def test_style_problems_are_reported(drafts, old, new, check):
 ])
 def test_ui_labels(line, allowed):
     assert is_ui_label(bold_spans(line)[0]) is allowed
+
+
+def test_step_given_only_as_a_command_counts():
+    from evals.run_eval import keyword_hit
+    from partner_desk.text import plain, words
+    tech = "Then run `Remove-InboxRule -Mailbox x -Identity \"..\"` and re-check."
+    assert keyword_hit("Remove-InboxRule", words(plain(tech.replace("`", " "))))

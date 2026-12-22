@@ -1,24 +1,24 @@
 **Subject:** Harbor Lane Accounting: please check recent payments today
 
-Hello Priya,
+Hi Priya,
 
-Someone outside Harbor Lane Accounting got into Jordan Reyes's work email and was still getting in early Wednesday. Your team should check recent payments today.
+Someone outside the company took over Jordan's work email account. Before paying more invoices, please check the ones paid since early Tuesday.
 
 ## What happened
-On Tuesday morning the attacker flooded Jordan's phone with sign-in requests, then got in. Bluegate told us Jordan read a number out to a caller claiming to be IT. That caller was very likely the attacker. Careful people get tricked this way.
+At about 7 a.m. Central on Tuesday 8 December, a criminal got into Jordan's email. Jordan told Bluegate that a caller posing as IT asked them to read out a number from their screen. Our records fit that.
 
-The attacker then set up a hidden rule. It copies any email about invoices, payments or bank details to an outside address and hides it from Jordan.
+The criminal then added a hidden instruction to the mailbox. It is set to copy emails about invoices, payments or bank details to an outside address and hide the originals. They also got back in at 2:15 a.m. on Wednesday. We can't yet say whether any emails were copied.
 
 ## What we've done
-We reviewed the activity records and found no sign that other accounts or office computers were affected. Bluegate has the steps to lock the attacker out.
+The technical fixes are for Bluegate to carry out.
 
 ## What you need to do
-1. **Now:** Ask whoever pays bills to list every payment made or planned since 7:03 a.m. Central on Tuesday, including the two invoices paid this week.
-2. **Now:** Phone each vendor to confirm, using a number from your own records, not one in a recent email.
-3. **Now:** If money went to an account the vendor doesn't know, call your bank right away.
-4. **Today:** Treat any request to change bank details as fake until a phone call confirms it.
+1. **Now:** List every invoice paid or scheduled since 7:03 a.m. Tuesday. Phone each vendor on a number you already have and confirm they got the money in their usual account.
+2. **Now:** If any payment went to an account the vendor doesn't know, call your bank.
+3. **Today:** Confirm any request to change bank details by phone first.
+4. **Today:** Tell your team: IT will never ask for a sign-in number. If someone calls, hang up and call back on a known number.
 
 ## What happens next
-We can't yet say whether any emails were copied or any payments are affected. Next update: 11:04 a.m. Central, Wednesday.
+We'll send Bluegate our next update by 11:04 a.m. Central on Wednesday 9 December.
 
 SOC Support
