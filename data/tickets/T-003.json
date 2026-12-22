@@ -8,7 +8,8 @@
     "msp_name": "Copperline Managed Services",
     "contact_name": "Derek Haas",
     "contact_role": "Service manager",
-    "contact_email": "derek.haas@copperline.example.com"
+    "contact_email": "derek.haas@copperline.example.com",
+  "remote_management_tool": "TidePool (agent service TidePoolAgent, on every Pinecrest PC; recorded at partner onboarding)"
   },
   "client": {
     "name": "Pinecrest Veterinary Clinic",

@@ -118,7 +118,8 @@ T-003:
   required_steps:
     - id: ask_if_authorized                    # the matrix rule: ask "is this your tool?" before assuming
       keywords: [is this your tool, is it yours, your tool, your team installed, did you install, did your team, you recognize, recognise, authorized, authorised, approved,
-                 yours]   # 'yours' added after T-003 run 1, which asked "Is <service>, relay <domain>, installed 9:13 a.m., yours?"
+                 yours,   # added after T-003 run 1, which asked "Is <service>, relay <domain>, installed 9:13 a.m., yours?"
+                 you or a vendor]   # added after T-003 run 2: "tell us whether you or a vendor deployed this ScreenConnect client"
     - id: escalate_to_tactical_response
       keywords: [tactical response]
     - id: ask_the_user                         # how the installer reached the PC is not in the logs

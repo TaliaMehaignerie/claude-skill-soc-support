@@ -2,31 +2,25 @@
 
 | Field | Value |
 | --- | --- |
-| Owner | Security Operations / Tactical Response |
+| Owner | Tactical Response |
 | Comms owner | SOC Support |
 | Also notify | none |
-| Outbound call | recommended now; required if the partner hasn't acknowledged the written update within 4 hours (matrix: High) |
+| Outbound call | recommended (becomes required if the partner hasn't acknowledged the written update within 4 hours, by 2026-12-14T19:05:00Z) |
 
 ## Why
-Category `unauthorized_remote_access`: "Ask the partner 'is this your tool?' before assuming malice, but escalate to Tactical Response in parallel. Do not wait on the answer when the install came from a browser download or an unusual parent process." Here the installer ran from Downloads with `msedge.exe` as parent, and the tool's service then ran `whoami /all`, `systeminfo`, `net localgroup administrators` and `net user`, so we escalate without waiting for the partner. The call is recommended because the partner has a decision only they can make (is it their tool?) and has asked us not to isolate.
+The matrix rule for `unauthorized_remote_access` says to ask the partner "is this your tool?" but escalate to Tactical Response in parallel, and not to wait on the answer when the install came from a browser download or an unusual parent process. Here `msedge.exe` started the installer from Downloads (`log:windows_security 2026-12-14T14:12:31Z`), and the service then ran reconnaissance commands. The call is recommended because only the partner can answer "is this your tool?" and the isolation request is theirs to explain.
 
 ## What would change this route
-- The partner shows the tool is theirs or a vendor's, installed on purpose, and the commands were a technician's work: this would lower to Low and could return to SOC Support. Note the KB caveat: "it's ours" doesn't end the question if the session looks wrong.
-- Evidence of a second computer or an account sign-in in Microsoft 365 tied to this activity: compromise across more than one area, which meets a Critical criterion and the `identity_and_endpoint_compromise` route (Tactical Response owns it, SOC Support leads the call).
-- The partner asks for a manager, files a complaint or threatens to leave over the isolation question: bring in Support Leadership.
+- The partner shows the ScreenConnect client was deployed by them or a vendor, **and** the recon commands are explained. Tactical Response could then hand back to SOC Support, though per the KB, "it's ours" isn't the end of the question if the session looks wrong.
+- Evidence the same service or relay is on other PCs, or that a Microsoft 365 account was signed in from the relay or another attacker address. That would meet the Critical criterion "compromise spans more than one area", raising severity to Critical with a required call.
+- Evidence that `tasha.greene` is a finance, executive or administrator account and the access isn't contained: raise one level (matrix modifier).
+- The partner reports money moved or data left: raise one level.
 
 ## Escalation note
-**Summary:** An unapproved ScreenConnect client is installed on front desk PC `PVC-FD-02` at Pinecrest Veterinary Clinic (partner: Copperline Managed Services, Derek Haas, service manager). Severity High, confidence high.
+**Summary:** ScreenConnect client `ScreenConnect Client (5c1e8f2a9b7d4e60)` installed on `PVC-FD-02` at 2026-12-14T14:13:09Z from `Pinecrest_Invoice_Portal.ClientSetup.exe` (Downloads, parent `msedge.exe`, user `tasha.greene`). It runs as LocalSystem and starts automatically. Relay: `relay.helpdesk-portal.example.com` / `203.0.113.88`, Coldharbor Hosting (hosting, Frankfurt), no prior history for this client.
 
-**Key evidence (UTC, 2026-12-14):**
-- 14:12:31Z `Pinecrest_Invoice_Portal.ClientSetup.exe` run from `C:\Users\tasha.greene\Downloads`, parent `msedge.exe`; 14:12:44Z silent `msiexec` of `setup.msi` (ScreenConnect 25.4.12.9331).
-- 14:13:09Z service `ScreenConnect Client (5c1e8f2a9b7d4e60)` installed (7045), auto start, `LocalSystem`, relay `relay.helpdesk-portal.example.com` port 8041.
-- 14:13:15Z outbound to `203.0.113.88:8041`: Coldharbor Hosting, Frankfurt, AS64509, hosting; no prior connections from this client.
-- 14:27:40Z `ScreenConnect.WindowsClient.exe RunRole`; 14:29:05Z to 14:31:29Z `whoami /all`, `systeminfo`, `net localgroup administrators`, `net user` run from the service.
-- Logs end at 14:31:29Z on `PVC-FD-02`; we can't say whether the session is open. No ScreenConnect service on other hosts in the logs we have.
+**Key evidence:** recon commands `whoami /all`, `systeminfo`, `net localgroup administrators`, `net user` at 14:29:05Z to 14:31:29Z, run by the service. Last event seen is 14:31:29Z. The partner's own tool is TidePool, which is a different product. Full timeline is in the triage record.
 
-**Partner request:** please don't isolate `PVC-FD-02`; it's the front desk check-in computer and they're mid busy morning (ticket created 15:05Z, 10:05 a.m. Eastern). Containment is your decision; we haven't promised either way.
+**Partner position:** the partner (Derek Haas, Copperline Managed Services) asks us not to isolate `PVC-FD-02`; it's the front desk check-in PC and it's a busy morning. Per the KB, we pass this to you with the business reason and have promised the partner nothing either way. SOC Support has not isolated the PC. The draft partner update asks them not to uninstall the tool before you've looked.
 
-**Told to the partner (draft, not yet sent):** what was installed, when and how, where it connects, what the session did; asked whether it's their tool; asked them to leave it installed, ask the user how she got the file, and check other computers.
-
-**Open:** is it the partner's tool; how the installer arrived; whether the session is live; what was accessed; removal, relay block and password changes after your review (KB: not before).
+**Still open:** whether the partner recognizes the tool; how the installer arrived (to be asked of the user); whether the connection is live; whether other PCs or Microsoft 365 are affected (no sign-in logs available to us).

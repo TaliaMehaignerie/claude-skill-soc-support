@@ -75,6 +75,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 
 ## Style rules
 
+- **Pronouns:** don't guess a person's pronouns from their name. Use their name or "they" unless the ticket states their pronouns.
 - Plain, calm and direct. Lead with what matters most. No alarm, no filler, no "apologies for any inconvenience".
 - **Subject lines** name the situation and, if needed, the urgency ("action needed today"), without shouting: no capitals for emphasis, and no remediation steps such as "reset the password now". The steps belong in the email.
 - **Bold only the urgency labels** (now, today, this week) **and on-screen labels** the reader has to find, such as a menu item or button (select **Save**). Never bold the partner's words, their questions, or who reported a fact.
@@ -95,6 +96,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - [ ] Nothing says a rule or setting *did* something that no log shows happening.
 - [ ] Every count says what it covers (one address or the whole provider), and provider counts include all of the provider's addresses in the user's history.
 - [ ] Partner-reported facts are attributed to the partner.
+- [ ] People are referred to by name or "they" unless the ticket states their pronouns.
 - [ ] Severity names the matrix criterion; routing names the rule and what would change it.
 - [ ] Steps come from KB articles, or are marked "not in the KB".
 - [ ] Nothing promises a resolution time or that no data was taken.

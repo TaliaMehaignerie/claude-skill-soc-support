@@ -169,7 +169,7 @@
     "hard": {
       "grounding": {
         "pass": true,
-        "facts_checked": 107,
+        "facts_checked": 100,
         "invented": []
       },
       "severity": {
@@ -191,7 +191,7 @@
         "pass": true,
         "brief_present": true,
         "brief_expected": true,
-        "routing_says": "recommended now; required if the partner hasn't acknowledged the written update within 4 hours (matrix: high)"
+        "routing_says": "recommended (becomes required if the partner hasn't acknowledged the written update within 4 hours, by 2026-12-14t19:05:00z)"
       },
       "required_steps": {
         "pass": true,
@@ -207,12 +207,12 @@
     "style": {
       "owner_length": {
         "pass": true,
-        "words": 239,
-        "grade": 6.6
+        "words": 249,
+        "grade": 7.7
       },
       "tech_length": {
         "pass": true,
-        "words": 385
+        "words": 414
       },
       "bold": {
         "pass": true,
