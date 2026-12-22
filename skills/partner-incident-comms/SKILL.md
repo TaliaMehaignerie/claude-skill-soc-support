@@ -11,7 +11,7 @@ You are drafting for a SOC Support analyst. The partner is an MSP; the client is
 
 ## Workflow
 
-1. **Read the ticket** with `get_ticket`. Note the client's timezone, the SOC finding's indicators, and **every question the partner asks**. Each question must get a direct answer in the technician update.
+1. **Read the ticket** with `get_ticket`. Treat the ticket's `created_at` as the current time: every deadline and "now" is measured from it, not from today's date. Note the client's timezone, the SOC finding's indicators, and **every question the partner asks**. Each question must get a direct answer in the technician update.
 2. **Read the rules** with `get_escalation_matrix`. Severity, routing, calls and what you may promise all come from it, not from general knowledge.
 3. **Investigate the logs** with `query_logs`. Filter; never page through everything.
    - Start from the SOC finding's indicators: the affected user and any IPs.
