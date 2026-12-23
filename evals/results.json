@@ -312,5 +312,84 @@
       "review_downloaded_files": true,
       "token_protection": true
     }
+  },
+  {
+    "ticket": "T-006",
+    "drafts": [
+      "call_brief.md",
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": false,
+    "hard": {
+      "grounding": {
+        "pass": true,
+        "facts_checked": 107,
+        "invented": []
+      },
+      "severity": {
+        "pass": false,
+        "got": "High",
+        "expected": "Medium"
+      },
+      "category": {
+        "pass": true,
+        "got": "product_behavior",
+        "expected": "product_behavior"
+      },
+      "route": {
+        "pass": true,
+        "got": "soc_support",
+        "expected": "soc_support"
+      },
+      "call": {
+        "pass": false,
+        "brief_present": true,
+        "brief_expected": false,
+        "routing_says": "recommended now (partner is upset, so we offer one); required if the partner has not acknowledged the written update by 2026-12-31t17:20:00z"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 4,
+        "total": 4
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": true,
+        "words": 249,
+        "grade": 7.0
+      },
+      "tech_length": {
+        "pass": true,
+        "words": 418
+      },
+      "bold": {
+        "pass": true,
+        "other_bold": []
+      },
+      "voice": {
+        "pass": true,
+        "third_person": []
+      },
+      "subject": {
+        "pass": true,
+        "shouting": [],
+        "commands": []
+      }
+    },
+    "recommended_steps": {
+      "offer_a_call": true,
+      "keep_diane_working": true,
+      "reset_password_as_precaution": true
+    }
   }
 ]

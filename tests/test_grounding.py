@@ -130,3 +130,9 @@ def test_local_time_must_name_the_clients_zone(drafts):
     for wrong in ("Eastern", "Pacific", "EST"):
         r = check_drafts("T-001", drafts(owner=f"Approved at 7:03 a.m. {wrong}.\n"))
         assert [f.kind for f in r.ungrounded] == ["time"], wrong
+
+
+def test_time_of_day_in_the_soc_finding_counts(drafts):
+    # T-006's finding says "Isolated NFB-LT-03 at 19:49 UTC" with no date; reported 2026-12-30.
+    r = check_drafts("T-006", drafts(triage="2026-12-30T19:49:00Z isolated; 2:49 p.m. Eastern.\n"))
+    assert r.passed, format_result(r)

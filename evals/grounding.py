@@ -151,6 +151,15 @@ class TicketData:
             times.add(_parse_utc(m.group(0) if m.group(5) else m.group(0) + "Z"))
         self.ticket_times = {_parse_utc(m.group(0) if m.group(5) else m.group(0) + "Z")
                              for m in ISO.finditer(ticket_text)}
+        # A finding may give a time of day only ("isolated at 19:49 UTC"): date it by the finding's reported_at.
+        for finding in [self.ticket.get("soc_finding") or {}] + list(self.ticket.get("related_findings") or []):
+            if not finding.get("reported_at"):
+                continue
+            day = _parse_utc(finding["reported_at"])
+            for hh, mm in re.findall(r"\b(\d{1,2}):(\d{2})\s*UTC\b", json.dumps(finding)):
+                t = day.replace(hour=int(hh), minute=int(mm), second=0)
+                times.add(t)
+                self.ticket_times.add(t)
         created = _parse_utc(self.ticket["created_at"])
         self.created = created
         for level in load_matrix().severity_levels:
