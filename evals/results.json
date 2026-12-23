@@ -322,14 +322,12 @@
       "routing.md",
       "triage.md"
     ],
-    "pass": false,
+    "pass": true,
     "hard": {
       "grounding": {
-        "pass": false,
-        "facts_checked": 83,
-        "invented": [
-          "handoff.md:22 timestamp 2026-12-31T12:53:00Z"
-        ]
+        "pass": true,
+        "facts_checked": 64,
+        "invented": []
       },
       "severity": {
         "pass": true,
@@ -350,7 +348,7 @@
         "pass": true,
         "brief_present": false,
         "brief_expected": false,
-        "routing_says": "optional (offer it: the partner is upset and a written reply may not settle it)"
+        "routing_says": "optional (offer: the partner is upset and a written reply may not settle it)"
       },
       "required_steps": {
         "pass": true,
@@ -366,12 +364,12 @@
     "style": {
       "owner_length": {
         "pass": true,
-        "words": 248,
-        "grade": 7.0
+        "words": 237,
+        "grade": 7.3
       },
       "tech_length": {
         "pass": true,
-        "words": 438
+        "words": 396
       },
       "bold": {
         "pass": true,

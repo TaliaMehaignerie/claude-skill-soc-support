@@ -9,7 +9,7 @@ Isolation cuts a computer off from the network, apart from its connection to the
 ## Before releasing
 1. **Confirm what was detected and that it's been removed.** Release only once remediation is complete, or the malware picks up where it left off.
 2. **Look for persistence the first alert didn't mention.** Check for scheduled tasks created around the detection (event 4698), new services (7045) and startup entries. A sign it's still active: blocked outbound connections (event 5157) from the same program at regular intervals after isolation.
-3. **Remove what was found.** Remediation runs through the SOC's agent, which keeps working during isolation. For a scheduled task, for example: `Get-ScheduledTask -TaskName "<name>"` to confirm it, then `Unregister-ScheduledTask -TaskName "<name>" -Confirm:$false`, then delete the file it ran.
+3. **Remove what was found.** The SOC removes it through its agent, which keeps working during isolation; the partner doesn't need to do anything on the computer. For a scheduled task, for example: `Get-ScheduledTask -TaskName "<name>"` to confirm it, then `Unregister-ScheduledTask -TaskName "<name>" -Confirm:$false`, then delete the file it ran.
 4. **Check the logs again after removal.** No new launches and no blocked connections from the removed program for a full cycle (for an hourly task, more than an hour) shows the persistence is gone.
 
 ## Releasing

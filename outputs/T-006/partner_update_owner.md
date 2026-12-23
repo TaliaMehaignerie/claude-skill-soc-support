@@ -1,21 +1,24 @@
-**Subject:** Diane's laptop: why it is offline and how she can keep working
+**Subject:** Diane's laptop is still disconnected: what it means and what to do
 
 Hello,
 
-We know Diane's year-end accruals were interrupted yesterday afternoon, and that is frustrating at this time of year.
+Diane Prescott's laptop at Northgate Freight Brokers is still cut off from the network. We know that interrupted her year-end accruals. The laptop can't be reconnected yet, but Diane can keep working on another computer.
 
 ## What happened
-At 2:46 p.m. Eastern on Wednesday, 30 December, Diane opened a spreadsheet attachment in an email, `Q4_Accruals_Final.xlsm`. It contained a hidden program that contacted a server run by an unknown company overseas. We cut her laptop off from the network three minutes later to stop that. We act quickly in a case like this, because waiting would have given the attacker more time.
+On Wednesday afternoon, Diane opened a spreadsheet attached to an email. It secretly ran a program that contacted a server outside the company. We disconnected the laptop within minutes to stop that.
 
-## What we've done
-We reviewed the records we have. They show no sign that anyone got into Diane's Microsoft 365 account or that other computers were affected. We can't yet say what the program saw on her laptop in those three minutes.
+The program also set itself to restart every hour. Each restart since has been blocked, which is why reconnecting now isn't safe.
 
-## What you need to do
-1. **Now:** Diane can keep working on another computer, or in Microsoft 365 in a web browser. Clearpath can help set that up.
-2. **Now:** nobody should open that attachment on any device.
-3. **Today:** Clearpath will remove the hidden program from the laptop and change Diane's password as a precaution. Please give them access to the laptop for this.
+## What this means for you
+- Diane can finish her work on another computer, or in a web browser through Microsoft 365.
+- Please ask everyone at Northgate not to open the spreadsheet `Q4_Accruals_Final.xlsm` on any device.
+- Please ask Clearpath to change Diane's password as a precaution.
 
 ## What happens next
-The laptop stays offline until the cleanup is done and we have checked it. We can't promise when that will be, but we'll update Clearpath by the next business day, or sooner once the cleanup is finished.
+We'll remove the program from the laptop ourselves, then check that it stays gone. Only then will we reconnect it. We can't say yet how long that will take.
+
+We don't yet know whether the program took any information before we disconnected the laptop. In the records we've reviewed so far, we haven't seen anyone using Diane's email account.
+
+We'll send another update by the next business day. Clearpath can arrange a call with us if you'd like to talk it through.
 
 SOC Support

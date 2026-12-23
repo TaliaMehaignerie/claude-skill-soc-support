@@ -52,6 +52,7 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 - **Absence is not proof.** Write "the logs we have show no sign of ...", not "there was no ...". Never say no data was accessed unless the logs show it. Scope every "no sign" to what was reviewed, and if something hasn't been checked yet (such as other mailboxes), say so rather than implying all is clear. This applies to the owner update too: "in the records we reviewed".
 - **Presence is not proof either.** A rule, setting or permission shows what *could* happen, not what did. Say "the rule forwards any matching mail", not "the rule has been sending mail", unless a log shows a message actually sent.
 - **Count the provider, not just the address.** When an address belongs to a provider (a VPN, hosting or cloud service), review the user's whole sign-in history for other addresses from the same provider before counting or describing their use of it. Providers run many addresses, so a count for one address undercounts. Say whether a number covers one address or the whole provider.
+- **No invented reasons or policies.** Don't explain why the SOC acted, or how it normally works, unless the matrix or a KB article says so. Describe what happened and when (for example, "the laptop was isolated three minutes after the file opened"), and leave the rest unsaid.
 - **Say what is unknown.** For example, how the attacker got the password. Don't guess; say what would find out.
 - **Times:** the triage record and handoff use exact UTC timestamps from the logs. Partner updates use the client's local time with the day and zone, such as "9:15 a.m. Eastern on Monday, 2 March", and the technician update adds the UTC time in brackets for the key events.
 
@@ -103,6 +104,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - [ ] Severity names the matrix criterion; routing names the rule and what would change it.
 - [ ] Steps come from KB articles, or are marked "not in the KB".
 - [ ] Nothing promises a resolution time or that no data was taken.
+- [ ] No reason or policy for a SOC action is stated unless the matrix or a KB article gives it.
 - [ ] The action lists contain only steps that contain and fix this incident; prevention ideas are suggestions in the call brief or handoff.
 - [ ] The owner update has no jargon and is 250 words or fewer.
 - [ ] A call brief exists if and only if severity is Critical or High.
