@@ -123,10 +123,12 @@ def is_ui_label(span: dict) -> bool:
 
 
 def affirmative_claims(claim: str, text: str) -> list[str]:
-    """Sentences that make the claim, skipping negated ones ("no endpoint compromise") and
+    """Sentences that make the claim, skipping questions, negated ones ("no endpoint compromise") and
     hypotheticals ("if there is…", "…would move this to Tactical Response")."""
     hits = []
     for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
+        if sentence.strip(" |*").endswith("?"):
+            continue  # a question ("Is it a false positive?") asks, it doesn't claim
         s_words = words(sentence)
         c_words = words(claim)
         for i in range(len(s_words) - len(c_words) + 1):

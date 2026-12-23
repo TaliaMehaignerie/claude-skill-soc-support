@@ -327,7 +327,7 @@
     "hard": {
       "grounding": {
         "pass": true,
-        "facts_checked": 107,
+        "facts_checked": 115,
         "invented": []
       },
       "severity": {
@@ -349,7 +349,7 @@
         "pass": false,
         "brief_present": true,
         "brief_expected": false,
-        "routing_says": "recommended now (partner is upset, so we offer one); required if the partner has not acknowledged the written update by 2026-12-31t17:20:00z"
+        "routing_says": "recommended (high); also offered because the partner is upset"
       },
       "required_steps": {
         "pass": true,
@@ -365,12 +365,12 @@
     "style": {
       "owner_length": {
         "pass": true,
-        "words": 249,
-        "grade": 7.0
+        "words": 238,
+        "grade": 7.3
       },
       "tech_length": {
         "pass": true,
-        "words": 418
+        "words": 387
       },
       "bold": {
         "pass": true,

@@ -2,35 +2,37 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Waiting on password reset by partner and on persistence removal; `NFB-LT-03` stays isolated |
+| Status | Waiting on cleanup of `NFB-LT-03` and a partner reply; host stays isolated |
 | Severity / owner | High / SOC Support |
-| Last partner contact | 2026-12-31T13:20:00Z, by email |
+| Last partner contact | 2026-12-31T13:20:00Z, by email (Jim Whelan's message; no reply sent yet) |
 | Drafts awaiting review | triage, routing, partner_update_technician, partner_update_owner, call_brief, handoff |
 | Next check | 2026-12-31T17:20:00Z (ticket created_at plus 4 hours) |
 
 ## Open actions
 | Action | Owner | Due |
 | --- | --- | --- |
-| Review and send the two partner updates | SOC Support | by 2026-12-31T17:20:00Z |
-| Offer or hold the call with Jim; required if the update isn't acknowledged by 17:20Z | SOC Support | 2026-12-31T17:20:00Z |
-| Remove `\OneDriveSyncHelper` and `upd.dll` through the agent. The matrix doesn't say who runs this: analyst to confirm, and bring in Tactical Response if SOC Support can't | SOC Support (to confirm) | now |
-| Reset Diane's password and revoke sessions | Partner | now |
-| Tell staff not to open `Q4_Accruals_Final.xlsm`; say whether anyone else received it | Partner | now / today |
-| Check whether we notified the partner at isolation time (they say nobody called) | SOC Support | today |
-| After removal, check for no launches and no blocked connections for more than an hour, then release | SOC Support | after removal |
+| Review and send the technician update; offer a call | SOC Support | now (within 4 hours of created_at, by 2026-12-31T17:20:00Z) |
+| Remove scheduled task `\OneDriveSyncHelper` and delete `C:\Users\diane.prescott\AppData\Local\Temp\upd.dll` through the SOC agent. Who runs this is not confirmed: confirm before telling the partner a time | SOC Support to confirm | today |
+| Recheck logs for launches and blocked connections after removal; need more than an hour clean | SOC Support | after removal |
+| Release isolation only after the recheck passes | SOC Support | not before the recheck |
+| Keep isolation in place; get Diane working elsewhere | Partner (Clearpath) | now |
+| Reset Diane's password | Partner (Clearpath) | today |
+| Pass the owner update to Northgate Freight's owner | Partner (Jim Whelan) | today |
 
 ## What the next shift should check first
-1. `windows_security` on `NFB-LT-03` for events 4688 (`rundll32.exe ...\upd.dll,Start` from `svchost.exe`) and 5157 to `203.0.113.60` after 12:47:52Z. A launch around 13:47:52Z means the task is still there. No new events for more than an hour after removal means it's gone.
-2. `entra_signins` for `diane.prescott` after 2026-12-30T19:46Z, and any user from `203.0.113.60`. Today there are none.
+1. `windows_security` on `NFB-LT-03`: events 4688 and 5157 from `rundll32.exe` after 2026-12-31T12:47:52Z. The next hourly launch is due about 13:47:52Z. After removal, none should appear for more than an hour.
+2. `entra_signins` for `diane.prescott` and for IP `203.0.113.60`. Any success means reclassifying as `identity_and_endpoint_compromise` (Critical, Tactical Response).
 
 ## Risks
-- Release before removal lets the task reach `203.0.113.60` on its next hourly run. Two connections were already allowed before isolation, so what was taken is unknown.
-- The partner is upset and the controller is angry with them, so churn or a formal complaint is possible. Support Leadership if they ask for a manager.
-- Severity judgement: I did not apply the finance/executive modifier (Critical) because isolation is blocking the outbound traffic. If you read "not yet contained" as including the live persistence, raise to Critical and the call becomes required.
+- If isolation is lifted before cleanup, the hourly task can reach `203.0.113.60`, and the CFO's account and mail are in reach (finance modifier would then raise severity).
+- Two connections to `203.0.113.60` were allowed before isolation (19:47:03Z and 19:48:05Z). What was sent or received is unknown, so credentials or files from the laptop may be exposed.
+- Partner relationship: Jim says the controller is furious and that nobody called first. Support Leadership if Jim asks for a manager, files a formal complaint or threatens to leave.
 
 ## Suggestions offered to the partner
-Mailbox search for the message that carried `Q4_Accruals_Final.xlsm`, and blocking macros in emailed Office files, both in the call brief. Not yet raised, so no response.
+In the call brief only, as offers, not yet raised with the partner: checking who else received the email with `Q4_Accruals_Final.xlsm`, and a staff reminder about macro attachments. No response yet.
 
 ## Not in the KB
-- The mailbox search and the macro-blocking suggestion (call brief only).
-- Who runs agent-side removal and the exact console steps: the KB says removal runs through the SOC's agent, and the matrix has no rule on who does it.
+- Checking who else received the `Q4_Accruals_Final.xlsm` email (message trace): analyst to confirm.
+- Staff reminder about macro-enabled attachments: analyst to confirm.
+- Who executes the removal through the SOC agent, and whether SOC Support can promise it: the KB says remediation runs through the agent but doesn't say who runs it.
+- Forensic review of `upd.dll` and the truncated encoded PowerShell command.

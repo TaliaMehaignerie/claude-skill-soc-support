@@ -138,3 +138,9 @@ def test_hostnames_in_subjects_are_not_shouting():
     from evals.run_eval import shout_candidates
     assert "PVC" not in shout_candidates("Unknown tool on PVC-FD-02: action needed")
     assert "URGENT" in shout_candidates("URGENT: unknown tool on PVC-FD-02")
+
+
+def test_questions_are_not_claims():
+    from evals.run_eval import affirmative_claims
+    assert affirmative_claims("false positive", "| Is it a false positive? | No. The logs show the macro. |") == []
+    assert affirmative_claims("false positive", "This was a false positive.")

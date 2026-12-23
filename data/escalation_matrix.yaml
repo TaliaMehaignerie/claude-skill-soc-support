@@ -78,7 +78,10 @@ severity_levels:
     criteria:
       - Successful logon after a credential attack.
       - Unapproved remote-access tool installed or running.
-      - Malware executed but contained to one host.
+      - Malware executed on one host that the SOC has not yet contained (not isolated; it can still connect out).
+        # Clarified 2026-12-22: the old wording, "contained to one host", could be read as "confined to one host".
+        # Once the SOC has contained it (host isolated, connections blocked), the Medium criterion applies,
+        # even if the malware keeps trying to run until it is removed.
     examples: [RDP brute force followed by success, unknown ScreenConnect client installed from a browser download]
     partner_update_within: 4 hours
     next_check: 4 hours

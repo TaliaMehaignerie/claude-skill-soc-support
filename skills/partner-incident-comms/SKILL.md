@@ -59,7 +59,9 @@ These matter most. A draft that invents one fact is worse than a draft that is i
 
 Both follow `templates/partner_update.md`: a subject line, then **what happened, what we've done, what you need to do, what happens next**.
 
-**Technician version** (`partner_update_technician`), for the MSP's technician:
+**Technician version** (`partner_update_technician`), for the MSP's contact on the ticket, usually a technician:
+- **Pitch it to the contact's role** (the ticket's `contact_role`). For a non-technical contact, such as an account manager: plain words, no commands, file paths or log fields, and well under the limit. The technical steps go in the handoff for whoever carries them out.
+- **If the partner is upset,** the first lines acknowledge the specific impact on them or their client (the work that stopped, the deadline), before any explanation or refusal. Acknowledge without apologizing for a correct action.
 - **450 words or fewer.** The reader has to act within the hour; the first step should be visible without scrolling.
 - Answer each of their questions directly, early. Paraphrase the question; don't quote it back.
 - Number the steps by urgency: **now**, **today**, **this week**. Put the step that stops ongoing harm first. Steps that don't depend on each other (for example, a business check alongside a technical fix) say so: "now, at the same time".
@@ -90,6 +92,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 
 ## Before saving: checklist
 
+- [ ] The technician update fits the contact's role, and if the partner is upset, it opens by acknowledging the specific impact.
 - [ ] Every partner question is answered in the technician update, which is 450 words or fewer, with no fact repeated.
 - [ ] Bold appears only on urgency labels and on-screen labels; the email says "we" and names the client.
 - [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.

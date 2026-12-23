@@ -1,25 +1,24 @@
-**Subject:** NFB-LT-03 can't be released yet: malware still scheduled to restart (action needed this morning)
+**Subject:** Northgate Freight's CFO laptop: why it's isolated and what has to happen before release
 
 Hi Jim,
 
-We can't release `NFB-LT-03` this morning. A scheduled task on the laptop relaunches the malware every hour, so releasing it now would let it reach the attacker's server. Diane can work from another device in the meantime.
+We know the laptop was cut off at 2:49 p.m. Eastern on Wednesday, 30 December (19:49 UTC), in the middle of Diane's year-end accruals, and that Northgate Freight Brokers' controller is unhappy about it. You told us nobody called first. The short answer to your question: we can't release `NFB-LT-03` yet, because the malware left something behind that is still trying to call out. Below is what has to happen first.
 
 ## What happened
-- At 2:46 p.m. Eastern on Wednesday 30 December (19:46 UTC), Excel opened `Q4_Accruals_Final.xlsm` from an Outlook attachment. A macro started hidden PowerShell, which connected to `203.0.113.60`, a hosting-provider address this client had never contacted before.
-- We isolated the laptop at 2:49 p.m. (19:49 UTC), about three minutes after the file opened, to stop malware that could keep running or spread. We know it stopped Diane's year-end accruals and that her controller is upset.
-- In the logs we found a scheduled task, `\OneDriveSyncHelper`, created at 2:47 p.m. (19:47 UTC). It runs `rundll32.exe C:\Users\diane.prescott\AppData\Local\Temp\upd.dll,Start` every hour. Each launch since isolation, most recently 7:47 a.m. today (12:47 UTC), has tried to reach `203.0.113.60` and been blocked.
+- At 2:46 p.m. Wednesday (19:46 UTC), the laptop opened `Q4_Accruals_Final.xlsm` from an Outlook email. A macro in it started a hidden program that contacted `203.0.113.60`, a rented server in Prague that Northgate Freight had never connected to before.
+- The malware also created a scheduled task that restarts it every hour. Since isolation it has tried to call out 17 times, and isolation blocked every attempt. The latest we can see was 7:47 a.m. Thursday (12:47 UTC).
 
 ## What we've done
-We isolated the laptop and ended the PowerShell and `rundll32.exe` processes. The sign-in logs we reviewed show no sign-in from `203.0.113.60`, and Diane's sign-ins there come from her usual Atlanta addresses. Removal runs through our agent, which still works while the laptop is isolated, so there is nothing for your team to do on the laptop.
+We isolated the laptop and stopped the running programs. The logs we have show no Microsoft 365 sign-in from that server, and none for Diane since 9:38 a.m. Wednesday, before the isolation. We haven't yet checked other computers.
 
 ## What you need to do
-1. **Now**, at the same time: reset Diane's password and revoke her sessions, because the malware ran as her (`revoke-sessions-and-reset-password.md`): `Revoke-MgUserSignInSession -UserId diane.prescott@northgatefreight.example.com`. If her account syncs from on-premises Active Directory, reset it there. Once that's done, she can work from another computer or Microsoft 365 on the web.
-2. **Now**, at the same time: tell staff not to open `Q4_Accruals_Final.xlsm` on any device, so it can't run elsewhere.
-3. **Today:** tell us whether anyone else received that email. We have no mail logs for it.
-
-Please leave the laptop isolated. Once removal is confirmed, we'll release it, or you can ask us to. We can't give a release time yet. Before we release it, we'll check that the task hasn't launched again, and nothing has been blocked, for more than an hour.
+1. **Now:** keep `NFB-LT-03` isolated. Releasing it would let the malware reach the attacker's server.
+2. **Now, at the same time:** get Diane working from another computer, or from Microsoft 365 in a browser. Isolation doesn't affect that. Don't open `Q4_Accruals_Final.xlsm` on any other device.
+3. **Today:** reset Diane's password, as a precaution because the malware ran under Diane's account.
 
 ## What happens next
-Our next update will come by 12:20 p.m. Eastern today (17:20 UTC). We'd like to offer a call this morning to go through the reset, how Diane keeps working, and what to tell the controller.
+Before release, the task and the file it runs must be removed, and the logs must then show a full hour with no new launches. Removal runs through our agent, which still works during isolation (steps are in `release-host-isolation.md`). We can't promise a release time yet. Once those checks pass, we release the laptop from the SOC console, or you can ask us to.
+
+Our next update will come by 12:20 p.m. Eastern today (17:20 UTC). We'd also like to offer a call this morning to go through this and what you can tell the controller.
 
 SOC Support

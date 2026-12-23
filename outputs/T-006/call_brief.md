@@ -1,44 +1,47 @@
 # Call-prep brief: T-006
 
-**Call:** Jim Whelan, Account manager, Clearpath IT Solutions  ·  **Severity:** High  ·  **Call is:** recommended (partner is upset; becomes required if the written update isn't acknowledged by 2026-12-31T17:20:00Z)
+**Call:** Jim Whelan, account manager, Clearpath IT Solutions  ·  **Severity:** High  ·  **Call is:** recommended (also offered because the partner is upset)
 
 ## Purpose
-Jim is upset about the isolation and wants the laptop released this morning. We need to settle that and agree the steps that keep Diane working while the persistence is removed.
+Jim is upset that the CFO's laptop was isolated and wants it released this morning. A call lets us explain why it must stay isolated and give Jim words for the controller.
 
 ## The one thing they must agree to
-Reset Diane's password and revoke her sessions now, from a clean device, and keep `NFB-LT-03` isolated until we confirm removal.
+Keep `NFB-LT-03` isolated and get Diane working from another computer or Microsoft 365 in a browser now, rather than asking for release before cleanup is confirmed.
 
 ## Three key facts
-1. A macro in `Q4_Accruals_Final.xlsm` started hidden PowerShell at 2:46 p.m. Eastern on Wednesday 30 December (19:46:51Z). It connected to `203.0.113.60`, a hosting address (Vltava Hosting, Prague), and we isolated the laptop at 2:49 p.m. (19:49Z).
-2. A scheduled task, `\OneDriveSyncHelper`, relaunches `upd.dll` every hour. The latest launch was at 7:47 a.m. Eastern today (12:47:52Z), and its attempt to reach `203.0.113.60` was blocked.
-3. In the sign-in logs we have, nothing shows a sign-in from `203.0.113.60`. Diane's sign-ins there come from Atlanta addresses.
+1. The laptop opened `Q4_Accruals_Final.xlsm` at 2:46 p.m. Eastern Wednesday 30 December (19:46 UTC). A macro started hidden PowerShell that contacted `203.0.113.60` (Vltava Hosting, Prague, hosting provider, no prior connections from Northgate Freight). We isolated at 2:49 p.m. (19:49 UTC).
+2. The malware created scheduled task `\OneDriveSyncHelper` at 2:47 p.m. (19:47:52 UTC). It has launched `upd.dll` every hour since isolation (17 times, latest 7:47 a.m. Thursday, 12:47 UTC), and isolation blocked each connection attempt. The SOC finding doesn't mention it.
+3. In the logs we have, no sign-in from `203.0.113.60`, and no `diane.prescott` sign-in after 9:38 a.m. Wednesday (14:38 UTC). We have not checked other computers or mail.
 
 ## Likely questions
 | They may ask | Answer |
 | --- | --- |
-| Why isolate without calling us first? | We isolated about three minutes after the file opened, because PowerShell was already talking to an outside server. We aren't saying a call wasn't worth making. Acknowledge the impact: the accruals and the controller. Don't apologise for the isolation itself. |
-| Can we just release it and let you clean it later? | No. The task would reconnect on its next hourly launch. We won't give a release time before removal is checked. |
-| How long will removal take? | We can't give a time. Removal runs through our agent. After removal, we need more than an hour with no new launches and no blocked connections. |
-| Did the attacker get anything? | Unknown. Two connections to `203.0.113.60` were allowed before isolation (19:47:03Z and 19:48:05Z). The logs don't show what was sent. Nothing we've reviewed shows a sign-in to Diane's account from that address. |
-| How can Diane work meanwhile? | Reset her password and revoke sessions first. After that, she can use another computer or Microsoft 365 on the web (`release-host-isolation.md`). |
-| Who else got the email? | Unknown. We have no mail logs on this ticket. Ask them to check. |
+| Why did you isolate without calling us? | We don't have a record in this ticket of what contact was attempted, so check before the call. Don't invent a reason. Isolation is the SOC's immediate action when a detection shows malicious activity that could continue or spread (KB). Acknowledge the impact first, and don't apologize for isolating. |
+| Can you release it now? | Not yet. The task would resume with network access. Release happens after cleanup, plus a full hour of logs with no launches (KB: `release-host-isolation.md`). No release time can be promised. |
+| How long will cleanup take? | We can't give a time. Removal runs through the SOC agent, which works during isolation. Who runs it is not confirmed in this draft: confirm before the call. |
+| Was anything stolen? | Unknown. In the logs we have, two connections to `203.0.113.60` were allowed before isolation (19:47:03Z and 19:48:05Z). We can't see what was exchanged. Don't say no data was taken. |
+| Is the attacker in Microsoft 365? | In the Entra logs we reviewed, no sign-in from `203.0.113.60`. That is not proof for every account. |
+| Is it a false positive? | No. The logs directly show the macro, the hidden PowerShell and the persistence. |
 
 ## Remediation steps to walk through
-1. Reset Diane's password and revoke her sessions (`revoke-sessions-and-reset-password.md`), from a clean device. Reset in on-premises AD if the account syncs from there.
-2. Diane works from another device or Microsoft 365 on the web (`release-host-isolation.md`).
-3. Nobody opens `Q4_Accruals_Final.xlsm` on any device (SOC finding).
-4. Leave the laptop isolated. Removal of `\OneDriveSyncHelper` and `upd.dll` through the agent, then check the logs for a full cycle (`release-host-isolation.md`).
+1. Keep the host isolated (KB: `release-host-isolation.md`, "Before releasing").
+2. Keep Diane working from another computer or Microsoft 365 on the web (KB: "Keeping the user working meanwhile").
+3. Reset Diane's password, as a precaution (KB: same section).
+4. Remove the task and file through the SOC agent: `Get-ScheduledTask -TaskName "\OneDriveSyncHelper"`, then `Unregister-ScheduledTask -TaskName "\OneDriveSyncHelper" -Confirm:$false`, then delete `C:\Users\diane.prescott\AppData\Local\Temp\upd.dll` (KB steps 2 and 3). Task name is as shown in event 4698; confirm the exact name with `Get-ScheduledTask` first.
+5. Recheck the logs: no launches and no blocked connections for more than an hour (KB step 4). Release after that.
 
 ## Suggestions for the partner (optional)
-- Worth considering: searching mailboxes for the message that carried `Q4_Accruals_Final.xlsm`, to see who else received it. This incident shows the file arrived by email. Not in the KB: analyst to confirm.
-- Worth considering: blocking macros in Office files that arrive by email. This incident began with a macro in an emailed attachment. Not in the KB: analyst to confirm.
+- Worth considering: checking who else received the email carrying `Q4_Accruals_Final.xlsm`, because the logs we have don't show where it came from or who else got it. (Not in the KB: analyst to confirm.)
+- Worth considering: a short reminder to staff about macro-enabled attachments, as this incident started from one. (Not in the KB: analyst to confirm.)
 
 ## Don't say
-- That nothing was taken, or that Diane's account wasn't touched. The logs we have show no sign of it, but we haven't proved it.
-- That the laptop will be back by a particular time, or that another team has confirmed removal.
-- That this was a false positive.
+- That no data was taken, or that the attacker never got in.
+- A release time, or that cleanup is already done.
+- That the alert is a false positive.
+- Why no call was made before isolation, unless confirmed.
+- Anything about who sent the email: not reviewed.
 
 ## Record afterward
 - What they agreed to, and who does each step by when.
-- Anything new they told us, marked as partner-reported.
-- When the next update is due: 2026-12-31T17:20:00Z.
+- Anything new they told us, marked as partner-reported (for example, how Diane got the email).
+- Next update due by 2026-12-31T17:20:00Z (12:20 p.m. Eastern).

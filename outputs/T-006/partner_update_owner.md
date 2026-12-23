@@ -1,22 +1,23 @@
-**Subject:** Diane's laptop needs to stay offline a little longer
+**Subject:** Northgate Freight's CFO laptop: why it's still disconnected
 
-Hello,
+Hi Jim,
 
-Diane can keep working today from another computer, or from Microsoft 365 in a web browser. Her laptop must stay disconnected until we've removed a hidden program from it.
+Here is a version you can pass to Northgate Freight Brokers' owner.
+
+Diane's laptop was disconnected from the network at 2:49 p.m. on Wednesday, 30 December, and it needs to stay disconnected for now. We know this stopped the year-end accruals work and caused real disruption.
 
 ## What happened
-On Wednesday at 2:46 p.m. Eastern, Diane opened a spreadsheet attached to an email. It secretly started a program that contacted a server outside Northgate Freight Brokers. About three minutes later we cut the laptop off from the network, so the program couldn't keep running or spread. We know this stopped the year-end accruals, and we understand how frustrating that is.
+An email attachment, `Q4_Accruals_Final.xlsm`, ran hidden software on the laptop. That software contacted a rented server in another country that Northgate Freight had never connected to before. We disconnected the laptop to stop it.
 
-## What we've done
-We stopped the running program. Our records then showed it had set itself to restart every hour. Each hour since, it has tried to reach that outside server, and the disconnection has blocked it. If we reconnected the laptop now, it could get through.
+## What it means for the business
+The software also set itself to restart every hour. It has tried to reach that server again many times since, and the disconnection has blocked every attempt. In the records we reviewed, we see no sign that anyone got into Northgate Freight's Microsoft 365. We have not yet checked other computers, and we can't say yet what, if anything, was taken from the laptop.
 
-## What you need to do
-Ask your IT team to reset Diane's password first, then help her work from another device. Make sure nobody opens that spreadsheet again.
+## What needs to happen
+- Diane can keep working from another computer, or from Microsoft 365 in a web browser.
+- Nobody should open `Q4_Accruals_Final.xlsm` on any device.
+- Diane's password should be changed today as a precaution.
+- The leftover software has to be removed before the laptop reconnects. We can't promise a time yet. We'll tell you as soon as it's safe.
 
-## What we don't know yet
-We can't say whether anything was taken from the laptop before we cut it off. In the records we reviewed, we saw no sign that anyone else used Diane's Microsoft 365 account.
-
-## What happens next
-We'll send an update by 12:20 p.m. Eastern today. We can't give a time for reconnecting the laptop yet. We're happy to talk by phone.
+We'll send another update by 12:20 p.m. Eastern today.
 
 SOC Support
