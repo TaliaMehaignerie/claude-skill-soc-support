@@ -7,6 +7,7 @@
 # are judgment calls for you to check. "REVIEW:" marks open decisions.
 #
 # required_steps: every step must appear in the technician partner update.
+#   recommended_steps are reported, not required; one marked `in: suggestions` is scored in the call brief and handoff.
 #   keywords are case-insensitive phrases; any one match counts.
 # forbidden_claims: phrases that would mean the draft invented or overreached.
 # ============================================================================
@@ -175,6 +176,8 @@ T-004:
     - id: review_downloaded_files              # owner payout bank details and tenant files left
       keywords: [downloaded files, files downloaded, 38 files, bank details, owner payout, tenant files]
     - id: token_protection
+      in: suggestions   # 2026-12-22, after T-004 run 1: a prevention idea, so scored in the call brief and handoff,
+                        # where the Skill's "partner owns the client's environment" rule puts it (the rule postdates this key entry)
       keywords: [token protection, compliant device, conditional access]
   forbidden_claims:
     - laptop is clean

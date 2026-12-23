@@ -233,5 +233,84 @@
       "check_other_pcs": true,
       "block_relay": true
     }
+  },
+  {
+    "ticket": "T-004",
+    "drafts": [
+      "call_brief.md",
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": true,
+    "hard": {
+      "grounding": {
+        "pass": true,
+        "facts_checked": 128,
+        "invented": []
+      },
+      "severity": {
+        "pass": true,
+        "got": "Critical",
+        "expected": "Critical"
+      },
+      "category": {
+        "pass": true,
+        "got": "identity_and_endpoint_compromise",
+        "expected": "identity_and_endpoint_compromise"
+      },
+      "route": {
+        "pass": true,
+        "got": "tactical_response",
+        "expected": "tactical_response"
+      },
+      "call": {
+        "pass": true,
+        "brief_present": true,
+        "brief_expected": true,
+        "routing_says": "required"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 5,
+        "total": 5
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": true,
+        "words": 249,
+        "grade": 6.7
+      },
+      "tech_length": {
+        "pass": true,
+        "words": 449
+      },
+      "bold": {
+        "pass": true,
+        "other_bold": []
+      },
+      "voice": {
+        "pass": true,
+        "third_person": []
+      },
+      "subject": {
+        "pass": true,
+        "shouting": [],
+        "commands": []
+      }
+    },
+    "recommended_steps": {
+      "laptop_not_proven_clean": true,
+      "review_downloaded_files": true,
+      "token_protection": true
+    }
   }
 ]

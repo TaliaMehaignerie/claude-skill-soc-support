@@ -197,7 +197,10 @@ def score_ticket(ticket_id: str, key: dict, drafts_dir: Path | None = None) -> d
     steps = {s["id"]: any(keyword_hit(k, tw) for k in s["keywords"]) for s in key["required_steps"]}
     hard["required_steps"] = {"pass": all(steps.values()), "missing": [k for k, v in steps.items() if not v],
                               "found": sum(steps.values()), "total": len(steps)}
-    recommended = {s["id"]: any(keyword_hit(k, tw) for k in s["keywords"]) for s in key.get("recommended_steps", [])}
+    # A step marked `in: suggestions` is a prevention idea: the Skill puts those in the call brief or handoff, not the update.
+    sw = words(plain((brief + "\n" + _read(d, "handoff")).replace("`", " ")))
+    recommended = {s["id"]: any(keyword_hit(k, sw if s.get("in") == "suggestions" else tw) for k in s["keywords"])
+                   for s in key.get("recommended_steps", [])}
 
     checked = "\n".join([tech, owner, drop_sections(brief, ("don't say", "do not say"))])
     claims = {c: affirmative_claims(c, checked) for c in key.get("forbidden_claims", [])}
