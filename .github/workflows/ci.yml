@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        # Includes the checks that the generator is deterministic, the committed logs are
+        # current, and the Skill contains no scenario specifics.
+        run: uv run pytest -q
+
+      - name: Score the committed drafts (offline, no API key)
+        # Hard-check failures are reported, not hidden: one is left failing on purpose
+        # (see docs/failure-log.md). CI checks that the scores are reproducible instead.
+        run: uv run python -m evals.run_eval --offline --exit-zero
+
+      - name: Check the committed results are current
+        run: git diff --exit-code evals/results.md evals/results.json

@@ -290,6 +290,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--run", action="store_true", help="Run each ticket in Claude Code before scoring")
     p.add_argument("--claude", help="Path to the Claude Code CLI, for --run")
     p.add_argument("--tickets", nargs="*", help="Only these tickets (default: every ticket in the answer key)")
+    p.add_argument("--exit-zero", action="store_true",
+                   help="Exit 0 even if a hard check fails (CI checks that results are reproducible, not that every check passes)")
     args = p.parse_args(argv)
 
     key = yaml.safe_load(ANSWER_KEY.read_text(encoding="utf-8"))
@@ -313,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
         report += f"\nBuilt but not evaluated (out of scope): {', '.join(out_of_scope)}\n"
     RESULTS_MD.write_text(report + "\n", encoding="utf-8", newline="\n")
     print(report)
-    return 0 if all(r["pass"] for r in results) else 1
+    return 0 if args.exit_zero or all(r["pass"] for r in results) else 1
 
 
 if __name__ == "__main__":
