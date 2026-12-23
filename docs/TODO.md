@@ -8,7 +8,8 @@ Things only the author can do. Claude sessions should remind the author of open 
 ## Knowledge base
 Decided 2026-12-22: the KB is simulated context, so its wording needn't be the author's. But the model acts on it as instructions, so the author reviews each article for its decisions and its facts, then labels it honestly.
 - [x] `remove-malicious-inbox-rule.md` (written by the author)
-- [ ] Claude: fact-check every command, menu path and Windows code in the KB against Microsoft Learn (in progress 2026-12-22)
+- [x] Claude: fact-check every command, menu path and Windows code in the KB against Microsoft Learn (done 2026-12-22: menu paths and labels corrected; the "a reset alone leaves the session working" claim softened to what Microsoft documents; the infostealer article no longer says revoke first)
+- [ ] Decide whether to change step 1 of your T-004 gold update ("Revoke … first … The order is important"): Microsoft's docs don't support a required order
 - [ ] Read each Claude-drafted article for the decisions it makes about the fictional SOC, and change any you disagree with. Start with the four that shaped drafts:
   - [ ] `review-mfa-methods.md` (the passkeys advice in T-001 came from it)
   - [ ] `respond-to-infostealer.md` (add the payment check, so it matches your T-004 gold update)

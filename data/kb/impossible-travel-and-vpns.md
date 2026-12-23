@@ -19,7 +19,7 @@ Not when the evidence explains the alert: resetting and signing a user out costs
 The alert is a safety check doing its job: VPNs make a computer appear to be somewhere else, so a user who connects through one can seem to jump across the world in minutes. Say what the logs show (the same device, the address seen many times before, nothing unusual afterwards), say how far back you looked, and ask them to confirm with the user.
 
 ## Optional: fewer alerts in future
-If the client wants these alerts to stop, suggest a **company VPN with dedicated addresses**. Addresses the client controls can safely be added in Microsoft Entra as a trusted named location (Entra admin center > **Conditional Access** > **Named locations**). Alternatively, the user can turn the VPN off when using Microsoft 365.
+If the client wants these alerts to stop, suggest a **company VPN with dedicated addresses**. Addresses the client controls can safely be added in Microsoft Entra as a trusted named location (Entra admin center > **Entra ID** > **Conditional Access** > **Named locations**). Alternatively, the user can turn the VPN off when using Microsoft 365.
 
 ## Caveats
 Don't mark a commercial VPN's addresses as a trusted named location. Its servers are shared by every customer of the service, attackers included, so trusting them would lower alerts for anyone using that VPN, against every account in the tenant. Also, an attacker can use a VPN too: history and behavior decide the case, not the VPN tag alone.

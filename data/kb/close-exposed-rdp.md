@@ -17,7 +17,7 @@ RDP shouldn't be reachable from the whole internet. Ways to keep access for peop
 - **Remote Desktop Gateway** with MFA, or the vendor's own remote-support tool approved by the partner.
 
 ## Also check
-- **Account lockout policy** on the computer (Local Security Policy > Account Lockout Policy). Without a lockout threshold, guessing can go on indefinitely.
+- **Account lockout policy** on the computer (Local Security Policy > **Security Settings** > **Account Policies** > **Account Lockout Policy**). Without a lockout threshold, guessing can go on indefinitely.
 - **Strong, unique passwords** on every local account, especially shared vendor accounts.
 - **Tell the vendor** if their account was used: they may use the same password elsewhere.
 
