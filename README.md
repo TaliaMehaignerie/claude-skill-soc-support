@@ -1,8 +1,8 @@
 # Partner Desk (working name)
 
-An AI-assisted SOC Support workflow, built as a portfolio project. Claude reads a synthetic partner ticket and its raw logs through MCP tools, then drafts what a SOC Support analyst would hand the partner: a triage record, a routing decision, a partner update for the MSP's technician, a plain-language update for the client's owner, a call-prep brief and a handoff note. Every draft is checked for invented facts and scored against an answer key before a person reviews it. Nothing is ever sent.
+An AI-assisted SOC Support workflow, built as a portfolio project. Claude reads a synthetic partner ticket and its raw logs through MCP tools, then drafts what a SOC Support analyst would hand the partner: a triage record, a routing decision, a partner update for the MSP's technician, a plain-language update for the client's owner, a call-prep brief and a handoff note. Every draft is checked for invented facts and scored against an answer key before a person reviews it. Nothing is ever sent without first being reviewed by a person.
 
-The main deliverable is the **Claude Skill** that turns evidence into partner communication ([skills/partner-incident-comms/SKILL.md](skills/partner-incident-comms/SKILL.md)), and the **evaluation** that shows where it falls short.
+The main deliverable is the Claude Skill that turns evidence into partner communication ([skills/partner-incident-comms/SKILL.md](skills/partner-incident-comms/SKILL.md)), and the evaluation that shows where it falls short.
 
 ## How it works
 
@@ -17,6 +17,8 @@ ticket + raw logs ──► MCP server (8 tools) ──► Claude, following the
 3. **Rules.** The escalation matrix ([data/escalation_matrix.yaml](data/escalation_matrix.yaml)) sets severity, routing, when to call the partner, and what may be promised. The knowledge base ([data/kb/](data/kb/)) holds the remediation steps the drafts may cite.
 4. **Drafting.** Claude works the ticket in a fresh, sandboxed Claude Code session with no built-in tools, so it can't read the answer key or the gold updates; it sees only the MCP tools and the Skill.
 5. **Evaluation.** [evals/run_eval.py](evals/run_eval.py) scores the committed drafts offline, with no API key.
+
+More detail, including the integrity safeguards and design trade-offs: [docs/architecture.md](docs/architecture.md).
 
 ## Scope
 
@@ -118,20 +120,18 @@ tests/           tests for the tools, generator, grounding, scorer and Skill
 
 ## How AI was used
 
-This project was built with Claude, and the split matters for how far its results can be trusted.
-
-- **Claude (in Claude Code) wrote** the code, the log generator and scenarios, the eval, the tests, and first drafts of the Skill and of ten of the eleven KB articles.
-- **The author wrote** the gold partner updates (before seeing any AI draft of each ticket), the one hand-written KB article, and the decisions behind the escalation matrix (when to call, when severity rises, what counts as contained), and reviewed every run. Most of the Skill's rules came from that review: the author's feedback on a draft became a rule, then the next run tested it.
-- **The KB drafts** are simulated context, but the model acts on them as instructions, so each one is reviewed for the decisions it makes and fact-checked against Microsoft Learn. Articles still marked "DRAFT by Claude" haven't been reviewed yet.
-- **Drafting** used Claude Sonnet 5.5 in a sandboxed session with only the MCP tools. The session that built the project never drafted ticket outputs itself, since it had seen the answer key.
-- **Answer-key changes made after a run** are marked as such in [evals/answer_key.yaml](evals/answer_key.yaml), so it's visible where the key was adjusted to a draft rather than written beforehand.
+- Claude (in Claude Code) wrote the code, the log generator and scenarios, the eval, the tests, and first drafts of the Skill and KB articles.
+- I wrote the gold partner updates and the decisions behind the escalation matrix (when to call, when severity rises, what counts as contained). I reviewed every run, and my feedback on each draft became a rule which was tested by the next run. 
+- The KB drafts are simulated context, but the model acts on them as instructions, so each one is reviewed for the decisions it makes and fact-checked against Microsoft Learn. Articles still marked "DRAFT by Claude" haven't been reviewed yet.
+- Drafting used Claude Sonnet 5.5 in a sandboxed session with only the MCP tools. The session that built the project never drafted ticket outputs itself, since it had seen the answer key.
+- Answer-key changes made after a run are marked as such in [evals/answer_key.yaml](evals/answer_key.yaml), so it's visible where the key was adjusted to a draft rather than written beforehand.
 
 ## Limitations
 
-- **The grounding check can't read meaning.** It catches an invented IP, time or hostname, but not a real time attached to the wrong event, or a wrong count.
-- **Keyword scoring is brittle.** It misses paraphrases, and every keyword added after a run is a small risk of fitting the key to the model.
-- **One run per fix.** Model output varies between runs, so "fixed in run 2" means the next run behaved, not that the problem can't recur.
-- **The data is synthetic,** and so is the SOC: its matrix, KB and product behavior are the author's design.
+- The grounding check can't read meaning. It catches an invented IP, time or hostname, but not a real time attached to the wrong event, or a wrong count.
+- Keyword scoring is brittle. It misses paraphrases, and every keyword added after a run is a small risk of fitting the key to the model.
+- One run per fix. Model output varies between runs, so "fixed in run 2" means the next run behaved, not that the problem can't recur.
+- The data is synthetic, and so is the SOC: its matrix, KB and product behavior are the author's design.
 
 ## Disclaimer
 
