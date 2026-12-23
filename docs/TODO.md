@@ -17,7 +17,8 @@ Things only the author can do. Claude sessions should remind the author of open 
 ## Later
 - [x] **Write the gold partner update for T-002** in `gold/T-002_partner_update.md`, before running T-002 through Claude. (Done 2026-12-22.)
 - [x] **Write the gold partner update for T-003** in `gold/T-003_partner_update.md`, before running T-003 through Claude. (Done 2026-12-22.)
-- [ ] Gold partner updates for T-004 to T-007, each before that ticket's first run.
+- [x] **Write the gold partner update for T-004** in `gold/T-004_partner_update.md`, before running T-004 through Claude. (Done 2026-12-22.)
+- [ ] Gold partner updates for T-005 to T-007, each before that ticket's first run.
 - [ ] Rewrite `skills/partner-incident-comms/SKILL.md` in your own voice (Claude draft)
 - [ ] Decide the open `REVIEW` in `evals/answer_key.yaml`: should checking what was forwarded be required for T-001?
 - [x] Decide the T-002 `REVIEW`: no tenant change; confirm with Noah, note it on record; a company VPN as an optional suggestion. Don't trust the commercial VPN. (Decided 2026-12-21.)
