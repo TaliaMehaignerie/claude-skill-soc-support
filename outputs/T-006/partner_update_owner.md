@@ -1,23 +1,21 @@
-**Subject:** Northgate Freight's CFO laptop: why it's still disconnected
+**Subject:** Diane's laptop: why it is offline and how she can keep working
 
-Hi Jim,
+Hello,
 
-Here is a version you can pass to Northgate Freight Brokers' owner.
-
-Diane's laptop was disconnected from the network at 2:49 p.m. on Wednesday, 30 December, and it needs to stay disconnected for now. We know this stopped the year-end accruals work and caused real disruption.
+We know Diane's year-end accruals were interrupted yesterday afternoon, and that is frustrating at this time of year.
 
 ## What happened
-An email attachment, `Q4_Accruals_Final.xlsm`, ran hidden software on the laptop. That software contacted a rented server in another country that Northgate Freight had never connected to before. We disconnected the laptop to stop it.
+At 2:46 p.m. Eastern on Wednesday, 30 December, Diane opened a spreadsheet attachment in an email, `Q4_Accruals_Final.xlsm`. It contained a hidden program that contacted a server run by an unknown company overseas. We cut her laptop off from the network three minutes later to stop that. We act quickly in a case like this, because waiting would have given the attacker more time.
 
-## What it means for the business
-The software also set itself to restart every hour. It has tried to reach that server again many times since, and the disconnection has blocked every attempt. In the records we reviewed, we see no sign that anyone got into Northgate Freight's Microsoft 365. We have not yet checked other computers, and we can't say yet what, if anything, was taken from the laptop.
+## What we've done
+We reviewed the records we have. They show no sign that anyone got into Diane's Microsoft 365 account or that other computers were affected. We can't yet say what the program saw on her laptop in those three minutes.
 
-## What needs to happen
-- Diane can keep working from another computer, or from Microsoft 365 in a web browser.
-- Nobody should open `Q4_Accruals_Final.xlsm` on any device.
-- Diane's password should be changed today as a precaution.
-- The leftover software has to be removed before the laptop reconnects. We can't promise a time yet. We'll tell you as soon as it's safe.
+## What you need to do
+1. **Now:** Diane can keep working on another computer, or in Microsoft 365 in a web browser. Clearpath can help set that up.
+2. **Now:** nobody should open that attachment on any device.
+3. **Today:** Clearpath will remove the hidden program from the laptop and change Diane's password as a precaution. Please give them access to the laptop for this.
 
-We'll send another update by 12:20 p.m. Eastern today.
+## What happens next
+The laptop stays offline until the cleanup is done and we have checked it. We can't promise when that will be, but we'll update Clearpath by the next business day, or sooner once the cleanup is finished.
 
 SOC Support

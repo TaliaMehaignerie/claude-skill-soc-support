@@ -56,6 +56,10 @@ def skill_bundle() -> str:
 def run(ticket_id: str, claude: str, model: str) -> int:
     out_dir = OUTPUTS_DIR / ticket_id
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Clear the previous run's drafts (committed in git, so recoverable): a draft this run doesn't
+    # write, such as a call brief after severity drops below High, must not survive into the score.
+    for old in out_dir.glob("*.md"):
+        old.unlink()
     transcript = out_dir / "transcript.jsonl"
 
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:

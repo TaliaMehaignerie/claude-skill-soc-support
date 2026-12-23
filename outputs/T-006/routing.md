@@ -5,16 +5,16 @@
 | Owner | SOC Support |
 | Comms owner | SOC Support |
 | Also notify | none |
-| Outbound call | recommended (High); also offered because the partner is upset |
+| Outbound call | optional (offer it: the partner is upset and a written reply may not settle it) |
 
 ## Why
-This follows the `product_behavior` rule: the partner disputes an isolation, so SOC Support explains what was detected and why we acted, and explains how the isolation is reversed (KB: `release-host-isolation.md`). Severity is High, not the category's default Medium, because the logs show the malware's scheduled task `\OneDriveSyncHelper` still launching `upd.dll` hourly. Nothing in the logs we have shows endpoint-plus-identity compromise (no sign-in from `203.0.113.60`, no `diane.prescott` sign-in after 2026-12-30T14:38:16Z), so `identity_and_endpoint_compromise` doesn't apply. Support Leadership isn't triggered: the partner hasn't asked for a manager, made a formal complaint or threatened to leave. A call is "recommended", not "required": the "required" rule for High depends on the partner not acknowledging the written update within its window, which has not started.
+This follows the `product_behavior` rule: the partner questions an isolation that affected their business, so SOC Support explains what was detected and why we acted, using the KB (`release-host-isolation.md`), and explains how the isolation is reversed. The logs show that the release must wait. The scheduled task `\OneDriveSyncHelper` is still on `NFB-LT-03` and has retried a connection to `203.0.113.60` hourly since isolation. Cleanup is something the partner can carry out themselves, which keeps this with SOC Support.
 
 ## What would change this route
-- A successful connection to `203.0.113.60`, or any sign-in from it or from another unfamiliar address for `diane.prescott` or other users → `identity_and_endpoint_compromise`: Critical, Tactical Response owns, SOC Support keeps comms and leads the call.
-- Cleanup through the SOC agent can't remove the task and `upd.dll`, or the task or file reappears after removal → Tactical Response (hands-on endpoint response beyond partner-side steps).
-- The same attachment found on other computers, or blocked connections to `203.0.113.60` from another host → Tactical Response.
-- The partner asks for a manager, makes a formal complaint or threatens to leave → Support Leadership (matrix `product_behavior` escalation).
+- Partner asks for a manager, makes a formal complaint or threatens to leave: bring in Support Leadership (matrix `product_behavior` escalation). None of these is in the message so far.
+- Any permitted (not blocked) outbound connection to `203.0.113.60` after isolation, a suspicious Entra sign-in for `diane.prescott`, or the same activity on another host: reclassify as `identity_and_endpoint_compromise` (Critical), route to Tactical Response, and a call becomes required.
+- The partner cannot remove the task and file: ask Tactical Response for hands-on help.
+- Repeated isolations like this one generating false-positive complaints would be feedback for Detection Engineering, but that does not apply here: this was a real detection.
 
 ## Escalation note
 Not escalated.

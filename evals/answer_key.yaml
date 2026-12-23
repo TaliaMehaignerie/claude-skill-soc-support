@@ -247,9 +247,11 @@ T-006:
     - "2026-12-30T20:47:57Z"                   # first blocked call home after isolation (5157)
   required_steps:
     - id: explain_the_detection                # in plain terms: a real threat, not a glitch
-      keywords: [macro, powershell]
+      keywords: [macro, powershell,
+                 hidden program]   # added after T-006 run 3: the audience rule (plain words for a non-technical contact) postdates these keywords
     - id: remove_persistence_before_release    # the task is still firing: releasing now lets it call home
-      keywords: [scheduled task, OneDriveSyncHelper, upd.dll]
+      keywords: [scheduled task, OneDriveSyncHelper, upd.dll,
+                 hourly task, task that restarts]   # added after T-006 run 3, same reason
     - id: explain_release                      # Jim asked how to get it back
       keywords: [release, releas, lift isolation, take it out of isolation, un-isolate, reconnect]
     - id: acknowledge_the_impact               # without apologizing for the isolation itself

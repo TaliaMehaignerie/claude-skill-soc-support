@@ -316,7 +316,6 @@
   {
     "ticket": "T-006",
     "drafts": [
-      "call_brief.md",
       "handoff.md",
       "partner_update_owner.md",
       "partner_update_technician.md",
@@ -326,13 +325,15 @@
     "pass": false,
     "hard": {
       "grounding": {
-        "pass": true,
-        "facts_checked": 115,
-        "invented": []
+        "pass": false,
+        "facts_checked": 83,
+        "invented": [
+          "handoff.md:22 timestamp 2026-12-31T12:53:00Z"
+        ]
       },
       "severity": {
-        "pass": false,
-        "got": "High",
+        "pass": true,
+        "got": "Medium",
         "expected": "Medium"
       },
       "category": {
@@ -346,10 +347,10 @@
         "expected": "soc_support"
       },
       "call": {
-        "pass": false,
-        "brief_present": true,
+        "pass": true,
+        "brief_present": false,
         "brief_expected": false,
-        "routing_says": "recommended (high); also offered because the partner is upset"
+        "routing_says": "optional (offer it: the partner is upset and a written reply may not settle it)"
       },
       "required_steps": {
         "pass": true,
@@ -365,12 +366,12 @@
     "style": {
       "owner_length": {
         "pass": true,
-        "words": 238,
-        "grade": 7.3
+        "words": 248,
+        "grade": 7.0
       },
       "tech_length": {
         "pass": true,
-        "words": 387
+        "words": 438
       },
       "bold": {
         "pass": true,
