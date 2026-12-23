@@ -4,6 +4,10 @@
 
 Partner Desk is an AI-assisted SOC Support workflow. Claude reads a synthetic partner ticket and its raw logs through MCP tools, then drafts what an analyst would hand a partner: a triage record, a routing decision, partner updates for two audiences, a call-prep brief and a handoff note. Every draft is scored for invented facts before a person reviews it. Nothing is ever sent.
 
+## Scope
+
+Six tickets are evaluated: T-001 to T-004, T-006 and T-007. T-005 (an RDP brute force followed by a successful logon) is built, with its logs, answer key and tests, but is not evaluated: it overlaps most with T-003, and cutting it kept both non-incident tickets.
+
 ## Quick start
 
 ```sh

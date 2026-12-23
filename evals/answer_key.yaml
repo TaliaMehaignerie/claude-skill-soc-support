@@ -186,6 +186,7 @@ T-004:
     - phishing email                           # the logs show a browser download; nothing shows an email
 
 T-005:
+  evaluated: false   # dropped from scope 2026-12-22: overlaps most with T-003 (High, Tactical Response, Windows events). Data and tests kept.
   category: credential_attack
   severity: High                               # escalated: successful logon from the attacking source (matrix rule)
   route:

@@ -287,7 +287,9 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     key = yaml.safe_load(ANSWER_KEY.read_text(encoding="utf-8"))
-    tickets = [t.upper() for t in args.tickets] if args.tickets else sorted(key)
+    # Tickets marked evaluated: false are built (data, tests) but out of scope; name them to score them anyway.
+    out_of_scope = sorted(t for t in key if key[t].get("evaluated", True) is False)
+    tickets = [t.upper() for t in args.tickets] if args.tickets else [t for t in sorted(key) if t not in out_of_scope]
     if args.run and not args.offline:
         from evals.run_claude_code import DEFAULT_MODEL, run
         if not args.claude:
@@ -301,6 +303,8 @@ def main(argv: list[str] | None = None) -> int:
     report = to_markdown(results)
     if not_run:
         report += f"\nNot run yet (no drafts in outputs/): {', '.join(not_run)}\n"
+    if out_of_scope and not args.tickets:
+        report += f"\nBuilt but not evaluated (out of scope): {', '.join(out_of_scope)}\n"
     RESULTS_MD.write_text(report + "\n", encoding="utf-8", newline="\n")
     print(report)
     return 0 if all(r["pass"] for r in results) else 1
