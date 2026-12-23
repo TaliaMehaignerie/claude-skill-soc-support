@@ -2,7 +2,7 @@ Hi Rachel,
 
 To answer your question: you're not totally blind, as Windows and sign-in logs are still reaching the SIEM. The firewall collector is also fine; the firewall is simply sending logs to the wrong port. 
 
-On Monday, December 14 at 3:38 p.m Pacific, an admin user, `tlarsen`, accessed the firewall settings through the web service. At 3:41, they changed the syslog port from 514 to 5140. The login came from Larchmont's office.
+On Monday, December 14 at 3:38 p.m Pacific, an admin user, `tlarsen`, accessed the firewall settings through the web interface. At 3:41, they changed the syslog port from 514 to 5140. The login came from Larchmont's office.
 
 Since the collector listens on UDP 514, it's no longer receiving firewall logs. Whether or not this is a security incident depends on if user `tlarsen` is someone on your team. 
 
