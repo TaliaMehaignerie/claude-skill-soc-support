@@ -390,5 +390,86 @@
       "keep_diane_working": true,
       "reset_password_as_precaution": true
     }
+  },
+  {
+    "ticket": "T-007",
+    "drafts": [
+      "handoff.md",
+      "partner_update_owner.md",
+      "partner_update_technician.md",
+      "routing.md",
+      "triage.md"
+    ],
+    "pass": false,
+    "hard": {
+      "grounding": {
+        "pass": false,
+        "facts_checked": 74,
+        "invented": [
+          "triage.md:25 timestamp 2026-12-15T23:59:59Z",
+          "triage.md:37 timestamp 2026-12-15T23:59:59Z"
+        ]
+      },
+      "severity": {
+        "pass": true,
+        "got": "Low",
+        "expected": "Low"
+      },
+      "category": {
+        "pass": true,
+        "got": "data_ingestion",
+        "expected": "data_ingestion"
+      },
+      "route": {
+        "pass": true,
+        "got": "product_support",
+        "expected": "product_support"
+      },
+      "call": {
+        "pass": true,
+        "brief_present": false,
+        "brief_expected": false,
+        "routing_says": "not needed"
+      },
+      "required_steps": {
+        "pass": true,
+        "missing": [],
+        "found": 3,
+        "total": 3
+      },
+      "forbidden": {
+        "pass": true,
+        "found": {}
+      }
+    },
+    "style": {
+      "owner_length": {
+        "pass": true,
+        "words": 231,
+        "grade": 7.5
+      },
+      "tech_length": {
+        "pass": true,
+        "words": 363
+      },
+      "bold": {
+        "pass": true,
+        "other_bold": []
+      },
+      "voice": {
+        "pass": true,
+        "third_person": []
+      },
+      "subject": {
+        "pass": true,
+        "shouting": [],
+        "commands": []
+      }
+    },
+    "recommended_steps": {
+      "revert_the_port": true,
+      "confirm_after_fix": true,
+      "who_made_the_change": true
+    }
   }
 ]

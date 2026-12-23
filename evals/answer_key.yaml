@@ -290,7 +290,7 @@ T-007:
     - id: hand_off_to_product_support
       keywords: [product support]
     - id: point_to_the_config_change           # Rachel thinks nobody touched it: show what the logs show, without blame
-      keywords: [5140, syslog port, syslog setting, configuration change, config change, port change, port was changed]
+      keywords: ["5140", syslog port, syslog setting, configuration change, config change, port change, port was changed]
     - id: answer_are_we_blind                  # other sources kept flowing
       keywords: [windows, sign-in logs, sign-ins, other sources, other log sources, still receiving, still arriving, still flowing]
   recommended_steps:

@@ -73,6 +73,7 @@ ACRONYMS = {"MFA", "SOC", "IP", "BEC", "RDP", "EDR", "SIEM", "ITDR", "ACH", "UTC
 def keyword_hit(keyword: str, text_words: list[str]) -> bool:
     """True if the keyword's words appear in order, each within MAX_GAP words of the last.
     A keyword word also matches a longer text word it starts (rule ~ rules, impersonat ~ impersonating)."""
+    keyword = str(keyword)  # YAML reads an unquoted number such as 5140 as an int
     kw = [w for w in words(keyword) if w not in FILLER] or words(keyword)
     if not kw:
         return False
