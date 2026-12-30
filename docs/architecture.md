@@ -108,7 +108,7 @@ Scores each ticket's committed drafts against `evals/answer_key.yaml`.
 - **Style checks** (reported only): owner update length and reading grade, technician update length, bold, first-person voice, subject lines.
 - **Keyword matching** finds a keyword's words in order within a short window, ignores filler words, and keeps text inside code spans (a step given only as a command counts). Forbidden claims skip negations, hypotheticals and questions. Recommended steps marked `in: suggestions` are scored in the call brief and handoff, where the Skill puts prevention ideas.
 - **Answer-key conventions.** Keywords added after a run carry a comment saying which run, so adjustments to fit a draft stay visible. `evaluated: false` keeps a built ticket out of scope.
-- **Output.** `evals/results.md` and `results.json`. The exit code is 1 if a hard check fails; `--exit-zero` reports without failing, for CI.
+- **Output.** `evals/results.md` and `results.json`. The exit code is 1 if a hard check fails; `--exit-zero` reports without failing.
 
 ## Integrity safeguards
 
