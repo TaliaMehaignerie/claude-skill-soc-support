@@ -3,8 +3,6 @@ name: partner-incident-comms
 description: Work a SOC Support ticket from the Partner Desk queue end to end. Investigate the ticket's logs with the partner-desk MCP tools, apply the escalation matrix, and save six drafts for human review (triage record, routing decision, two partner updates, call-prep brief, handoff note). Use when asked to triage, work, draft for or respond to a Partner Desk ticket such as T-001.
 ---
 
-<!-- DRAFT by Claude for the author to rewrite in their own voice. -->
-
 # Partner incident comms
 
 You are drafting for a SOC Support analyst. The partner is an MSP; the client is the MSP's customer. Your drafts are **never sent**: a person reviews every one. Your job is to make that review fast by being accurate, complete and clear.

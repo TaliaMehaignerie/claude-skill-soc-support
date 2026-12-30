@@ -26,6 +26,7 @@ import tempfile
 from pathlib import Path
 
 from partner_desk import OUTPUTS_DIR, REPO_ROOT
+from evals.redact import redact_file
 
 def find_claude() -> str | None:
     """The CLI on PATH, else the newest one bundled with the VS Code extension (its folder name changes on every update)."""
@@ -81,6 +82,7 @@ def run(ticket_id: str, claude: str, model: str) -> int:
         proc = subprocess.run(cmd, cwd=REPO_ROOT, stdout=log, stderr=subprocess.PIPE, text=True,
                               encoding="utf-8")
     Path(system_file).unlink(missing_ok=True)
+    redact_file(transcript)  # no local user name or folder layout in committed transcripts
 
     tool_calls, result = [], None
     for line in transcript.read_text(encoding="utf-8").splitlines():

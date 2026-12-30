@@ -1,4 +1,4 @@
-# Partner Desk (working name)
+# Claude Skill for SOC Support
 
 An AI-assisted SOC Support workflow, built as a portfolio project. Claude reads a synthetic partner ticket and its raw logs through MCP tools, then drafts what a SOC Support analyst would hand the partner: a triage record, a routing decision, a partner update for the MSP's technician, a plain-language update for the client's owner, a call-prep brief and a handoff note. Every draft is checked for invented facts and scored against an answer key before a person reviews it. Nothing is ever sent without first being reviewed by a person.
 
@@ -111,7 +111,7 @@ Then load the Skill from [skills/partner-incident-comms/](skills/partner-inciden
 data/            tickets, generated logs, IP intelligence, escalation matrix, knowledge base
 partner_desk/    tool functions, MCP server, log generator and one scenario module per ticket
 skills/          the Skill and its draft templates
-outputs/         drafts from the latest run of each ticket, committed unedited, with transcripts
+outputs/         drafts from the latest run of each ticket, committed unedited, with transcripts (local paths replaced by <repo> and <home>)
 gold/            the author's reference partner updates
 evals/           answer key, grounding check, scorer, sandboxed runner, results
 docs/            failure log and author to-dos
