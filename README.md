@@ -4,6 +4,8 @@ An AI-assisted SOC Support workflow, built as a portfolio project. Claude reads 
 
 The main deliverable is the Claude Skill that turns evidence into partner communication ([skills/partner-incident-comms/SKILL.md](skills/partner-incident-comms/SKILL.md)), and the evaluation that shows where it falls short.
 
+Project page: [talia.e3jm.com/partner-desk](https://talia.e3jm.com/partner-desk/), a short visual summary of the skill, its safeguards and how it was tested.
+
 ## How it works
 
 ```
