@@ -10,6 +10,7 @@ Nothing else in a transcript changes.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -17,14 +18,15 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def _spellings(path: Path) -> list[str]:
+def _spellings(path: str | os.PathLike[str]) -> list[str]:
     """The ways a Windows or POSIX path appears in a JSON transcript, longest first."""
     raw = str(path)
     forms = {raw, raw.replace("\\", "/"), raw.replace("\\", "\\\\")}
     return sorted(forms, key=len, reverse=True)
 
 
-def redact(text: str, root: Path = REPO_ROOT, home: Path | None = None) -> str:
+def redact(text: str, root: str | os.PathLike[str] = REPO_ROOT, home: str | os.PathLike[str] | None = None) -> str:
+    """Paths may be Windows or POSIX paths (PureWindowsPath on any OS), so only their text is used."""
     home = home or Path.home()
     # Claude Code names a project's session folder after its path, every non-alphanumeric as "-".
     project_id = re.sub(r"[^A-Za-z0-9]", "-", str(root))
@@ -36,7 +38,7 @@ def redact(text: str, root: Path = REPO_ROOT, home: Path | None = None) -> str:
     return text
 
 
-def redact_file(path: Path, root: Path = REPO_ROOT, home: Path | None = None) -> bool:
+def redact_file(path: Path, root: str | os.PathLike[str] = REPO_ROOT, home: str | os.PathLike[str] | None = None) -> bool:
     """Redact a file in place. Returns whether it changed."""
     before = path.read_text(encoding="utf-8")
     after = redact(before, root, home)
