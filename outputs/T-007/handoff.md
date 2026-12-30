@@ -2,33 +2,35 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Waiting on partner: check of the syslog port and confirmation of who `tlarsen` is |
-| Severity / owner | Low / Product Support (SOC Support keeps partner comms) |
-| Last partner contact | 2026-12-17T17:10:00Z, portal (the partner's message; nothing sent from us yet) |
-| Drafts awaiting review | triage, routing, partner_update_technician, partner_update_owner, handoff. No call brief: severity is Low. |
-| Next check | 2026-12-21T17:10:00Z (created_at plus 2 business days) |
+| Status | Waiting on partner: set syslog port back and confirm who made the change |
+| Severity / owner | Low / Product Support (comms: SOC Support) |
+| Last partner contact | 2026-12-17T17:10:00Z, portal ticket created by Rachel Stein (no reply sent yet; drafts awaiting review) |
+| Drafts awaiting review | triage, routing, partner_update_technician, partner_update_owner, handoff (no call brief: severity is Low) |
+| Next check | 2026-12-21T17:10:00Z (ticket created_at plus 2 business days; Thursday 17 Dec to Monday 21 Dec) |
 
 ## Open actions
 | Action | Owner | Due |
 | --- | --- | --- |
-| Review and send the two partner updates | SOC Support | Partner update due within 1 business day: 2026-12-18T17:10:00Z |
-| Hand the timeline to Product Support (source `FHL-FW-01`, last event `2026-12-14T23:42:03Z`, `port[514->5140]` change by `tlarsen` from `198.51.100.60` at `2026-12-14T23:41:58Z`, other sources still flowing) | SOC Support | Today |
-| Check the syslog port on `FHL-FW-01`; set it to what the collector expects | Partner (Larchmont Systems) | Today |
-| Say who `tlarsen` is and whether the change was planned | Partner (Larchmont Systems) | Today |
-| Tell us when firewall events reappear | Partner (Larchmont Systems) | After the port is fixed |
+| Review and send the two partner updates | SOC Support | Within 1 business day of 2026-12-17T17:10:00Z |
+| Pass the timeline to Product Support (source, last event 2026-12-14T23:42:03Z, `tlarsen` change from `198.51.100.60`, what's still flowing) | SOC Support | Now |
+| Set the syslog port on `FHL-FW-01` back to 514 to match the collector | Partner (Larchmont) | Now |
+| Confirm `tlarsen` is a Larchmont admin who made the change at 2026-12-14T23:41:58Z | Partner (Larchmont) | Now |
+| Confirm firewall events are arriving again | Partner, then SOC Support | Today |
+| Check whether the collector `192.0.2.10` sees traffic on 5140 | Product Support | Not committed; needs Product Support's confirmation |
 
 ## What the next shift should check first
-1. Whether the partner has said who `tlarsen` is. If it wasn't their team, re-route to Tactical Response (see routing draft).
-2. Query `firewall_syslog` for `FHL-FW-01` after `2026-12-14T23:42:03Z` to see whether events have resumed.
+1. Whether the partner confirmed `tlarsen`. A "no" or "don't know" changes the route: escalate to Tactical Response (matrix `data_ingestion` is "not a SOC issue unless the gap hides a security event"; KB `syslog-source-stopped.md` step 3).
+2. Whether `firewall_syslog` for `FHL-FW-01` has events after 2026-12-14T23:42:03Z.
 
 ## Risks
-- If `tlarsen` is not a Larchmont admin, the change could have been made to hide activity (KB: `syslog-source-stopped.md`). The IP enriches as Larchmont's office, so we don't expect this, but the partner's answer decides it.
-- Firewall events from the gap are usually lost. If the partner can't fix the port, the firewall view stays missing.
-- We reviewed the Windows security log only by filtered event IDs and a partial sample of process events, so the "no sign of attacker activity" statement is limited to that.
+- The firewall's events since 2026-12-14T23:42:03Z are probably lost, so a security event in that window would not show in firewall logs. Windows and Entra logs only partly cover it.
+- Our checks of those sources were targeted (specific event IDs, `tlarsen`, `198.51.100.60`), not a full read of the gap.
+- If the change was not authorized, the silence may have been intended to hide activity.
+- The partner told us nobody had touched the firewall, yet the log shows an admin login from Larchmont's office network. Handle this as a question to their team, not a blame point.
 
 ## Suggestions offered to the partner
-None.
+None in the drafts. Worth considering with Larchmont if asked: a change record when an admin edits logging settings, since a port change dropped the firewall's view of Fernhill Legal for about three days. Not yet raised.
 
 ## Not in the KB
-- Telling the partner to set the port to 514 specifically: the KB says set it back to "what the collector expects", and we don't know the collector's port. The drafts word it as conditional. Analyst to confirm.
-- Passing the timeline to Product Support is in the KB and matrix, but no Product Support confirmation exists yet; the drafts don't promise any action from them.
+- The exact firewall steps to set the syslog port back (the KB says only "setting the syslog port back to what the collector expects"). The drafts name the setting from the log but give no command. Analyst to confirm.
+- The drafts say we are passing the timeline to Product Support (KB step 5). No Product Support confirmation of any action exists, and none is promised.

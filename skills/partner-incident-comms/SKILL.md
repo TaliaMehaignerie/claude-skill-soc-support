@@ -20,6 +20,7 @@ You are drafting for a SOC Support analyst. The partner is an MSP; the client is
    - Check the other log sources too, to confirm or rule out wider compromise. If the endpoint logs are clean, that matters for routing.
    - Separate the suspicious from the ordinary. Logs include normal activity on purpose, and a harmless event can look like a malicious one.
 4. **Enrich every external IP** that matters with `enrich_ip`. The kind of network (hosting, VPN, residential) is stronger evidence than the location.
+   - Enrich every address your conclusion depends on, internal infrastructure included: a server, collector or other destination named in a changed setting, not only the addresses tied to people. If a lookup can answer a question, look it up instead of hedging.
 5. **Decide**, using the matrix:
    - Category and severity: the highest level whose criteria any evidence meets, then apply the modifiers. Name the criterion.
    - Confidence: high, medium or low, as the matrix defines them.
@@ -98,6 +99,7 @@ Both follow `templates/partner_update.md`: a subject line, then **what happened,
 - [ ] Bold appears only on urgency labels and on-screen labels; the email says "we" and names the client.
 - [ ] Every IP, address, hostname, rule name, event ID and timestamp appears exactly as it does in the ticket or logs, with identifiers in backticks.
 - [ ] Nothing says a rule or setting *did* something that no log shows happening.
+- [ ] Every address the conclusion depends on has been enriched; nothing is hedged that a lookup could have answered.
 - [ ] Every count says what it covers (one address or the whole provider), and provider counts include all of the provider's addresses in the user's history.
 - [ ] Partner-reported facts are attributed to the partner.
 - [ ] People are referred to with the pronouns the ticket or partner uses for them, or else by name or "they".

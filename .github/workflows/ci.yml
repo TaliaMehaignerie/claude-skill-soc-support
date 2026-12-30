@@ -22,9 +22,8 @@ jobs:
         run: uv run pytest -q
 
       - name: Score the committed drafts (offline, no API key)
-        # Hard-check failures are reported, not hidden: one is left failing on purpose
-        # (see docs/failure-log.md). CI checks that the scores are reproducible instead.
-        run: uv run python -m evals.run_eval --offline --exit-zero
+        # Fails if any hard check fails on the committed drafts.
+        run: uv run python -m evals.run_eval --offline
 
       - name: Check the committed results are current
         run: git diff --exit-code evals/results.md evals/results.json

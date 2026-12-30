@@ -1,16 +1,19 @@
-**Subject:** Fernhill Legal: one monitoring record has a gap, nothing needed from you
+**Subject:** Fernhill Legal: one set of security records is missing, fix is simple
 
 Hello,
 
-Fernhill Legal's other monitoring is working, and nothing is needed from you right now. One record, the firewall's activity log, has been blank since 3:42 p.m. Pacific on Monday 14 December. The firewall is the device that guards your office's internet connection.
+Fernhill Legal is still being monitored. One set of records, from the office firewall, stopped reaching us on Monday afternoon, 14 December. The likely fix is a small setting change that Larchmont Systems can make. You don't need to do anything.
 
 ## What happened
-On Monday afternoon an administrator account changed a setting on the firewall. This setting tells the firewall where to send its activity records. Right after the change, the records stopped arriving at our monitoring system. Larchmont Systems told us that, as far as they know, nobody has touched the firewall, so we are asking them who made the change.
+Late on Monday afternoon, someone signed in to the firewall from Larchmont's office and changed the address it sends its records to. After that, the records stopped arriving. Other monitoring, including staff sign-ins and computer activity, kept coming in.
 
-## What it means for Fernhill Legal
-Firewall activity since Monday 3:42 p.m. is probably missing, and it may not be recoverable. We are still receiving records of sign-ins to Microsoft 365 and of activity on your office computers. In the records we reviewed, we found no sign of a break-in. We have not seen the missing firewall records, so we can't say what they would have shown.
+## What we've done
+We found the likely cause by reading the firewall's own records. In the records we reviewed, we saw no sign of an attack. Our checks were focused, not a full review of everything from the gap.
+
+## What you need to do
+Nothing right now. If you're asked, please say whether you knew of any planned work on the firewall on Monday, 14 December.
 
 ## What happens next
-Larchmont Systems needs to check the setting and put it right. Once the firewall records come back, we'll confirm with them. We'll send Larchmont Systems the next update by 9:10 a.m. Pacific on Monday 21 December.
+The next steps are for Larchmont: put the setting back and confirm who made the change. Firewall records from Monday afternoon until it's fixed will probably be missing, so that period can't be reviewed from the firewall. We'll send the next update by Monday, 21 December.
 
 SOC Support

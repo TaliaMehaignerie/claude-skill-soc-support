@@ -126,7 +126,7 @@ Scores each ticket's committed drafts against `evals/answer_key.yaml`.
 
 `tests/` covers the tools, the matrix schema, the generator (determinism, freshness of committed logs, and one story test per ticket checking that the logs actually support the story), grounding (each kind of invented fact is caught; each allowance is tested), the scorer, and the Skill's leak test.
 
-CI (`.github/workflows/ci.yml`) installs with `uv sync --locked`, runs the tests, scores the committed drafts offline, and fails if the committed results differ from a fresh score. It checks that results are reproducible rather than that every check passes, because one failure is left in place on purpose.
+CI (`.github/workflows/ci.yml`) installs with `uv sync --locked`, runs the tests, scores the committed drafts offline, and fails if the committed results differ from a fresh score. It also fails if any hard check fails on the committed drafts.
 
 ## Trade-offs
 

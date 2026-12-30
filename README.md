@@ -46,11 +46,11 @@ Full results: [evals/results.md](evals/results.md). Drafts: [outputs/](outputs/)
 | T-003 | All pass | All pass | 2 |
 | T-004 | All pass | All pass | 1 |
 | T-006 | All pass | All pass | 4 |
-| T-007 | Grounding fails: 1 genuine slip | All pass | 1 |
+| T-007 | All pass | All pass | 2 |
 
 **Hard checks** must pass: grounding (no invented facts), severity, category, routing, call decision, required remediation steps, and no forbidden claims (such as "no data was taken"). **Style checks** follow the Skill's rules and are reported only: word limits, reading grade, bold use, first-person voice, and subject lines.
 
-T-007's failure is left in place on purpose. The model restated the end of its own log search as `23:59:59Z` when the search ended at `00:00:00Z`, inventing precision it didn't have. It shows the grounding check catching a real error, not only the ones that were fixed.
+The grounding check also caught genuine slips the Skill didn't cause, such as T-007 run 1 restating the end of its own log search as `23:59:59Z` when the search ended at `00:00:00Z`. Those runs stay in the failure log; the committed drafts are from the latest run.
 
 Each evaluated ticket also has a **gold partner update** written by the author before that ticket's first AI run ([gold/](gold/)), so the reference couldn't be anchored by an AI draft.
 
